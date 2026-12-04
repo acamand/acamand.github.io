@@ -63,8 +63,8 @@ window.CATALOGO = {
       ]
     },
     {
-      id: "1-eso",
-      nombre: "1.º de ESO",
+      id: "2-eso",
+      nombre: "2.º de ESO",
       asignaturas: []
     }
   ]
