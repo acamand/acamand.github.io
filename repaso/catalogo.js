@@ -16,7 +16,7 @@ window.CATALOGO = {
       asignaturas: [
         {
           nombre: "Matemáticas",
-          color: "#0057a6",
+          color: "#006cb7",
           actividades: [
             {
               titulo: "Taller de ángulos",
@@ -29,7 +29,7 @@ window.CATALOGO = {
         },
         {
           nombre: "Lengua",
-          color: "#d01012",
+          color: "#e3000b",
           actividades: [
             {
               titulo: "Lengua · Tema 3",
@@ -42,7 +42,7 @@ window.CATALOGO = {
         },
         {
           nombre: "Conocimiento del Medio",
-          color: "#237841",
+          color: "#00852b",
           actividades: [
             {
               titulo: "Los cambios de los siglos XIX y XX",
