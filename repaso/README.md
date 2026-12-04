@@ -13,7 +13,8 @@ catalogo.js         Lista de actividades: es lo único que se edita
   conocimiento-del-medio/
                     cambios-siglos-xix-xx.html
                     espana-reciente.html
-2-eso/              (vacía de momento)
+2-eso/
+  tecnologia/       tema-3-materiales.html
 ```
 
 ## Dónde está publicada

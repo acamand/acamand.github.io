@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller de materiales · Tecnología T3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cuaderno de taller de Tecnología, cercano y directo, para 2.º de ESO
+   IDEA: un taller donde se prueban los materiales (se funden, se clasifican, se eligen)
+   PICTURE: termómetro de fusión: sube la temperatura y los metales se van fundiendo
+   COLOUR and TYPE: verde azulado del libro, morado de las actividades, ámbar de aviso; Bricolage Grotesque + Nunito
+   LAYOUT: cabecera con puntos, termómetro, pestañas por apartado, teoría en píldoras con pregunta rápida */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10161a);--ink:light-dark(#13201f,#e9f3f1);--mute:light-dark(#4f6361,#a3b8b5);--soft:light-dark(#eef7f5,#17221f);--line:light-dark(#cfe3df,#2a3a37);--teal:light-dark(#0b7d72,#4fd1c0);--head:light-dark(#0b6e65,#0b4a44);--pur:light-dark(#6a3fbf,#b79bff);--amb:#ffb21e;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#c62f37,#ff7f86);--card:light-dark(#fff,#162024)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--head);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(32px,6vw,50px)}
+header p{margin:4px 0 0;opacity:.9}
+.score{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.15);border-radius:14px;padding:6px 14px;line-height:1.2;min-width:86px}
+.chip b{display:block;font:800 22px "Bricolage Grotesque",sans-serif}.chip small{font-size:13px;opacity:.9}
+.lvbar{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:4px;overflow:hidden}.lvbar i{display:block;height:100%;width:0;background:var(--amb);transition:width .4s}
+.hero{background-color:var(--soft);background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:18px 18px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.metals{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.mt{position:relative;border-radius:12px;padding:8px 6px 6px;text-align:center;color:#13201f;background:linear-gradient(160deg,#f4f6f8,var(--m,#b9c0c7) 70%);border:2px solid rgba(0,0,0,.15);transition:border-radius .5s,transform .5s,background .5s;overflow:hidden;min-height:84px}
+.mt b{display:block;font:800 26px/1 "Bricolage Grotesque",sans-serif}
+.mt span{display:block;font-size:12px;font-weight:800}
+.mt small{display:block;font-size:11px;font-weight:600;opacity:.8}
+.mt.liq{border-radius:12px 12px 30px 30px;background:linear-gradient(180deg,#fff3c4,#ff9a3d 60%,#e2462a);color:#3a1405}
+.mt.liq small{visibility:hidden}
+.mt.liq::after{content:"líquido";position:absolute;left:50%;bottom:6px;translate:-50% 0;font-size:11px;font-weight:800;background:#fff;color:#c2410c;border-radius:6px;padding:0 6px}
+.mt.pl{--m:#c9b6ff}
+.read{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.lab{margin:0;color:var(--mute);font-size:15px}
+.big{font:800 clamp(44px,8vw,60px)/1 "Bricolage Grotesque",sans-serif;color:#e2462a;margin:6px 0 2px;white-space:nowrap}
+.fact{margin:6px 0 10px;font-weight:700;min-height:3.1em}
+input[type=range]{width:100%;margin:10px 0 8px;accent-color:#e2462a;height:28px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1180px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:thin}
+nav a{flex:none;padding:0 15px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:800;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a[aria-current]{background:var(--teal);color:var(--bg)}
+nav a .ok{font-size:13px;color:var(--ok)}nav a[aria-current] .ok{color:inherit}
+h2{font-size:clamp(30px,5vw,42px)}
+.intro{color:var(--mute);margin:6px 0 18px;max-width:70ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;scroll-margin-top:72px}
+.tag{margin:0;font-size:13px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.04em}
+.q{font-size:20px;font-weight:700;margin:6px 0 0}
+.pill h3{font-size:clamp(24px,3.6vw,30px);margin:6px 0 10px;color:var(--teal)}
+.txt p{margin:8px 0}.txt ul{margin:8px 0;padding-left:22px}.txt li{margin:3px 0}
+.truco{background:color-mix(in srgb,var(--amb) 24%,var(--card));border-radius:14px;padding:10px 14px;margin:12px 0}
+.truco b:first-child{display:inline-block;background:var(--amb);color:#2a1a00;border-radius:8px;padding:0 8px;margin-right:6px;font-size:14px}
+.check{border-top:2px dashed var(--line);margin-top:16px;padding-top:12px}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--mute);font:800 11px Nunito,sans-serif;cursor:pointer;padding:0}
+.dots button.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dots button.ko{background:var(--bad);border-color:var(--bad);color:#fff}
+.dots button[aria-current]{outline:3px solid var(--amb);outline-offset:1px}
+.ans{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.opt{min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px Nunito,sans-serif;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default;color:var(--ink)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:48px;padding:0 20px;border-radius:14px;border:0;font:800 17px Nunito,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pri{background:var(--teal);color:var(--bg)}.sec{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.sm{min-height:40px;font-size:15px;padding:0 14px}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.fb{margin-top:10px;border-radius:14px}
+.fb.ok,.fb.bad,.fb.warn{padding:12px 16px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 13%,transparent)}.fb.ok h4{color:var(--ok)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 11%,transparent)}.fb.bad h4{color:var(--bad)}
+.fb.warn{background:color-mix(in srgb,var(--amb) 26%,transparent)}
+.fb h4{font-size:21px;margin-bottom:4px}.fb p{margin:4px 0}
+.fb.ok h4{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.prog{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
+.bar{height:8px;background:var(--soft);border-radius:4px;margin:6px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--amb);transition:width .3s}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.seg button{min-height:42px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.seg button small{font-weight:600;opacity:.8}
+/* mini visuales de la teoría */
+.cbar{display:grid;grid-template-columns:1fr 2fr 3fr;border-radius:12px;overflow:hidden;margin:10px 0;font-size:14px;font-weight:800;text-align:center}
+.cbar div{padding:8px 4px}.cbar div:nth-child(1){background:#d9e2e8;color:#13201f}.cbar div:nth-child(2){background:#8aa1b1;color:#fff}.cbar div:nth-child(3){background:#3d4a55;color:#fff}
+.cbar small{display:block;font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+@media(max-width:560px){.three{grid-template-columns:minmax(0,1fr)}}
+.three div{border-radius:14px;padding:10px;background:var(--soft);font-size:15px}
+.three b{display:block;font:800 20px "Bricolage Grotesque",sans-serif}
+.k1{border-top:6px solid #0b7d72}.k2{border-top:6px solid #ffb21e}.k3{border-top:6px solid #6a3fbf}
+.tl{list-style:none;padding:0!important;margin:10px 0;border-left:4px solid var(--teal)}
+.tl li{padding:3px 0 3px 12px;position:relative}.tl li::before{content:"";position:absolute;left:-8px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.tl b{color:var(--pur)}
+.codes{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;margin:8px 0}
+.codes b{display:inline-flex;align-items:center;justify-content:center;width:46px;height:34px;border:2px solid var(--teal);border-radius:8px;font-size:13px;color:var(--teal)}
+.tree{font-weight:700;background:var(--soft);border-radius:14px;padding:10px 14px;font-size:15px}
+.tree ul{margin:2px 0;padding-left:18px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+table.t th{color:var(--teal)}
+.sum .pill{margin-bottom:16px}
+/* clasificar */
+.boardlist{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.boardlist button{min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
+.boardlist button[aria-pressed=true]{border-color:var(--pur);background:color-mix(in srgb,var(--pur) 12%,var(--bg))}
+.boardlist button.done::after{content:" ✓";color:var(--ok)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:12px;border-radius:16px;background:var(--soft);border:2px dashed var(--line);margin:12px 0}
+.dchip{touch-action:none;user-select:none;-webkit-user-select:none;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:grab;box-shadow:0 2px 0 var(--line)}
+.dchip.sel{border-color:var(--pur);box-shadow:0 0 0 3px color-mix(in srgb,var(--pur) 35%,transparent)}
+.dchip.lift{opacity:.35}
+.dchip.done{cursor:default;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));box-shadow:none;min-height:36px;padding:5px 10px;font-size:14px}
+.dchip.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--bw,200px)),1fr));gap:10px}
+.bucket{border:2px solid var(--line);border-radius:16px;padding:10px;min-height:96px;background:var(--card);cursor:pointer;transition:border-color .15s,background .15s}
+.bucket h4{font-size:17px;margin:0 0 8px;color:var(--pur)}
+.bucket .in{display:flex;flex-wrap:wrap;gap:6px}
+.bucket.hot{border-color:var(--pur);background:color-mix(in srgb,var(--pur) 10%,var(--card))}
+.order .bucket{min-height:64px;display:flex;gap:10px;align-items:center}.order .bucket h4{margin:0;flex:none;width:2.2em}
+/* desarrollo */
+details.dev{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:0 0 10px;padding:0 16px}
+details.dev summary{cursor:pointer;font-weight:800;padding:14px 0;font-size:18px;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.dev summary::before{content:"+";flex:none;width:28px;height:28px;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--teal)}
+details.dev[open] summary::before{content:"–"}
+details.dev summary .st{margin-left:auto;flex:none;font-size:13px;color:var(--ok)}
+textarea{width:100%;min-height:150px;font:16px/1.5 Nunito,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.model{background:var(--soft);border-radius:14px;padding:12px 16px;margin:10px 0}
+.ideas label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.ideas input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.plan .box{padding:16px}.plan h3{font-size:22px;color:var(--pur)}
+.plan label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:15px}
+.plan input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.plan a{color:var(--teal);font-weight:800}
+.end{text-align:center}.end h3{font-size:46px;margin:6px 0;color:var(--teal)}
+.wrongs{text-align:left;font-size:15px}.wrongs li{margin:6px 0}
+footer{border-top:2px solid var(--line);color:var(--mute);font-size:14px;padding-bottom:80px}
+[hidden]{display:none!important}
+.pool:empty{display:none}
+@media(max-width:600px){.metals{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.mt{min-height:58px;padding:5px 2px;border-radius:9px}.mt b{font-size:19px}.mt span{font-size:10px}.mt small{font-size:9px}.mt.liq::after{font-size:9px;bottom:3px;padding:0 3px}.big{font-size:40px}.fact{font-size:15px}.boardlist{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-inline:-4px}.boardlist button{flex:none}.bucket{min-height:70px}.buckets{--bw:130px!important}.order .buckets{--bw:100%!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <div><h1>Taller de materiales</h1><p>Tecnología 2.º ESO · Tema 3: metales, plásticos y materiales de construcción</p></div>
+ <div class="score" aria-live="polite">
+  <div class="chip"><small>Puntos</small><b id="pts">0</b></div>
+  <div class="chip"><small>Racha</small><b id="stk">0</b></div>
+  <div class="chip"><small>Nivel</small><b id="lvl">Chatarra</b><div class="lvbar"><i id="lvb"></i></div></div>
+ </div>
+</div></header>
+
+<section class="hero band" aria-label="Termómetro de fusión"><div class="wrap">
+ <div class="metals" id="metals"></div>
+ <div class="read">
+  <p class="lab">Termómetro de fusión: sube la temperatura</p>
+  <div class="big" id="temp">20 °C</div>
+  <p class="fact" id="fact"></p>
+  <input type="range" id="tr" min="0" max="1000" value="177" aria-label="Temperatura">
+  <div class="ctl">
+   <button class="btn sec sm" data-t="20">Ambiente</button>
+   <button class="btn sec sm" data-t="200">200 °C</button>
+   <button class="btn sec sm" data-t="1000">Alto horno</button>
+   <button class="btn sec sm" data-t="1500">Vidrio</button>
+  </div>
+ </div>
+</div></section>
+
+<nav aria-label="Apartados"><div class="scroll" id="nav"></div></nav>
+<main class="band"><div class="wrap" id="main"></div></main>
+<footer class="band"><div class="wrap btns" style="justify-content:space-between">
+ <span>Tu progreso se guarda en este dispositivo.</span>
+ <button class="btn sec sm" id="reset">Reiniciar progreso</button>
+</div></footer>
+
+<script>
+/* ======================= CONTENIDO ======================= */
+const NAV=[['plan','Plan'],['metales','Metales'],['plasticos','Plásticos'],['trabajo','Trabajar plásticos'],['ambiente','Reciclaje'],['construccion','Construcción'],['test','Test'],['usarias','¿Qué usarías?'],['clasifica','Clasifica'],['desarrollo','Desarrollo']];
+
+const TEORIA={
+metales:{t:'1. Los metales',i:'Once píldoras cortas. Lee cada una y contesta la pregunta rápida para ganar puntos. Si prefieres repasarlo todo seguido, pulsa «Ver resumen».',p:[
+{t:'¿Por qué usamos tanto los metales?',h:`<p>Muchísimos objetos que nos rodean llevan <b>metal</b>. Algunos se conocen desde la <b>Antigüedad</b> (hierro, cobre, oro, plata, estaño, plomo, zinc…) y otros se descubrieron más tarde (cromo, titanio, magnesio…).</p><p>Desde el <b>siglo XVIII</b> se usan para máquinas, herramientas y transportes. Son materiales de <b>uso técnico</b> gracias a sus propiedades, que se dividen en dos grupos:</p><ul><li><b>Propiedades físicas</b>: tienen que ver con la estructura interna del material y cómo se comporta ante agentes externos (luz, calor, electricidad).</li><li><b>Propiedades mecánicas</b>: cómo se comporta ante <b>esfuerzos</b> y movimientos (golpes, estirones, rayas…).</li></ul>`,tr:'Si para comprobarla tienes que <b>hacerle algo con fuerza</b> (rayar, golpear, estirar), es <b>mecánica</b>. Si basta con mirar, medir o calentar, es <b>física</b>.',q:['La dureza de un metal es una propiedad…',['mecánica','física','química','eléctrica'],'La dureza mide la resistencia a ser rayado: es un esfuerzo, así que es mecánica.']},
+{t:'Propiedades físicas de los metales',h:`<ul><li><b>Brillo</b>: brillo metálico, reflejan la luz.</li><li><b>Color</b>: casi todos grises; el aluminio y el titanio son blancos, el oro amarillo y el cobre rojizo.</li><li><b>Densidad</b>: el más ligero es el litio (534 kg/m³) y el más pesado el osmio (22 600 kg/m³). Si es <b>menor de 5 000 kg/m³</b> es un metal <b>ligero</b>; si la supera (la mayoría), es <b>pesado</b>.</li><li><b>Punto de fusión</b>: funden por encima de <b>200 °C</b>, por eso son sólidos a temperatura ambiente. Excepción: el <b>mercurio</b>, que funde a −39 °C y es líquido.</li><li><b>Conductividad</b>: excelentes conductores del calor y de la electricidad. Los mejores: <b>plata, cobre y aluminio</b>.</li></ul>`,tr:'Las 5 físicas: <b>B</b>rillo, <b>C</b>olor, <b>D</b>ensidad, <b>P</b>unto de fusión, <b>C</b>onductividad → «<b>B</b>ea <b>C</b>ome <b>D</b>ulces <b>P</b>or <b>C</b>asa».',q:['El titanio tiene una densidad de 4 540 kg/m³. ¿Cómo lo clasificamos?',['Metal ligero','Metal pesado','No es un metal','Depende de su color'],'4 540 es menor que 5 000 kg/m³, así que es un metal ligero.']},
+{t:'Propiedades mecánicas: dureza, tenacidad y plasticidad',h:`<ul><li><b>Dureza</b> (resistencia a ser rayado): muy variable. Hay metales blandos que se rayan fácilmente, como el <b>estaño, el plomo o el aluminio</b>, y otros muy duros como el <b>cromo, el volframio o el níquel</b>.</li><li><b>Tenacidad</b>: en general resisten bien los <b>golpes</b> y los impactos.</li><li><b>Plasticidad</b>: en general son plásticos: <b>no recuperan su forma</b> después de un esfuerzo.</li></ul><p>Ojo: dureza y tenacidad no son lo mismo. El vidrio raya el aluminio (es más duro), pero con un golpe el vidrio se rompe y el aluminio aguanta (el aluminio es más tenaz).</p>`,tr:'<b>Dureza = rayar</b> · <b>Tenacidad = golpear</b> · <b>Plasticidad = deformar y que se quede así</b>.',q:['Con la punta de un vidrio se puede rayar un perfil de aluminio. ¿Qué material es más duro?',['El vidrio','El aluminio','Los dos igual','No se puede saber'],'El que raya al otro es el más duro: el vidrio. (Pero el aluminio es más tenaz, porque aguanta los golpes.)']},
+{t:'Ductilidad y maleabilidad',h:`<p>Gracias a su tenacidad y plasticidad, los metales se pueden estirar en hilos o aplastar en planchas.</p><ul><li><b>Ductilidad</b>: capacidad de ser <b>estirado en hilos</b> cuando se somete a esfuerzos de <b>tracción</b>. Ejemplo: el hilo de cobre de los cables o el carrete de estaño para soldar.</li><li><b>Maleabilidad</b>: capacidad de ser <b>extendido en planchas o láminas</b> frente a esfuerzos de <b>compresión</b>. Ejemplo: el papel de aluminio.</li></ul>`,tr:'<b>Dúctil → hilo → tirar (tracción)</b>. <b>Maleable → lámina → aplastar (compresión)</b>. Piensa en la «M» de «Maleable» y de «laMina».',q:['El papel de aluminio es una prueba de que el aluminio es…',['maleable','dúctil','tenaz','duro'],'Se ha extendido en una lámina finísima por compresión: eso es maleabilidad.']},
+{t:'Las aleaciones',h:`<p>Para mejorar las propiedades de los metales puros, se <b>mezclan entre sí</b> y se obtienen <b>aleaciones</b>, que son más <b>duras, tenaces y resistentes</b> que los metales por separado.</p><ul><li><b>Acero</b> = hierro + carbono (y a veces otros elementos).</li><li><b>Bronce</b> = cobre + estaño.</li><li>También hay aleaciones de cobre y zinc.</li></ul><p>Curiosidad: el oro de <b>18 quilates</b> tiene 18 partes de oro de cada 24; la plata de <b>975 milésimas</b> tiene 975 partes de plata de cada 1 000. El resto son otros metales que la hacen más dura.</p>`,tr:'«<b>Bronce</b>: <b>C</b>obre y <b>E</b>staño» → piensa en una <b>CE</b>rradura de bronce.',q:['¿Qué es el bronce?',['Una aleación de cobre y estaño','Un metal puro','Una aleación de hierro y carbono','Un tipo de plástico'],'El bronce es la aleación de cobre y estaño.']},
+{t:'Metales férricos: hierro dulce, acero y fundición',h:`<p>Los <b>férricos</b> son los derivados del <b>hierro</b> y suponen el <b>90 %</b> de los metales que se usan en la industria. Se distinguen por la cantidad de <b>carbono</b>:</p><div class="cbar"><div>Hierro dulce<small>&lt; 0,1 % C</small></div><div>Acero<small>0,1 – 1,76 % C</small></div><div>Fundición<small>1,76 – 6,67 % C</small></div></div><ul><li><b>Hierro dulce o puro</b>: blanco plateado, densidad 7 870 kg/m³, funde a 1 538 °C, buen conductor y se magnetiza fácilmente. Es tenaz, dúctil y maleable: admite la <b>forja</b> (por eso se llama <b>hierro forjado</b>). Se <b>oxida con facilidad</b>.</li><li><b>Fundiciones</b>: se obtienen en el <b>alto horno</b> a partir de minerales de hierro. También se llaman <b>arrabio</b>.</li><li><b>Aceros</b>: hierro + carbono, y se les añaden otros elementos (silicio, manganeso, cromo, níquel, volframio) para conseguir propiedades concretas.</li></ul>`,tr:'El carbono va subiendo: «<b>Dulce</b> casi nada, <b>Acero</b> un poco, <b>Fundición</b> mucho». Dos números para recordar: <b>0,1</b> y <b>1,76</b>.',q:['Un material de hierro con un 1 % de carbono es…',['acero','hierro dulce','fundición','bronce'],'Entre el 0,1 % y el 1,76 % de carbono es acero.']},
+{t:'Tipos de acero',h:`<div class="three"><div class="k1"><b>&lt; 1 %</b>No aleados. Duros, tenaces, dúctiles y maleables. <i>Clavos, tornillos, bisagras, chapas de carrocería.</i></div><div class="k2"><b>1 – 5 %</b>Baja aleación. Muy duros y tenaces, pero menos dúctiles. <i>Herramientas y rodamientos.</i></div><div class="k3"><b>&gt; 5 %</b>Alta aleación. Medianamente duros y muy resistentes a la oxidación. El más conocido: <b>acero inoxidable</b>. <i>Depósitos, cubiertas.</i></div></div><p>Los porcentajes son de <b>otros metales</b> añadidos al acero (no de carbono).</p>`,tr:'Cuanto más metal añadido, más resiste la oxidación: el <b>inoxidable</b> está en el grupo de <b>más del 5 %</b>.',q:['¿Con qué tipo de acero se fabrican herramientas y rodamientos?',['Baja aleación (1–5 %)','No aleado (menos del 1 %)','Alta aleación (más del 5 %)','Hierro dulce'],'Los aceros de baja aleación son muy duros y tenaces: ideales para herramientas y rodamientos.']},
+{t:'El alto horno',h:`<p>El <b>alto horno</b> es una planta industrial donde se obtiene hierro en un <b>proceso continuo</b>.</p><ul><li>Materias primas: <b>mineral de hierro, carbón de coque y caliza</b>. Se cargan en las <b>tolvas</b> y entran por la parte <b>superior</b>.</li><li>Se inyecta <b>aire precalentado a 1 000 °C</b> que quema el coque.</li><li>Se obtiene <b>arrabio</b> (hierro fundido) y <b>escoria</b> (impurezas).</li><li>La escoria es <b>menos densa</b> y <b>flota</b> sobre el arrabio, así se pueden separar por la parte inferior.</li></ul>`,tr:'Receta del alto horno: «<b>Mi Coche Corre</b>» → <b>M</b>ineral de hierro, <b>C</b>oque, <b>C</b>aliza.',q:['¿Por qué se puede separar la escoria del arrabio?',['Porque es menos densa y flota','Porque es más pesada y se hunde','Porque es un gas','Porque se queda en las tolvas'],'La escoria flota sobre el arrabio porque es menos densa.']},
+{t:'Metales no férricos',h:`<p>Son los que <b>no proceden del hierro</b>:</p><ul><li><b>Aluminio</b>: muy abundante en la corteza terrestre, pero nunca puro (combinado formando silicatos). Muy <b>ligero</b>, dúctil y maleable. Coches, estructuras ligeras, puertas, ventanas, ollas, cacerolas, tapas, envases.</li><li><b>Cobre</b>: de los más antiguos. Rojizo y brillante; se estira en hilos muy finos. Componentes <b>eléctricos y electrónicos</b> por su buena conductividad. Forma aleaciones como el bronce.</li><li><b>Zinc</b>: gris azulado y brillante, <b>blando y frágil</b>. En <b>planchas para cubiertas</b> de edificios.</li><li><b>Cromo</b>: descubierto a finales del siglo XVIII. Blanco brillante, <b>muy resistente a la oxidación y a la corrosión</b>, de los más <b>duros</b> que existen. Se usa para el <b>cromado</b> de piezas.</li></ul>`,tr:'<b>Al</b> = ligero · <b>Cu</b> = cables · <b>Zn</b> = tejados · <b>Cr</b> = brillo duro.',q:['¿Qué metal se usa en planchas para las cubiertas de edificios?',['Zinc','Cromo','Cobre','Mercurio'],'El zinc se suele emplear en forma de planchas para cubiertas.']},
+{t:'Reciclar metales',h:`<p>En 2009, un 4 % de la basura en España era metal (unas 600 000 toneladas). Se pueden reciclar los férricos, el aluminio y los metales preciosos.</p><ul><li><b>Férricos</b> (hierro y acero) → se recuperan como <b>chatarra</b>: 1) en los <b>desguaces</b> se clasifican, se empaquetan y se envían a las acerías; 2) en las <b>siderurgias</b> la chatarra se mezcla con arrabio en hornos de recuperación; 3) el acero obtenido tiene <b>la misma calidad</b> que el nuevo y se lamina.</li><li><b>Aluminio</b>: su reciclado es de los más <b>rentables</b>, se recupera casi todo. Se separa, se funde en <b>recuperadores</b> y se hacen <b>lingotes</b>. Reciclar 1 kg gasta solo el <b>5 %</b> de la energía que hace falta para obtener 1 kg nuevo.</li><li><b>Preciosos</b> (oro, plata): están en circuitos, fotografía y joyería. Se disuelven con procesos químicos, se filtran y se tratan con métodos electroquímicos.</li></ul><p>Reciclar supone <b>ahorro de energía y de materias primas</b> y menos vertederos.</p>`,tr:'Aluminio reciclado = <b>5 %</b> de la energía: ¡ahorra el 95 %!',q:['Producir 1 kg de aluminio reciclado consume…',['el 5 % de la energía que uno nuevo','el doble de energía','la misma energía','el 50 % de la energía'],'Solo un 5 %: por eso reciclar aluminio es tan rentable.']},
+{t:'Metales peligrosos',h:`<p>Tirarlos sin control daña el medioambiente y la salud:</p><ul><li><b>Cadmio</b>: metal pesado muy contaminante. Baterías, acumuladores, pigmentos y pinturas. Obliga a depurar las aguas residuales.</li><li><b>Plomo</b>: el cuerpo <b>no puede eliminarlo</b>. Por eso se quitó de las gasolinas y se usa cada vez menos en pinturas.</li><li><b>Mercurio</b>: pilas de botón y termómetros. <b>Contamina las aguas</b>; hay que llevarlo a <b>contenedores especiales</b>.</li></ul>`,tr:'Los tres peligrosos: «<b>Ca</b>da <b>Plo</b>mazo <b>Merc</b>e la pena evitarlo» → <b>Cadmio, Plomo, Mercurio</b>.',q:['¿Qué metal se eliminó de las gasolinas porque el cuerpo no puede expulsarlo?',['Plomo','Cadmio','Aluminio','Cromo'],'El plomo: el organismo es incapaz de eliminarlo.']}
+]},
+plasticos:{t:'2. Los plásticos',i:'Nueve píldoras: qué son, de dónde salen, sus propiedades y los dos grandes grupos (¡lo que más cae!).',p:[
+{t:'¿Qué es un plástico?',h:`<p>«Plástico» significa que un material no es elástico, pero desde finales del <b>siglo XIX</b> también es el nombre de un grupo de materiales que se obtienen <b>transformando sustancias naturales</b> o por <b>síntesis industrial</b>.</p><p>Su estructura es una molécula sencilla, el <b>monómero</b>, que se repite muchas veces formando cadenas largas: los <b>polímeros</b>. El proceso químico se llama <b>polimerización</b>.</p>`,tr:'<b>Mono</b> = uno (la pieza) · <b>Poli</b> = muchos (la cadena). Como una pieza de construcción y una torre de piezas.',q:['¿Cómo se llama la molécula simple que se repite para formar un plástico?',['Monómero','Polímero','Átomo de carbono','Aleación'],'El monómero se repite y forma cadenas largas llamadas polímeros.']},
+{t:'¿De dónde salen? Origen de los plásticos',h:`<div class="three"><div class="k3"><b>Mineral</b>El <b>petróleo</b> es la principal materia prima de los plásticos sintéticos. También el <b>gas natural</b> y la <b>hulla</b>.</div><div class="k1"><b>Vegetal</b>Del <b>látex</b> de algunos árboles tropicales salen gomas y cauchos. De la <b>celulosa</b>, el celofán y el celuloide.</div><div class="k2"><b>Animal</b>De la <b>caseína</b> de la leche se obtiene la <b>galalita</b>, con la que se fabrican peines y botones.</div></div>`,tr:'«La vaca da <b>caseína</b> → <b>galalita</b>» (las dos con «a» de animal).',q:['La galalita se fabrica a partir de…',['la caseína de la leche','el látex de los árboles','el petróleo','la celulosa'],'La caseína es una sustancia de la leche: origen animal.']},
+{t:'Propiedades de los plásticos',h:`<table class="t"><tr><th colspan="2">Físicas</th></tr><tr><td><b>Densidad</b></td><td>Baja: entre 20 y 2 500 kg/m³.</td></tr><tr><td><b>Punto de fusión</b></td><td>Bajo: ningún plástico funde por encima de <b>200 °C</b>.</td></tr><tr><td><b>Solubilidad</b></td><td>Insolubles en agua y en la mayoría de disolventes. Algunos resisten bien los ácidos.</td></tr><tr><td><b>Conductividad</b></td><td>Muy baja: excelentes <b>aislantes térmicos y eléctricos</b>.</td></tr><tr><th colspan="2">Mecánicas</th></tr><tr><td><b>Dureza</b></td><td>Blandos: se rayan, perforan y cortan con facilidad.</td></tr><tr><td><b>Tenacidad</b></td><td>Variable: algunos son muy resistentes.</td></tr><tr><td><b>Elasticidad</b></td><td>La mayoría son plásticos, pero los <b>elastómeros</b> son elásticos.</td></tr><tr><td><b>Moldeabilidad</b></td><td>Los <b>termoplásticos</b> se moldean fácilmente en caliente.</td></tr></table>`,tr:'Compara con los metales: los metales <b>conducen</b> y funden por <b>encima</b> de 200 °C; los plásticos <b>aíslan</b> y funden por <b>debajo</b> de 200 °C.',q:['¿Por qué los enchufes y los mangos de las sartenes son de plástico?',['Porque son buenos aislantes térmicos y eléctricos','Porque son muy densos','Porque conducen la electricidad','Porque funden a más de 1 000 °C'],'Su conductividad es muy baja: aíslan del calor y de la electricidad.']},
+{t:'Termoestables y termoplásticos',h:`<p>Según cómo se comportan con el <b>calor</b>, hay dos grandes grupos:</p><ul><li><b>Termoestables</b>: una vez calentados y conformados, <b>no pueden volver a fundirse</b>, porque se degradan.</li><li><b>Termoplásticos</b>: pueden <b>volver a fundirse varias veces</b> sin que cambien sus características.</li></ul><p>Por eso los termoplásticos son los que mejor se <b>reciclan</b> y los únicos que se pueden <b>conformar</b> (doblar en caliente) en el taller.</p>`,tr:'<b>Termoestable</b> = huevo frito: una vez hecho, ya no vuelve atrás. <b>Termoplástico</b> = chocolate: se derrite y se vuelve a moldear.',q:['Un plástico que se puede fundir y moldear muchas veces es…',['termoplástico','termoestable','un elastómero siempre','una fibra natural'],'Los termoplásticos se pueden volver a fundir sin cambiar.']},
+{t:'Los termoestables',h:`<table class="t"><tr><th>Plástico</th><th>Cómo es</th><th>Usos</th></tr><tr><td><b>Resinas fenólicas</b> (baquelita)</td><td>Duras, frágiles, oscuras, resisten el calor</td><td>Mangos de utensilios de cocina, carcasas de aparatos eléctricos</td></tr><tr><td><b>Melamina</b></td><td>Incolora (se puede teñir), inalterable a la luz, dura, aislante del calor</td><td>Juguetes, utensilios de cocina, láminas para tableros de aglomerado</td></tr><tr><td><b>Urea-formaldehído</b></td><td>Color claro, inalterable a la luz</td><td>Adhesivos, perchas, objetos moldeados, láminas de recubrimiento</td></tr><tr><td><b>Resinas epoxi</b></td><td>Con catalizador se endurecen; aislantes y resistentes</td><td>Con fibra de carbono: laminados de gran resistencia</td></tr><tr><td><b>Poliéster</b></td><td>Incoloro, fácil de teñir</td><td>Con fibra de vidrio: cubiertas, depósitos, cascos. En fibra: tejidos</td></tr><tr><td><b>Poliuretano</b></td><td>Muy variado; el más conocido es la <b>gomaespuma</b></td><td>Esponjas y colchonetas</td></tr></table>`,tr:'Los 6 termoestables: «<b>M</b>i <b>B</b>isabuela <b>E</b>ra <b>U</b>na <b>P</b>ianista <b>P</b>rofesional» → <b>M</b>elamina, <b>B</b>aquelita, <b>E</b>poxi, <b>U</b>rea, <b>P</b>oliéster, <b>P</b>oliuretano.',q:['¿Cuál de estos plásticos es termoestable?',['Baquelita','PVC','PET','Polipropileno'],'La baquelita (resina fenólica) es termoestable; los otros tres son termoplásticos.']},
+{t:'Los termoplásticos (1.ª parte)',h:`<table class="t"><tr><th>Plástico</th><th>Cómo es</th><th>Usos</th></tr><tr><td><b>PVC</b> (cloruro de polivinilo)</td><td>Flexible o rígido, fácil de cortar y moldear, resiste los agentes químicos</td><td>Tuberías, mangueras, ropa impermeable, aislante de cables</td></tr><tr><td><b>Polietileno de alta densidad</b></td><td>Incoloro, moldeable, rígido y muy resistente; se ablanda a 120 °C</td><td>Envases de líquidos, tuberías, cubetas, jeringuillas, papeleras, contenedores</td></tr><tr><td><b>PET</b> (polietileno tereftalato)</td><td>Incoloro, se deforma fácilmente sin romperse; se ablanda a 150 °C</td><td>Botellas para líquidos, bolsas, juguetes, bandejas</td></tr><tr><td><b>Polipropileno</b></td><td>Opaco, rígido, muy resistente; se dobla muchas veces sin romperse; 150 °C</td><td>Cajas de comida, muebles, tapas, botellas</td></tr></table>`,tr:'<b>PET</b> → botella de agua. <b>PVC</b> → tubería. <b>Polipropileno</b> → la caja de fruta que se dobla y no se rompe.',q:['¿Qué plástico se dobla muchas veces sin romperse y se usa en cajas de comida?',['Polipropileno','Poliestireno sólido','Baquelita','Metacrilato'],'El polipropileno es rígido y muy resistente, y aguanta dobleces repetidos.']},
+{t:'Los termoplásticos (2.ª parte)',h:`<table class="t"><tr><th>Plástico</th><th>Cómo es</th><th>Usos</th></tr><tr><td><b>Poliestireno sólido</b></td><td>Incoloro (se tiñe), resiste químicos, duro y frágil</td><td>Películas aislantes, regletas, bolígrafos, útiles de dibujo, maquinillas</td></tr><tr><td><b>Porexpán</b> («corcho blanco»)</td><td>Blando, de baja densidad, excelente <b>aislante térmico</b></td><td>Embalajes, cubetas, aislante de edificios</td></tr><tr><td><b>Metacrilato</b> (plexiglás)</td><td>Transparente, blando y deformable</td><td>Faros, intermitentes, objetos de decoración</td></tr><tr><td><b>Poliamidas</b> (nailon, perlón)</td><td>Hechas a partir del carbón; resistentes y tenaces</td><td>Cuerdas, tejidos, cables, correas de transmisión</td></tr><tr><td><b>Teflón</b></td><td>Muy duro, tenaz y muy resistente al calor, pero caro</td><td>Juntas aislantes, cojinetes, revestimiento de sartenes</td></tr></table>`,tr:'Truco del porexpán: es casi todo <b>aire</b> → pesa poco y <b>aísla del calor</b>. Por eso las bandejas de carne son de porexpán.',q:['¿Qué plástico se usa para el revestimiento de las sartenes?',['Teflón','Porexpán','Metacrilato','PET'],'El teflón aguanta muy bien el calor.']},
+{t:'Elastómeros y fibras',h:`<ul><li><b>Elastómeros</b>: plásticos con <b>mucha elasticidad</b>. La mayoría son <b>termoestables</b> (caucho sintético, neopreno), pero también hay termoplásticos (TPU y copoliamidas). Se usan en <b>balones, mangueras, retenes, neumáticos, suelas</b> e incluso ropa.</li><li><b>Fibras sintéticas</b>: se fabrican en laboratorios o en la industria (nailon, dacrón, fibras acrílicas) y sustituyen o complementan al algodón, la seda o la lana. Resisten la tracción, las arrugas y el desgaste, son ligeras y absorben poca humedad.</li></ul>`,tr:'Elastómero = <b>elástico</b>: estira y vuelve. Piensa en un <b>balón</b> o una <b>rueda</b>.',q:['La mayoría de los elastómeros (caucho sintético, neopreno) son…',['termoestables','termoplásticos','metales','fibras naturales'],'La mayoría son termoestables, aunque hay algunos termoplásticos como el TPU.']},
+{t:'Cronología del plástico',h:`<p>Los plásticos se desarrollaron sobre todo entre mediados del siglo XIX y mediados del XX. Las fechas más importantes:</p><ul class="tl"><li><b>1839</b> Goodyear descubre la vulcanización del caucho.</li><li><b>1862</b> Parkes presenta la parkesina, el primer material plástico.</li><li><b>1869</b> Hyatt fabrica el celuloide.</li><li><b>1897</b> Spitteler obtiene la galalita (de la leche).</li><li><b>1909</b> Baekeland crea la <b>baquelita</b>, primer plástico por polimerización.</li><li><b>1928</b> Bauer: polimetacrilato de metilo (plexiglás).</li><li><b>1933</b> Se descubre por azar el polietileno.</li><li><b>1935</b> Carothers sintetiza la primera poliamida: el <b>nailon</b>.</li><li><b>1938</b> Plunkett descubre el teflón; empieza la producción del PVC.</li><li><b>1941</b> Se patenta el PET.</li><li><b>1954</b> Natta sintetiza el polipropileno.</li></ul>`,tr:'Quédate al menos con <b>1909 = baquelita</b>, el primer plástico sintético por polimerización.',q:['¿Qué plástico, creado en 1909, fue el primero obtenido por polimerización?',['La baquelita','El PET','El teflón','El nailon'],'Baekeland desarrolló la baquelita en 1909.']}
+]},
+trabajo:{t:'Trabajar con plásticos',i:'El proceso de taller tiene 5 fases. Seis píldoras con las herramientas de cada una.',p:[
+{t:'Las 5 fases del trabajo con plásticos',h:`<ol><li><b>Preparación</b>: medir, trazar y sujetar.</li><li><b>Conformación</b>: cambiar la forma sin quitar material (plegar, doblar).</li><li><b>Mecanizado</b>: cortar, serrar, taladrar.</li><li><b>Unión</b>: pegar o atornillar.</li><li><b>Acabado</b>: limar, lijar, rematar.</li></ol><p>En el aula taller se usan plásticos fáciles de mecanizar: <b>PVC, metacrilato, PET, porexpán y melamina</b>.</p>`,tr:'«<b>P</b>rimero <b>C</b>ambio, <b>M</b>ecanizo, <b>U</b>no y <b>A</b>cabo» → P-C-M-U-A.',q:['¿Cuál es la fase que va justo después de la conformación?',['Mecanizado','Unión','Preparación','Acabado'],'Preparación → Conformación → Mecanizado → Unión → Acabado.']},
+{t:'Preparación: medida, trazado y sujeción',h:`<ul><li><b>Medida</b>: establecer las dimensiones de la pieza.</li><li><b>Trazado</b>: marcar sobre el material las medidas (de un plano de montaje).</li><li>Herramientas de medida y trazado: <b>flexómetro, reglas, escuadras, compás</b>, y <b>lapiceros o punzones</b> para marcar.</li><li><b>Sujeción</b>: la pieza debe estar bien sujeta a la mesa con el <b>tornillo de banco</b>, <b>sargentos</b> y <b>gatos</b>.</li><li>Como los plásticos son <b>blandos</b>, se ponen <b>láminas de otro material</b> entre la herramienta y la pieza para que no se marque.</li></ul>`,tr:'Plástico blando + sargento = marca. Solución: <b>una lámina protectora</b> en medio.',q:['¿Por qué se pone una lámina entre el sargento y la pieza de plástico?',['Para que el plástico, que es blando, no se marque','Para que la pieza se caliente','Para conducir la electricidad','Para que se pegue mejor'],'Los plásticos son blandos y las herramientas de sujeción los marcarían.']},
+{t:'Conformación: plegadora y dobladora',h:`<p>La <b>conformación</b> cambia la forma del material <b>sin quitarle nada</b>. Solo sirve para <b>termoplásticos</b>, que se ablandan con calor y se endurecen al enfriarse.</p><ul><li><b>Plegado</b> con la <b>plegadora</b>: 1) traza la línea a lápiz; 2) conecta y espera a que el <b>filamento</b> se caliente; 3) coloca la línea sobre el filamento; 4) cuando esté caliente, pliégalo a mano. ¡Cuidado, el filamento quema!</li><li><b>Doblado</b> con la <b>dobladora</b> (cuando quieres un <b>ángulo preciso</b>): sujeta la lámina ya calentada con la línea en la articulación, mueve el soporte móvil hasta el ángulo del transportador, fíjalo con el tornillo y espera a que se enfríe.</li><li><b>Formas redondeadas</b>: soporte curvo de madera, marca con rotulador, calienta con un <b>soplete</b> moviendo el plástico para que no se funda, ponlo sobre el soporte y deja enfriar.</li></ul>`,tr:'<b>Dobladora</b> = tiene <b>transportador</b> → ángulo exacto.',q:['¿Qué plásticos se pueden conformar con la plegadora?',['Solo los termoplásticos','Solo los termoestables','Todos','Ninguno'],'Solo los termoplásticos se ablandan con el calor y vuelven a endurecerse.']},
+{t:'Mecanizado: corte, aserrado y taladrado',h:`<ul><li><b>Corte</b> (láminas delgadas): <b>tijeras</b> para láminas finas y flexibles; <b>cúter</b> para láminas delgadas y rígidas (como con el cartón).</li><li><b>Aserrado</b> (planchas de grosor medio): <b>serrucho ordinario</b> y <b>sierra de marquetería</b>. Marca la línea a lápiz y luego con cúter, fija la pieza con el tornillo de banco, sierra y lima o lija las rebabas.</li><li><b>Taladrado</b> (hacer agujeros): manual con <b>barrena, berbiquí o taladradora manual</b>; con máquina, <b>taladradora portátil o de columna</b>. Fija la pieza, elige herramienta y calibre, y ten cuidado cuando la broca vaya a atravesar para que <b>no se astille</b>.</li><li><b>Cortadora de porexpán</b>: un <b>hilo</b> tenso en un <b>bastidor</b> se calienta con la corriente y corta el porexpán. Corta con ángulos entre <b>0° y 45°</b>.</li></ul>`,tr:'Fino → <b>tijeras</b>. Delgado y rígido → <b>cúter</b>. Grueso → <b>sierra</b>. Agujero → <b>taladro</b>. Porexpán → <b>hilo caliente</b>.',q:['¿Cómo corta la cortadora de porexpán?',['Con un hilo que se calienta','Con una sierra de dientes','Con tijeras','Con un chorro de arena'],'El hilo cortador se calienta con la corriente y funde el porexpán a su paso.']},
+{t:'Unión: pegado y atornillado',h:`<ul><li><b>Pegado</b>: unión <b>fija</b> con un <b>adhesivo</b>. Tipos: <b>termofusibles</b> (pistola con barras), <b>instantáneos</b> (para poliestireno, metacrilato y PVC; muy resistentes pero <b>tóxicos y dañan la piel</b>) y <b>especiales</b> (por ejemplo, para porexpán). Proceso: protege con cinta las zonas que no se unen, reparte el pegamento y presiona hasta que endurezca.</li><li><b>Atornillado</b>: unión <b>desmontable</b> con tirafondos, tornillos, tuercas y arandelas. Con <b>tirafondo</b>, el agujero es <b>menor</b> que el tirafondo; con <b>tornillo y tuerca</b>, <b>mayor</b>. La <b>arandela</b> evita que la tuerca se desplace.</li></ul>`,tr:'<b>Pegar = para siempre</b>. <b>Atornillar = se puede desmontar</b>.',q:['Si usas un tirafondo, el agujero debe ser…',['menor que el tirafondo','mayor que el tirafondo','igual que la tuerca','no hace falta agujero'],'El tirafondo tiene que «morder» el material, así que el orificio es más pequeño.']},
+{t:'Acabado',h:`<ul><li>La superficie de los plásticos normalmente <b>no necesita</b> tratamientos. Además, <b>pinturas y barnices no se fijan bien</b>.</li><li>A veces se hacen operaciones previas: pulido, tapaporos, selladores o <b>chorreado de arena</b>.</li><li>Conviene <b>rematar los bordes</b> para quitar aristas y rebabas, que quedan feas y pueden cortar.</li><li>Herramientas abrasivas: <b>limas de estriado fino</b>, <b>lijas de grano fino (200 a 600)</b> o cuchillas.</li><li>En la industria está <b>automatizado</b>: chorreo de materiales abrasivos (arena), girando las piezas para que quede uniforme.</li></ul><div class="tree">Acabados<ul><li>Sin necesidad de acabado extra</li><li>Necesita remate: <b>manual</b> (lija, pintado) o <b>mecánico</b> (chorreo o lijado, pintado)</li></ul></div>`,tr:'Lima y lija <b>finas</b>: el plástico es blando y una lima gruesa lo destroza.',q:['¿Qué lijas se usan para el acabado de plásticos?',['De grano fino, entre 200 y 600','De grano muy grueso, entre 20 y 40','Ninguna, solo pintura','Lijas metálicas'],'Lijas de grano fino (200 a 600) para no estropear un material blando.']}
+]},
+ambiente:{t:'3. Plásticos y medio ambiente',i:'Dos píldoras: qué hacemos con los residuos plásticos y los códigos de reciclaje.',p:[
+{t:'Vertedero, incineración o reciclaje',h:`<p>En la Unión Europea se generan unos <b>16 millones de toneladas</b> de plástico al año (unos <b>31 kg por persona</b>) y solo se recicla alrededor del <b>40 %</b>.</p><div class="three"><div style="border-top:6px solid #d64545"><b>Vertedero</b><b style="font-size:14px">La peor opción.</b> No sueltan nada tóxico, pero duran cientos de años, estropean el paisaje y crean capas que dañan el suelo. Existen plásticos <b>compostables</b> que se descomponen antes.</div><div class="k2"><b>Incineración</b><b style="font-size:14px">No es óptima.</b> Los plásticos dan mucha energía al quemarse (energía térmica) en incineradoras con <b>filtros</b>, pero se generan residuos.</div><div style="border-top:6px solid #15803d"><b>Reciclaje</b><b style="font-size:14px">La mejor opción.</b> Sobre todo para <b>termoplásticos</b>. Primero hay que <b>separar</b> por tipos y quitar materia orgánica, papel y metales. Con el plástico reciclado se hacen bolsas de basura, macetas, bidones, postes, tuberías…</div></div>`,tr:'Semáforo: <b style="background:#15803d;color:#fff">Reciclar</b> verde, <b>Incinerar</b> ámbar, <b style="background:#d64545;color:#fff">Vertedero</b> rojo.',q:['¿Por qué los termoestables son difíciles de reciclar?',['Porque no pueden volver a fundirse sin degradarse','Porque son metales','Porque pesan mucho','Porque son tóxicos'],'Los termoestables se degradan con el calor y necesitan tratamientos complejos.']},
+{t:'Los códigos de reciclaje (del 1 al 7)',h:`<p>El número dentro del triángulo indica el tipo de plástico. Del 1 (más fácil de reciclar) al 7 (más difícil).</p><div class="codes"><b>1 PET</b><span>Botellas de refresco, agua y aceite</span><b>2 HDPE</b><span>Botellas de leche, champú, gel y productos de limpieza</span><b>3 PVC</b><span>Tubos, cañerías, juguetes, aislantes de cables</span><b>4 LDPE</b><span>Bolsas de plástico y film transparente</span><b>5 PP</b><span>Tapones de botella, envases para alimentos sólidos</span><b>6 PS</b><span>Tarrinas de yogur, bandejas de carne, pescado o comida rápida</span><b>7 Otros</b><span>Biberones, CD y DVD, piezas de coche</span></div>`,tr:'<b>1</b> = botella de agua · <b>4</b> = bolsa · <b>6</b> = yogur.',q:['Una tarrina de yogur lleva el código…',['6 · PS (poliestireno)','1 · PET','3 · PVC','7 · Otros'],'Tarrinas de yogur y bandejas de carne: 6, poliestireno.']}
+]},
+construccion:{t:'4. Materiales de construcción',i:'Seis píldoras. Sin contar metales ni plásticos, los materiales de construcción se dividen en naturales y transformados.',p:[
+{t:'La gran clasificación',h:`<div class="tree">Materiales de construcción<ul><li><b>Naturales</b><ul><li>Pétreos</li><li>Orgánicos</li></ul></li><li><b>Transformados</b><ul><li>Productos cerámicos</li><li>Derivados del vidrio</li><li>Aglomerantes, morteros y hormigones</li></ul></li></ul></div><p>Pregúntate: ¿se usa casi tal cual sale de la naturaleza (natural) o ha pasado por un horno o una mezcla industrial (transformado)?</p>`,tr:'Naturales: «<b>P</b>iedras y <b>O</b>rgánicos» (P-O). Transformados: «<b>C</b>erámica, <b>V</b>idrio y <b>A</b>glomerantes» (C-V-A).',q:['¿Qué grupo pertenece a los materiales transformados?',['Productos cerámicos','Pétreos','Orgánicos','Áridos'],'Los cerámicos se obtienen cociendo arcilla: son transformados.']},
+{t:'Materiales pétreos',h:`<p>Se extraen de <b>yacimientos</b> de la corteza terrestre.</p><ul><li><b>Compactos</b>: rocas que se cortan, pulen o clasifican por tamaños. Son las «piedras»: <b>granito, caliza, mármol</b> (en planchas o sillares), <b>pizarra</b> (en láminas) y la <b>piedra de algez</b>, materia prima del <b>yeso</b>.</li><li><b>Disgregados o áridos</b>: <b>cantos rodados, gravas, gravillas, arenas y arcilla</b>. Muy importantes para hacer <b>morteros y hormigones</b>.</li></ul>`,tr:'<b>Compacto</b> = piedra entera. <b>Árido</b> = piedra en trocitos (grava, arena).',q:['La grava y la arena son materiales pétreos…',['disgregados o áridos','compactos','cerámicos','orgánicos'],'Son trocitos de roca: áridos o disgregados.']},
+{t:'Materiales orgánicos',h:`<p>Se obtienen de la <b>materia viva</b>, sobre todo vegetal:</p><ul><li><b>Madera</b>: elementos estructurales, puertas, revestimientos y acabados.</li><li><b>Corcho</b>: sale de la corteza de algunos árboles. Se usa como recubrimiento porque es buen <b>aislante térmico y acústico</b>.</li><li><b>Asfalto</b>: derivado del petróleo, para <b>carreteras</b> y vías de comunicación.</li></ul>`,tr:'Corcho = <b>silencio y calor</b> (aísla del ruido y de la temperatura).',q:['¿Qué material orgánico se usa como aislante térmico y acústico?',['Corcho','Asfalto','Granito','Yeso'],'El corcho aísla del calor y del ruido.']},
+{t:'Productos cerámicos',h:`<p>Se obtienen por <b>cocción</b> de una mezcla de <b>arcilla y agua</b> (y a veces otros componentes).</p><ul><li>La mezcla inicial es plástica; al cocerla se seca y encoge, y queda un material <b>duro y frágil</b>.</li><li>Como el proceso <b>no se puede revertir</b>, los cerámicos <b>no son reciclables</b>.</li><li><b>Elementos de construcción</b>: ladrillos, tejas, azulejos y pavimentos.</li><li><b>Porcelana y loza</b>: pilas, inodoros, lavabos y aisladores eléctricos.</li><li>Con arcillas especiales: materiales <b>refractarios</b> (aguantan altísimas temperaturas).</li></ul>`,tr:'Cerámica = <b>barro + horno</b>. Y lo que se cuece no se «descuece»: no se recicla.',q:['¿Por qué los productos cerámicos no son reciclables?',['Porque la cocción no se puede revertir','Porque son metales','Porque son orgánicos','Porque se disuelven en agua'],'Al cocerse cambian para siempre: el proceso no tiene vuelta atrás.']},
+{t:'Derivados del vidrio',h:`<ul><li>La pasta de vidrio se obtiene fundiendo a <b>1 500 °C</b> una mezcla de <b>arena de sílice, caliza, sosa</b> y otros componentes.</li><li>Al enfriar queda un producto <b>duro y transparente</b> que se moldea en <b>láminas</b> o se convierte en <b>fibra de vidrio</b> (aislante y cables de comunicaciones).</li><li>Es <b>reciclable</b>. El vidrio triturado se llama <b>calcín</b> y, si se añade al proceso, reduce costes y energía.</li></ul>`,tr:'Receta del vidrio: «<b>A</b>rena, <b>C</b>aliza y <b>S</b>osa» → <b>ACS</b> a 1 500 °C.',q:['¿Cómo se llama el vidrio triturado que se añade para ahorrar energía?',['Calcín','Clínker','Escoria','Arrabio'],'El calcín es vidrio reciclado triturado.']},
+{t:'Aglomerantes, morteros y hormigones',h:`<p>Sirven para <b>unir</b> materiales y dar <b>resistencia</b> a la estructura.</p><ul><li><b>Aglomerantes</b>: se moldean, se adhieren, unen y al endurecer son muy resistentes. <b>Cal</b> (de la piedra caliza, barata, también como pintura), <b>yeso</b> (de la piedra de algez: escayola, yeso fino) y <b>cemento</b> (caliza + arcillas; el más usado).</li><li><b>Mortero</b> = aglomerante + <b>arena</b> + agua. Masa plástica para <b>unir y revestir</b> (por ejemplo, ladrillos).</li><li><b>Hormigón</b> = cemento + <b>áridos</b> + agua + aditivos. Tras <b>28 días</b> es tan duro como las mejores piedras.<ul><li><b>En masa</b>: aguanta la <b>compresión</b> → cimentaciones y soleras.</li><li><b>Armado</b>: lleva <b>barras de acero</b> (armadura) y aguanta también la <b>flexión</b> → pilares y vigas.</li><li><b>Pretensado</b>: evolución del armado → vigas y viguetas.</li></ul></li></ul>`,tr:'<b>Aglomerante</b> (pegamento) + arena = <b>mortero</b>. Cemento + grava y arena = <b>hormigón</b>. + acero = <b>armado</b>.',q:['¿Qué hormigón lleva barras de acero y se usa en pilares y vigas?',['Hormigón armado','Hormigón en masa','Mortero de cal','Yeso fino'],'Las barras de acero (armadura) le permiten soportar la flexión.']}
+]}
+};
+
+/* Test: [tema, pregunta, [correcta, ...distractores], explicación] */
+const TEST=[
+['m','¿Qué metal es líquido a temperatura ambiente?',['Mercurio','Plomo','Estaño','Aluminio'],'El mercurio funde a −39 °C.'],
+['m','Los metales (salvo el mercurio) funden por encima de…',['200 °C','50 °C','1 000 °C','3 000 °C'],'Por eso son sólidos a temperatura ambiente.'],
+['m','¿Cuáles son los tres metales mejores conductores?',['Plata, cobre y aluminio','Oro, hierro y plomo','Estaño, zinc y cromo','Mercurio, plomo y cadmio'],'Plata, cobre y aluminio.'],
+['m','Un metal es ligero cuando su densidad es menor de…',['5 000 kg/m³','500 kg/m³','1 000 kg/m³','20 000 kg/m³'],'Por debajo de 5 000 kg/m³ es ligero.'],
+['m','¿Cuál es el metal más ligero?',['El litio','El aluminio','El titanio','El osmio'],'El litio: 534 kg/m³. El más pesado es el osmio.'],
+['m','La capacidad de un metal de estirarse en hilos se llama…',['Ductilidad','Maleabilidad','Tenacidad','Dureza'],'Ductilidad: hilos por tracción.'],
+['m','La capacidad de extenderse en planchas por compresión se llama…',['Maleabilidad','Ductilidad','Plasticidad','Elasticidad'],'Maleabilidad: láminas por compresión.'],
+['m','La resistencia a los golpes es la…',['Tenacidad','Dureza','Ductilidad','Conductividad'],'Tenacidad = aguantar golpes e impactos.'],
+['m','Que un metal no recupere su forma tras un esfuerzo se llama…',['Plasticidad','Elasticidad','Tenacidad','Densidad'],'Plasticidad.'],
+['m','¿Qué grupo reúne metales blandos que se rayan con facilidad?',['Estaño, plomo y aluminio','Cromo, volframio y níquel','Titanio, cromo y hierro','Osmio, volframio y oro'],'Estaño, plomo y aluminio son blandos; cromo, volframio y níquel, muy duros.'],
+['m','El brillo de un metal es una propiedad…',['física','mecánica','química','térmica'],'Brillo, color, densidad, punto de fusión y conductividad son físicas.'],
+['m','El hierro dulce o puro tiene un contenido en carbono…',['menor del 0,1 %','entre el 0,1 % y el 1,76 %','entre el 1,76 % y el 6,67 %','mayor del 10 %'],'Menos del 0,1 %.'],
+['m','Las fundiciones (arrabio) tienen un contenido en carbono…',['entre el 1,76 % y el 6,67 %','menor del 0,1 %','entre el 0,1 % y el 1,76 %','del 50 %'],'Entre el 1,76 % y el 6,67 %.'],
+['m','Los metales férricos suponen el … de los metales usados en la industria.',['90 %','10 %','50 %','25 %'],'El 90 %.'],
+['m','El acero inoxidable es un acero…',['de alta aleación (más del 5 %)','no aleado (menos del 1 %)','de baja aleación (1–5 %)','sin hierro'],'Alta aleación: muy resistente a la oxidación.'],
+['m','Clavos, tornillos y bisagras se fabrican con acero…',['no aleado','de alta aleación','inoxidable','de fundición'],'Acero no aleado: duro, tenaz, dúctil y maleable.'],
+['m','¿Qué materias primas se cargan en el alto horno?',['Mineral de hierro, carbón de coque y caliza','Arena, caliza y sosa','Arcilla y agua','Chatarra y plástico'],'Mineral de hierro, coque y caliza.'],
+['m','En el alto horno, la escoria es…',['las impurezas, que flotan sobre el arrabio','el hierro fundido','el carbón de coque','el aire caliente'],'La escoria es menos densa y flota.'],
+['m','¿A qué temperatura entra el aire precalentado en el alto horno?',['1 000 °C','100 °C','200 °C','3 400 °C'],'Se inyecta a 1 000 °C para quemar el coque.'],
+['m','El bronce es una aleación de…',['cobre y estaño','hierro y carbono','cobre y aluminio','plomo y zinc'],'Cobre y estaño.'],
+['m','¿Qué metal es gris azulado, blando y frágil, y se usa en cubiertas?',['Zinc','Cromo','Titanio','Cobre'],'El zinc.'],
+['m','¿Qué metal es muy duro y muy resistente a la oxidación, y se usa para cromar?',['Cromo','Plomo','Estaño','Zinc'],'El cromo.'],
+['m','El aluminio en la naturaleza aparece…',['combinado formando silicatos, nunca puro','siempre puro','solo en los meteoritos','disuelto en el agua del mar'],'Nunca está puro.'],
+['m','Reciclar 1 kg de aluminio necesita … de la energía para obtener 1 kg nuevo.',['un 5 %','un 50 %','un 95 %','el doble'],'Solo un 5 %.'],
+['m','Los metales férricos se recuperan en forma de…',['chatarra','lingotes de oro','escoria','calcín'],'Chatarra, que va a desguaces y acerías.'],
+['m','El hierro dulce también se llama hierro forjado porque…',['es tenaz, dúctil y maleable y admite la forja','no se oxida nunca','es muy frágil','lleva mucho carbono'],'Admite la forja.'],
+['m','¿Qué metal de pilas de botón y termómetros contamina las aguas?',['Mercurio','Aluminio','Cobre','Titanio'],'El mercurio va a contenedores especiales.'],
+['m','El cadmio se usa en…',['baterías, acumuladores y pigmentos','cables eléctricos','latas de refresco','joyería'],'Baterías, acumuladores, pigmentos y pinturas.'],
+['p','La molécula sencilla que se repite en un plástico es el…',['monómero','polímero','átomo','cristal'],'Monómeros unidos forman polímeros.'],
+['p','¿Cuál es la principal materia prima de los plásticos sintéticos?',['El petróleo','La leche','La madera','La arena'],'El petróleo (origen mineral).'],
+['p','La galalita tiene origen…',['animal (caseína de la leche)','vegetal (látex)','mineral (petróleo)','metálico'],'Se obtiene de la caseína.'],
+['p','El celofán y el celuloide se obtienen de la…',['celulosa','caseína','hulla','caliza'],'Celulosa, origen vegetal.'],
+['p','Ningún plástico funde por encima de…',['200 °C','50 °C','1 000 °C','1 500 °C'],'Su punto de fusión es bajo.'],
+['p','Los plásticos son buenos aislantes porque…',['su conductividad es muy baja','son muy densos','son muy duros','funden a alta temperatura'],'Aíslan del calor y la electricidad.'],
+['p','Los plásticos que no pueden volver a fundirse se llaman…',['termoestables','termoplásticos','elastómeros','fibras'],'Termoestables.'],
+['p','¿Cuál de estos es termoplástico?',['PET','Melamina','Baquelita','Poliéster'],'El PET es termoplástico.'],
+['p','¿Cuál de estos es termoestable?',['Melamina','PVC','Polipropileno','Teflón'],'La melamina es termoestable.'],
+['p','La gomaespuma es un tipo de…',['poliuretano','PVC','teflón','metacrilato'],'Poliuretano de baja densidad.'],
+['p','El plexiglás es otro nombre del…',['metacrilato','porexpán','polietileno','PET'],'Metacrilato o vidrio acrílico.'],
+['p','El nailon y el perlón son…',['poliamidas','resinas epoxi','elastómeros naturales','aleaciones'],'Poliamidas.'],
+['p','¿Qué plástico es blando, de baja densidad y gran aislante térmico?',['Porexpán','Baquelita','Teflón','Polipropileno'],'El porexpán o «corcho blanco».'],
+['p','El poliéster mezclado con fibra de vidrio se usa para…',['cubiertas, depósitos y cascos','bolsas de basura','sartenes','cables de cobre'],'Cubiertas, depósitos y cascos.'],
+['p','¿Qué plástico es transparente y se usa en faros de coche?',['Metacrilato','Baquelita','Porexpán','Melamina'],'Metacrilato.'],
+['p','La baquelita es una resina…',['fenólica','epoxi','de melamina','de poliéster'],'Resina fenólica.'],
+['p','Los elastómeros se caracterizan por…',['su gran elasticidad','ser metales','conducir la electricidad','ser frágiles'],'Mucha elasticidad: balones, neumáticos…'],
+['p','En 1909 Baekeland creó…',['la baquelita','el nailon','el teflón','el PET'],'El primer plástico por polimerización.'],
+['p','¿Qué termoplástico se ablanda a 120 °C y se usa en jeringuillas?',['Polietileno de alta densidad','Teflón','Melamina','Baquelita'],'Polietileno de alta densidad.'],
+['t','¿Cuál es el orden de las fases del trabajo con plásticos?',['Preparación, conformación, mecanizado, unión, acabado','Mecanizado, preparación, unión, acabado, conformación','Unión, acabado, preparación, conformación, mecanizado','Acabado, unión, mecanizado, conformación, preparación'],'P-C-M-U-A.'],
+['t','La conformación solo se puede aplicar a…',['termoplásticos','termoestables','metales','cerámicas'],'Se ablandan con calor y se endurecen al enfriar.'],
+['t','Para doblar un plástico con un ángulo preciso se usa la…',['dobladora','plegadora','cortadora de porexpán','barrena'],'La dobladora tiene un transportador.'],
+['t','Herramientas de sujeción:',['tornillo de banco, sargentos y gatos','flexómetro y compás','cúter y tijeras','lija y lima'],'Sujetan la pieza a la mesa.'],
+['t','Para cortar láminas finas y flexibles se usan…',['tijeras','serrucho','berbiquí','plegadora'],'Tijeras adecuadas al material.'],
+['t','El aserrado de planchas de grosor medio se hace con…',['serrucho y sierra de marquetería','tijeras','plegadora','pistola termofusible'],'Serrucho ordinario y sierra de marquetería.'],
+['t','¿Cuál es una herramienta de taladrado manual?',['Berbiquí','Plegadora','Cúter','Sargento'],'Barrena, berbiquí o taladradora manual.'],
+['t','Al taladrar, hay que tener cuidado cuando la broca atraviesa el material para que…',['no se astille','se caliente','se pegue','se doble'],'Para que no se astille.'],
+['t','La cortadora de porexpán puede cortar con ángulos entre…',['0° y 45°','0° y 180°','45° y 90°','90° y 180°'],'Entre 0° y 45°.'],
+['t','Los pegamentos instantáneos…',['son muy resistentes, pero tóxicos y dañan la piel','no pegan el PVC','se aplican con pistola','son desmontables'],'Hay que usarlos con precaución.'],
+['t','El atornillado es una unión…',['desmontable','fija','química','térmica'],'Se puede desmontar; el pegado es fijo.'],
+['t','La arandela sirve para…',['evitar que la tuerca se desplace','pegar las piezas','medir','calentar el plástico'],'Evita que la tuerca se mueva.'],
+['t','En los plásticos, las pinturas y barnices…',['no se fijan bien','se fijan perfectamente','son obligatorios','los derriten'],'Por eso casi nunca se pintan.'],
+['t','Para el acabado de plásticos se usan lijas de grano…',['fino, entre 200 y 600','grueso, entre 20 y 60','medio, de 100','no se lijan nunca'],'Grano fino, de 200 a 600.'],
+['t','En la plegadora, la pieza que se calienta y puede quemar es el…',['filamento','transportador','bastidor','tornillo'],'El filamento alcanza temperaturas muy altas.'],
+['a','La peor opción para los residuos plásticos es…',['el vertedero','el reciclaje','la reutilización','la separación'],'Duran cientos de años y dañan el suelo y el paisaje.'],
+['a','La mejor opción para los residuos plásticos es…',['el reciclaje','el vertedero','la incineración sin filtros','tirarlos al mar'],'Reciclar es la mejor opción.'],
+['a','Se pueden reciclar principalmente los…',['termoplásticos','termoestables','elastómeros termoestables','cerámicos'],'Porque se pueden volver a fundir.'],
+['a','En la UE se recicla aproximadamente el … del plástico.',['40 %','4 %','90 %','100 %'],'Alrededor del 40 %.'],
+['a','El código de reciclaje 1 corresponde al…',['PET','PVC','PP','PS'],'1 = PET (botellas de agua).'],
+['a','Las bolsas de plástico y el film transparente llevan el código…',['4 · LDPE','1 · PET','6 · PS','3 · PVC'],'4, polietileno de baja densidad.'],
+['a','La incineración de plásticos…',['aprovecha energía térmica, pero genera residuos','es la mejor opción','no produce nada','convierte el plástico en metal'],'No es una solución óptima.'],
+['c','Sin contar metales y plásticos, los materiales de construcción se clasifican en…',['naturales y transformados','duros y blandos','férricos y no férricos','termoplásticos y termoestables'],'Naturales y transformados.'],
+['c','¿Cuál es un material pétreo compacto?',['Granito','Grava','Arena','Corcho'],'Granito, caliza, mármol, pizarra, algez.'],
+['c','Los cantos rodados, gravas y arenas son…',['áridos (pétreos disgregados)','cerámicos','orgánicos','aglomerantes'],'Áridos.'],
+['c','La piedra de algez es la materia prima del…',['yeso','cemento','vidrio','asfalto'],'Del yeso.'],
+['c','El asfalto es un material…',['orgánico, derivado del petróleo','cerámico','pétreo compacto','metálico'],'Orgánico, para carreteras.'],
+['c','Los productos cerámicos se obtienen cociendo…',['arcilla y agua','arena, caliza y sosa','caliza y arcillas en polvo para cemento','madera'],'Arcilla y agua.'],
+['c','Lavabos, inodoros y aisladores eléctricos se fabrican con…',['porcelana y loza','hormigón','asfalto','corcho'],'Porcelana y loza.'],
+['c','El vidrio se obtiene fundiendo a 1 500 °C…',['arena de sílice, caliza y sosa','arcilla y agua','hierro y carbono','petróleo'],'Arena de sílice, caliza y sosa.'],
+['c','¿Cuál es el aglomerante más utilizado en construcción?',['El cemento','La cal','El yeso','El corcho'],'El cemento.'],
+['c','El mortero es una mezcla de…',['aglomerante, arena y agua','cemento, grava y acero','arcilla cocida','vidrio y plástico'],'Aglomerante + arena + agua.'],
+['c','El hormigón alcanza su dureza tras…',['28 días','2 horas','1 año','7 minutos'],'Tras 28 días de endurecimiento.'],
+['c','¿Qué hormigón se usa en cimentaciones y soleras?',['En masa','Armado','Pretensado','Celular'],'Soporta bien la compresión.'],
+['c','El hormigón armado se diferencia del de en masa porque…',['lleva barras de acero y aguanta la flexión','no lleva cemento','es transparente','no se endurece'],'La armadura de acero.'],
+['c','La cal procede de la…',['piedra caliza','piedra de algez','arcilla','arena de sílice'],'Piedra caliza.']
+];
+const TEMAS={m:'Metales',p:'Plásticos',t:'Trabajar plásticos',a:'Reciclaje',c:'Construcción'};
+
+/* ¿Qué usarías? [tema, situación, [correcta, ...], explicación] */
+const USO=[
+['m','Los cables de la instalación eléctrica de una casa.',['Cobre','Plata','Plomo','Zinc'],'El cobre conduce muy bien y es dúctil (hilos finos). La plata conduce aún mejor, pero es carísima.'],
+['m','Una lata de refresco ligera y fácil de reciclar.',['Aluminio','Plomo','Volframio','Cromo'],'El aluminio es ligero y su reciclado es de los más rentables.'],
+['m','Las planchas metálicas de la cubierta de un edificio.',['Zinc','Estaño','Mercurio','Plomo'],'El zinc se usa en planchas para cubiertas de edificios.'],
+['m','Un martillo o una llave inglesa.',['Acero de baja aleación','Aluminio','Estaño','Hierro dulce'],'Los aceros de baja aleación son muy duros y tenaces: herramientas.'],
+['m','Un depósito de agua que estará siempre a la intemperie.',['Acero inoxidable (alta aleación)','Hierro dulce','Acero no aleado','Estaño'],'El inoxidable resiste la oxidación; el hierro dulce se oxida con facilidad.'],
+['m','Las bisagras y los tornillos de un armario.',['Acero no aleado','Cobre','Fundición','Oro'],'Acero no aleado: clavos, tornillos, bisagras, carrocería.'],
+['m','Una reja decorativa hecha a golpe de martillo por un herrero.',['Hierro dulce (forjado)','Fundición','Cromo','Volframio'],'El hierro dulce es tenaz, dúctil y maleable: admite la forja.'],
+['m','Dar un acabado brillante que no se oxide a la llanta de una moto.',['Cromo (cromado)','Plomo','Cobre','Mercurio'],'El cromo es muy duro y resistente a la oxidación y la corrosión.'],
+['m','Una cacerola ligera para cocinar.',['Aluminio','Plomo','Mercurio','Cadmio'],'Aluminio: ligero, dúctil y maleable. Plomo, mercurio y cadmio son peligrosos.'],
+['m','Una estatua de un parque hecha con una aleación de cobre y estaño.',['Bronce','Acero inoxidable','Arrabio','Melamina'],'El bronce es cobre + estaño.'],
+['m','El hilo para soldar componentes electrónicos, que debe fundir con poco calor.',['Estaño','Volframio','Cromo','Titanio'],'El estaño funde a 232 °C, el más bajo de la tabla (sin contar el mercurio).'],
+['m','El filamento de una bombilla antigua, que se pone al rojo a casi 3 000 °C.',['Volframio','Estaño','Zinc','Aluminio'],'El volframio funde a 3 410 °C.'],
+['m','La carrocería de un coche (chapa).',['Acero no aleado','Acero inoxidable de cubiertas','Cobre','Plomo'],'Las chapas de carrocería son de acero no aleado.'],
+['p','Una botella de agua.',['PET','Baquelita','Porexpán','Teflón'],'PET: incoloro, se deforma sin romperse. Código 1.'],
+['p','Una tubería de desagüe.',['PVC','Porexpán','Metacrilato','Melamina'],'El PVC es fácil de cortar y moldear y resiste los químicos.'],
+['p','Una jeringuilla.',['Polietileno de alta densidad','Teflón','Baquelita','Poliuretano'],'El polietileno de alta densidad es incoloro, rígido y muy resistente.'],
+['p','Una caja para transportar fruta que se dobla muchas veces.',['Polipropileno','Poliestireno sólido','Baquelita','Metacrilato'],'El polipropileno se dobla muchas veces sin romperse.'],
+['p','La bandeja de la carne en el supermercado.',['Porexpán','Teflón','PVC','Nailon'],'El porexpán es ligero y gran aislante térmico: mantiene el frío.'],
+['p','Una regla o una escuadra transparente.',['Poliestireno sólido','Poliuretano','Neopreno','Teflón'],'Poliestireno sólido: útiles de dibujo.'],
+['p','El faro de un coche.',['Metacrilato','Porexpán','Baquelita','Polipropileno opaco'],'El metacrilato es transparente.'],
+['p','Una cuerda de escalada muy resistente.',['Nailon (poliamida)','PET','Porexpán','Melamina'],'Las poliamidas son resistentes y tenaces: cuerdas.'],
+['p','El revestimiento antiadherente de una sartén.',['Teflón','PVC','Porexpán','PET'],'El teflón resiste muy bien el calor.'],
+['p','El mango de un cazo o la carcasa de un interruptor.',['Baquelita','Porexpán','PET','Polietileno'],'La baquelita es dura y resiste el calor, y aísla.'],
+['p','Un plato infantil o un juguete que no pierda el color con la luz.',['Melamina','Porexpán','Teflón','Nailon'],'La melamina es dura e inalterable a la luz.'],
+['p','Una percha.',['Urea-formaldehído','Teflón','Porexpán','Nailon'],'El libro pone las perchas como uso de la urea-formaldehído.'],
+['p','Una esponja o una colchoneta.',['Poliuretano (gomaespuma)','Baquelita','Metacrilato','Teflón'],'La gomaespuma es poliuretano de baja densidad.'],
+['p','Un casco de obra.',['Poliéster con fibra de vidrio','Porexpán','PET','Melamina'],'Poliéster con fibra de vidrio: cubiertas, depósitos y cascos.'],
+['p','Un balón o la suela de una zapatilla.',['Elastómero (caucho, neopreno)','Baquelita','Metacrilato','PET'],'Los elastómeros son muy elásticos.'],
+['p','Aislar del frío la fachada de un edificio.',['Porexpán','Metacrilato','PET','Teflón'],'El porexpán se usa como aislante de edificios.'],
+['p','Una pieza laminada muy resistente, como el cuadro de una bici de carbono.',['Resina epoxi con fibra de carbono','Porexpán','Melamina','PVC flexible'],'Epoxi + fibra de carbono = laminados de gran resistencia.'],
+['c','El tejado de una casa.',['Tejas cerámicas','Yeso','Mortero','Corcho'],'Las tejas son elementos cerámicos de construcción. También valen pizarra en láminas o planchas de zinc.'],
+['c','Los pilares y las vigas de un edificio.',['Hormigón armado','Hormigón en masa','Yeso','Mortero de cal'],'Las barras de acero le permiten soportar la flexión.'],
+['c','La cimentación (la base enterrada) de una casa.',['Hormigón en masa','Yeso','Corcho','Vidrio'],'Soporta bien la compresión: cimentaciones y soleras.'],
+['c','Unas viguetas prefabricadas para un forjado.',['Hormigón pretensado','Hormigón en masa','Ladrillo','Escayola'],'El pretensado se emplea en vigas y viguetas.'],
+['c','Unir los ladrillos de una pared.',['Mortero','Hormigón armado','Asfalto','Fibra de vidrio'],'El mortero une y reviste otros materiales.'],
+['c','Un lavabo y un inodoro.',['Porcelana o loza','Hormigón','Yeso','Asfalto'],'La porcelana y la loza son cerámicos.'],
+['c','Aislar del ruido y del calor una sala de música.',['Corcho','Granito','Vidrio','Asfalto'],'El corcho es buen aislante térmico y acústico.'],
+['c','Una carretera.',['Asfalto','Mármol','Yeso','Porcelana'],'El asfalto se usa en carreteras y vías.'],
+['c','Una encimera de cocina de piedra muy resistente.',['Granito','Arena','Yeso','Cal'],'El granito es un pétreo compacto que se corta y se pule en planchas.'],
+['c','Revestir por dentro un horno o una chimenea.',['Materiales refractarios','Porexpán','PVC','Yeso fino'],'Las arcillas especiales dan materiales refractarios.'],
+['c','Un falso techo o unas molduras decorativas.',['Yeso (escayola)','Hormigón en masa','Granito','Asfalto'],'El yeso tiene variedades como la escayola.'],
+['c','Los cables de internet de alta velocidad.',['Fibra de vidrio','Cobre de 18 quilates','Asfalto','Corcho'],'La fibra de vidrio se usa en cables de comunicaciones.'],
+['c','Las paredes del baño, fáciles de limpiar.',['Azulejos','Corcho','Yeso sin tratar','Madera sin barnizar'],'Los azulejos son elementos cerámicos de construcción.'],
+['c','Las puertas y las vigas de una casa rústica.',['Madera','Vidrio','Asfalto','Loza'],'La madera sirve para elementos estructurales, puertas y revestimientos.'],
+['c','Un tejado tradicional de montaña con láminas de piedra.',['Pizarra','Mármol en sillares','Arena','Cal'],'La pizarra se obtiene en láminas.']
+];
+
+/* Tablas para clasificar: items [texto, índice de la columna] */
+const BOARDS=[
+{id:'fer',g:'m',t:'Férricos o no férricos',d:'¿Deriva del hierro o no?',b:['Férricos','No férricos'],it:[['Hierro dulce',0],['Acero inoxidable',0],['Fundición (arrabio)',0],['Acero de herramientas',0],['Chapa de carrocería',0],['Aluminio',1],['Cobre',1],['Zinc',1],['Cromo',1],['Bronce',1],['Oro',1],['Estaño',1]],hint:'Férricos = todo lo que viene del hierro (hierro dulce, aceros, fundiciones).'},
+{id:'den',g:'m',t:'Ligeros o pesados',d:'Densidad en kg/m³. La frontera está en 5 000.',b:['Ligeros (< 5 000)','Pesados (> 5 000)'],it:[['Aluminio · 2 700',0],['Magnesio · 1 740',0],['Titanio · 4 540',0],['Zinc · 7 130',1],['Cobre · 8 960',1],['Estaño · 7 310',1],['Hierro · 7 870',1],['Mercurio · 13 550',1],['Níquel · 8 900',1],['Oro · 19 320',1],['Plata · 10 500',1],['Plomo · 11 320',1]],hint:'Compara el número con 5 000.'},
+{id:'ace',g:'m',t:'Tipos de acero',d:'¿Qué tipo de acero se usa para cada cosa?',b:['No aleado (< 1 %)','Baja aleación (1–5 %)','Alta aleación (> 5 %)'],it:[['Clavos',0],['Tornillos',0],['Bisagras',0],['Chapa de carrocería',0],['Herramientas',1],['Rodamientos',1],['Martillo',1],['Acero inoxidable',2],['Depósitos',2],['Cubiertas',2]],hint:'Herramientas → baja aleación. Inoxidable → alta aleación.'},
+{id:'pro',g:'m',t:'Propiedad física o mecánica',d:'¿Se comprueba mirando/midiendo o aplicando un esfuerzo?',b:['Física','Mecánica'],it:[['Brillo',0],['Color',0],['Densidad',0],['Punto de fusión',0],['Conductividad',0],['Solubilidad',0],['Dureza',1],['Tenacidad',1],['Plasticidad',1],['Ductilidad',1],['Maleabilidad',1],['Elasticidad',1]],hint:'Si hay que rayar, golpear o estirar, es mecánica.'},
+{id:'ori',g:'p',t:'Origen de los plásticos',d:'Mineral, vegetal o animal.',b:['Mineral','Vegetal','Animal'],it:[['Petróleo',0],['Gas natural',0],['Hulla',0],['Látex',1],['Celulosa',1],['Celofán',1],['Celuloide',1],['Caucho natural',1],['Caseína',2],['Galalita',2],['Botones de galalita',2]],hint:'La galalita sale de la leche; el celofán, de la celulosa de las plantas.'},
+{id:'ter',g:'p',t:'Termoestable o termoplástico',d:'¿Se puede volver a fundir?',b:['Termoestables','Termoplásticos'],it:[['Baquelita',0],['Melamina',0],['Urea-formaldehído',0],['Resina epoxi',0],['Poliéster',0],['Poliuretano (gomaespuma)',0],['Neopreno',0],['PVC',1],['Polietileno',1],['PET',1],['Polipropileno',1],['Poliestireno',1],['Porexpán',1],['Metacrilato',1],['Nailon',1],['Teflón',1]],hint:'Termoestables: «Mi Bisabuela Era Una Pianista Profesional» (y el neopreno, elastómero termoestable).'},
+{id:'rel',g:'p',t:'Relaciona plástico y objeto',d:'Arrastra cada objeto a su plástico.',bw:150,b:['PVC','PET','Polipropileno','Porexpán','Metacrilato','Nailon','Teflón','Baquelita','Melamina','Poliuretano'],it:[['Tubería de desagüe',0],['Botella de agua',1],['Caja de fruta plegable',2],['Bandeja de carne',3],['Faro de coche',4],['Cuerda',5],['Sartén antiadherente',6],['Mango de cazo',7],['Lámina para tablero de aglomerado',8],['Esponja',9]],hint:'Repasa las tablas de termoplásticos y termoestables.'},
+{id:'her',g:'t',t:'Herramienta y fase de trabajo',d:'¿En qué fase del trabajo con plásticos se usa?',bw:170,b:['Preparación','Conformación','Mecanizado','Unión','Acabado'],it:[['Flexómetro',0],['Escuadra',0],['Punzón',0],['Tornillo de banco',0],['Sargento',0],['Plegadora',1],['Dobladora',1],['Soplete',1],['Tijeras',2],['Cúter',2],['Sierra de marquetería',2],['Berbiquí',2],['Cortadora de porexpán',2],['Pistola termofusible',3],['Tirafondo',3],['Arandela',3],['Lija de grano fino',4],['Lima de estriado fino',4]],hint:'Medir y sujetar = preparación; calentar y doblar = conformación; cortar y taladrar = mecanizado.'},
+{id:'cod',g:'a',t:'Código de reciclaje',d:'¿Qué número lleva cada envase?',bw:140,b:['1 PET','2 HDPE','3 PVC','4 LDPE','5 PP','6 PS','7 Otros'],it:[['Botella de refresco',0],['Botella de aceite',0],['Botella de leche',1],['Bote de champú',1],['Cañería',2],['Aislante de cables',2],['Bolsa de plástico',3],['Film transparente',3],['Tapón de botella',4],['Tarrina de yogur',5],['Bandeja de comida rápida',5],['Biberón',6],['CD o DVD',6]],hint:'1 botellas de bebida, 2 leche y limpieza, 3 tubos, 4 bolsas, 5 tapones, 6 yogur, 7 otros.'},
+{id:'nat',g:'c',t:'Natural o transformado',d:'La actividad 37 del libro: ¿natural o transformado?',b:['Naturales','Transformados'],it:[['Arcilla',0],['Arena',0],['Asfalto',0],['Caliza',0],['Corcho',0],['Granito',0],['Grava',0],['Mármol',0],['Piedra de algez',0],['Pizarra',0],['Azulejo',1],['Cal',1],['Cemento',1],['Fibra de vidrio',1],['Hormigón',1],['Ladrillo',1],['Loza',1],['Porcelana',1],['Teja',1],['Yeso',1]],hint:'Si ha pasado por un horno o una mezcla industrial, es transformado.'},
+{id:'fam',g:'c',t:'Familias de construcción',d:'Clasifica cada material en su familia.',bw:160,b:['Pétreos','Orgánicos','Cerámicos','Vidrio','Aglomerantes','Morteros y hormigones'],it:[['Granito',0],['Grava',0],['Pizarra',0],['Madera',1],['Corcho',1],['Asfalto',1],['Ladrillo',2],['Teja',2],['Porcelana',2],['Calcín',3],['Fibra de vidrio',3],['Cal',4],['Yeso',4],['Cemento',4],['Mortero',5],['Hormigón armado',5]],hint:'Los aglomerantes son los «pegamentos» (cal, yeso, cemento).'},
+{id:'o-fases',g:'t',o:1,t:'Ordena las 5 fases',d:'Pon en orden las fases del trabajo con plásticos.',b:['1.º','2.º','3.º','4.º','5.º'],it:[['Preparación',0],['Conformación',1],['Mecanizado',2],['Unión',3],['Acabado',4]],hint:'P-C-M-U-A.'},
+{id:'o-pleg',g:'t',o:1,t:'Ordena: usar la plegadora',d:'Los cuatro pasos para plegar una lámina.',b:['1.º','2.º','3.º','4.º'],it:[['Trazar a lápiz la línea de plegado',0],['Conectar y esperar a que el filamento se caliente',1],['Colocar la línea marcada sobre el filamento',2],['Plegar a mano cuando esté caliente',3]],hint:'Primero se marca, luego se calienta la máquina.'},
+{id:'o-chat',g:'m',o:1,t:'Ordena: reciclar chatarra',d:'El camino de un coche viejo hasta acero nuevo.',b:['1.º','2.º','3.º'],it:[['Desguace: se clasifica, se empaqueta y se envía a la acería',0],['Siderurgia: la chatarra se mezcla con arrabio en hornos',1],['El acero nuevo se lamina, se almacena y se distribuye',2]],hint:'Desguace → siderurgia → laminado.'},
+{id:'o-fus',g:'m',o:1,t:'Ordena por punto de fusión',d:'De menor a mayor punto de fusión.',b:['1.º','2.º','3.º','4.º','5.º','6.º','7.º'],it:[['Mercurio',0],['Estaño',1],['Plomo',2],['Aluminio',3],['Cobre',4],['Hierro',5],['Volframio',6]],hint:'Usa el termómetro de arriba para comprobarlo.'},
+{id:'o-res',g:'a',o:1,t:'Ordena: de peor a mejor',d:'¿Qué hacer con los residuos plásticos?',b:['Peor','Regular','Mejor'],it:[['Vertedero',0],['Incineración controlada',1],['Reciclaje',2]],hint:'Semáforo: rojo, ámbar, verde.'},
+{id:'o-cro',g:'p',o:1,t:'Ordena la cronología',d:'Del más antiguo al más moderno.',b:['1.º','2.º','3.º','4.º','5.º','6.º'],it:[['Vulcanización del caucho (Goodyear)',0],['Celuloide (Hyatt)',1],['Baquelita (Baekeland)',2],['Nailon (Carothers)',3],['PET',4],['Polipropileno (Natta)',5]],hint:'1839, 1869, 1909, 1935, 1941, 1954.'}
+];
+
+/* Desarrollo: [pregunta, pista, respuesta modelo, [ideas clave]] */
+const DEV=[
+['Explica la diferencia entre propiedades físicas y mecánicas de los metales. Pon dos ejemplos de cada una.','Define las dos, luego ejemplos de cada grupo.','Las propiedades físicas están relacionadas con la estructura interna del material y con su comportamiento frente a agentes externos; por ejemplo, el brillo, el color, la densidad, el punto de fusión o la conductividad. Las propiedades mecánicas indican cómo se comporta el material frente a los esfuerzos y movimientos que soporta; por ejemplo, la dureza, la tenacidad o la plasticidad.',['Física: estructura interna y agentes externos','Dos ejemplos de físicas (brillo, color, densidad, fusión, conductividad)','Mecánica: comportamiento frente a esfuerzos','Dos ejemplos de mecánicas (dureza, tenacidad, plasticidad)']],
+['¿Qué diferencia hay entre ductilidad y maleabilidad? Pon un ejemplo de cada una.','Hilos frente a láminas; tracción frente a compresión.','La ductilidad es la capacidad de un material de ser estirado en hilos cuando se somete a esfuerzos de tracción; por ejemplo, los hilos de cobre de los cables. La maleabilidad es la capacidad de ser extendido en planchas o láminas frente a esfuerzos de compresión; por ejemplo, el papel de aluminio. Ambas se deben a la tenacidad y la plasticidad de los metales.',['Ductilidad = hilos','Esfuerzo de tracción','Maleabilidad = planchas o láminas','Esfuerzo de compresión','Un ejemplo de cada']],
+['La plata es mejor conductora que el cobre. ¿Por qué los cables eléctricos se fabrican de cobre o aluminio y no de plata?','Piensa en la conductividad y en el precio.','Aunque la plata es el mejor conductor, es un metal precioso muy caro. El cobre y el aluminio también están entre los mejores conductores de la electricidad y son mucho más baratos. Además, el cobre es muy dúctil y se puede estirar en hilos muy finos, y el aluminio es muy ligero.',['La plata es la mejor conductora','La plata es muy cara (metal precioso)','Cobre y aluminio también conducen muy bien','Cobre dúctil (hilos) o aluminio ligero']],
+['Explica las diferencias entre hierro dulce, acero y fundición.','Usa el porcentaje de carbono como hilo conductor.','Los tres son metales férricos y se diferencian en su contenido de carbono. El hierro dulce tiene menos del 0,1 %: es tenaz, dúctil y maleable, admite la forja, pero se oxida fácilmente. El acero tiene entre el 0,1 % y el 1,76 % de carbono, y se le añaden otros elementos (silicio, manganeso, cromo, níquel, volframio) para mejorar sus propiedades. Las fundiciones o arrabio tienen entre el 1,76 % y el 6,67 % y se obtienen en el alto horno.',['Son metales férricos','Hierro dulce: menos del 0,1 % de carbono y admite la forja','Acero: 0,1–1,76 % y otros elementos añadidos','Fundición: 1,76–6,67 %, alto horno']],
+['Describe los tipos de acero según su aleación y di para qué se usa cada uno.','Tres grupos: < 1 %, 1–5 %, > 5 %.','Los aceros no aleados tienen menos del 1 % de otros metales; son duros, tenaces, dúctiles y maleables y se usan en clavos, tornillos, bisagras y chapas de carrocería. Los de baja aleación tienen entre el 1 y el 5 %; son muy duros y tenaces pero menos dúctiles, y se usan en herramientas y rodamientos. Los de alta aleación tienen más del 5 %; son muy resistentes a la oxidación, como el acero inoxidable, que se usa en depósitos y cubiertas.',['No aleados (< 1 %) y sus usos','Baja aleación (1–5 %) y sus usos','Alta aleación (> 5 %) y sus usos','El inoxidable es de alta aleación']],
+['Explica cómo funciona un alto horno.','Materias primas → aire caliente → productos → separación.','El alto horno es una planta industrial donde se obtiene hierro en un proceso continuo. El mineral de hierro, el carbón de coque y la caliza se cargan por las tolvas y entran por la parte superior. Se inyecta aire precalentado a 1 000 °C que quema el coque, y se obtiene arrabio (hierro fundido) y escoria (impurezas). La escoria es menos densa y flota sobre el arrabio, lo que permite separarlos por la parte inferior.',['Proceso continuo para obtener hierro','Mineral de hierro, coque y caliza por arriba','Aire precalentado a 1 000 °C','Se obtiene arrabio y escoria','La escoria flota y se separa']],
+['¿Por qué es importante reciclar los metales? Explica el caso del aluminio.','Ventajas generales + datos del aluminio.','Reciclar metales supone un gran ahorro de energía y de materias primas y reduce la acumulación de residuos en los vertederos. El aluminio es de los más rentables, porque se recupera casi todo el metal: se separa de otros metales, se funde en recuperadores y se convierte en lingotes listos para usar. Producir 1 kg de aluminio reciclado solo consume el 5 % de la energía necesaria para obtener 1 kg nuevo.',['Ahorro de energía','Ahorro de materias primas','Menos residuos en vertederos','Aluminio: se separa, se funde y se hacen lingotes','Solo el 5 % de la energía']],
+['¿Qué metales son peligrosos y por qué?','Cadmio, plomo y mercurio: dónde están y qué daño hacen.','La eliminación sin control de algunos metales daña el medioambiente y la salud. El cadmio es un metal pesado muy contaminante que se usa en baterías, acumuladores y pinturas, y obliga a depurar las aguas. El plomo es perjudicial porque el organismo no puede eliminarlo; por eso se quitó de las gasolinas. El mercurio, de las pilas de botón y los termómetros, contamina las aguas y debe depositarse en contenedores especiales.',['Cadmio: baterías, muy contaminante','Plomo: el organismo no lo elimina','Mercurio: contamina las aguas','Contenedores especiales / eliminación controlada']],
+['Explica la diferencia entre plásticos termoplásticos y termoestables. Pon dos ejemplos de cada uno y di cuáles se reciclan mejor.','Comportamiento frente al calor + ejemplos + reciclaje.','Los termoplásticos pueden volver a fundirse varias veces porque sus características no cambian; por ejemplo, el PVC, el PET, el polipropileno o el metacrilato. Los termoestables, una vez calentados y conformados, no pueden volver a fundirse porque se degradan; por ejemplo, la baquelita, la melamina o el poliéster. Por eso los termoplásticos son los que mejor se reciclan y los únicos que se pueden conformar con calor.',['Termoplásticos se pueden volver a fundir','Dos ejemplos de termoplásticos','Termoestables no se pueden refundir (se degradan)','Dos ejemplos de termoestables','Se reciclan mejor los termoplásticos']],
+['¿Cuál es el origen de los plásticos? Explica los tres tipos con ejemplos.','Mineral, vegetal y animal.','Los plásticos pueden tener origen mineral, vegetal o animal. El origen mineral es el más importante: el petróleo es la principal materia prima de los plásticos sintéticos, y también se usan el gas natural y la hulla. De origen vegetal, del látex de algunos árboles se obtienen gomas y cauchos, y de la celulosa, el celofán y el celuloide. De origen animal, de la caseína de la leche se obtiene la galalita, con la que se hacen peines y botones.',['Mineral: petróleo (principal), gas natural, hulla','Vegetal: látex (caucho) y celulosa (celofán, celuloide)','Animal: caseína → galalita']],
+['Describe las propiedades generales de los plásticos.','Físicas (densidad, fusión, solubilidad, conductividad) y mecánicas.','En general, los plásticos tienen una densidad baja (entre 20 y 2 500 kg/m³) y un punto de fusión bajo, ya que ninguno funde por encima de 200 °C. Son insolubles en agua y en la mayoría de los disolventes y tienen una conductividad muy baja, por lo que son excelentes aislantes térmicos y eléctricos. Son blandos, su tenacidad es variable, la mayoría son plásticos (salvo los elastómeros, que son elásticos) y los termoplásticos son fáciles de moldear en caliente.',['Densidad baja','Punto de fusión bajo (menos de 200 °C)','Insolubles','Buenos aislantes térmicos y eléctricos','Blandos / moldeables']],
+['Enumera las fases del trabajo con plásticos e indica una herramienta de cada fase.','Cinco fases en orden.','El trabajo con plásticos tiene cinco fases. 1) Preparación: medida, trazado y sujeción, con flexómetro, escuadra, punzón o tornillo de banco. 2) Conformación: cambiar la forma sin quitar material, con la plegadora o la dobladora. 3) Mecanizado: corte, aserrado y taladrado, con tijeras, cúter, sierra de marquetería o taladradora. 4) Unión: pegado (pistola termofusible) o atornillado (tirafondos, tornillos y tuercas). 5) Acabado: rematar los bordes con limas y lijas finas.',['Las 5 fases en orden','Herramienta de preparación','Herramienta de conformación','Herramienta de mecanizado','Herramientas de unión y acabado']],
+['Explica paso a paso cómo se usa la plegadora de plástico y qué precaución hay que tener.','Primero comprueba que sea termoplástico.','Antes de nada hay que comprobar que el plástico es termoplástico. Después: 1) se señala con un lápiz la línea de plegado; 2) se conecta la plegadora y se espera a que el filamento se caliente; 3) se coloca la lámina con la línea sobre el filamento; 4) cuando el plástico se ha calentado lo suficiente, se pliega a mano. Hay que tener mucho cuidado con el filamento, porque alcanza temperaturas muy altas y puede quemar.',['Comprobar que es termoplástico','Trazar la línea','Calentar el filamento y colocar la línea encima','Plegar a mano','Precaución: el filamento quema']],
+['Compara las tres opciones para los residuos plásticos: vertedero, incineración y reciclaje.','Ordena de peor a mejor y justifica.','El depósito en vertederos es la peor opción: aunque los plásticos no liberan productos nocivos, se mantienen inalterados durante cientos de años, alteran el paisaje y crean capas impermeables que perjudican al suelo. La incineración controlada no es óptima: aprovecha el alto poder calorífico de los plásticos para obtener energía térmica en plantas con filtros, pero genera residuos. El reciclaje es la mejor opción, sobre todo para los termoplásticos, aunque antes hay que separar los plásticos por tipos y de otros residuos.',['Vertedero: la peor, duran cientos de años','Incineración: energía térmica pero genera residuos','Reciclaje: la mejor opción','Se reciclan sobre todo los termoplásticos','Hay que separar previamente']],
+['¿Por qué es importante separar los plásticos de los demás residuos domésticos?','Piensa en el proceso de reciclaje.','Para reciclar los plásticos, primero hay que someterlos a un proceso de selección, separando los termoplásticos de los termoestables y por tipos, y separarlos de otros residuos como la materia orgánica, el papel o los metales. Si los separamos en casa, este proceso es más fácil, se puede reciclar más plástico y menos acaba en vertederos, donde dura cientos de años y daña el medio ambiente.',['Para poder reciclarlos','Hay que separar por tipos de plástico','Hay que separarlos de materia orgánica, papel y metales','Menos residuos en vertederos']],
+['Clasifica los materiales de construcción y pon ejemplos de cada grupo.','Naturales (2 grupos) y transformados (3 grupos).','Sin contar los metales y los plásticos, los materiales de construcción se clasifican en naturales y transformados. Los naturales pueden ser pétreos (compactos como el granito, la caliza, el mármol o la pizarra, y áridos como la grava y la arena) u orgánicos (madera, corcho, asfalto). Los transformados son los productos cerámicos (ladrillos, tejas, azulejos, porcelana), los derivados del vidrio (láminas, fibra de vidrio) y los aglomerantes, morteros y hormigones (cal, yeso, cemento).',['Naturales y transformados','Pétreos con ejemplos','Orgánicos con ejemplos','Cerámicos y vidrio con ejemplos','Aglomerantes, morteros y hormigones con ejemplos']],
+['¿Qué diferencia hay entre un aglomerante, un mortero y un hormigón? Explica los tipos de hormigón.','Componentes de cada uno + 3 hormigones.','Los aglomerantes (cal, yeso y cemento) son materiales que se pueden moldear, adherirse a otros y unirlos, y que al endurecer son muy resistentes. El mortero es la mezcla de un aglomerante con arena y agua; se usa para unir y revestir otros materiales. El hormigón es un mortero con base de cemento, áridos y agua al que se añaden aditivos; tras 28 días es tan duro como las mejores piedras. Hay hormigón en masa (compresión: cimentaciones y soleras), armado (con barras de acero, soporta flexión: pilares y vigas) y pretensado (vigas y viguetas).',['Aglomerantes: cal, yeso, cemento; unen y endurecen','Mortero = aglomerante + arena + agua','Hormigón = cemento + áridos + agua + aditivos (28 días)','En masa: cimentaciones','Armado: barras de acero, pilares y vigas; pretensado: viguetas']],
+['¿Cómo se obtienen los productos cerámicos? ¿Por qué no se pueden reciclar? Pon ejemplos.','Arcilla + agua + cocción.','Los productos cerámicos se obtienen por cocción de una mezcla de arcilla y agua, a la que se pueden añadir otros componentes. La mezcla inicial es plástica, pero al cocerla se seca, reduce su volumen y se convierte en un material duro y frágil. Como el proceso no se puede revertir, no son reciclables. Ejemplos: ladrillos, tejas, azulejos y pavimentos; porcelana y loza para lavabos, inodoros y aisladores; y materiales refractarios.',['Cocción de arcilla y agua','Quedan duros y frágiles','No son reciclables porque la cocción no se puede revertir','Ejemplos (ladrillos, tejas, azulejos, porcelana…)']],
+['¿Qué propiedad hace que el porexpán sea apropiado para las bandejas de alimentos del supermercado?','Piensa en el frío de la carne y en el peso.','El porexpán es un plástico blando y de muy baja densidad, por lo que las bandejas pesan muy poco, y sobre todo es un excelente aislante térmico, así que ayuda a mantener el frío de alimentos como la carne o el pescado.',['Excelente aislante térmico','Baja densidad (ligero)','Mantiene el frío de los alimentos']]
+];
+
+const PLAN=[
+['Día 1','Metales',[['Leer las 11 píldoras de metales','metales'],['Clasifica: férricos, ligeros/pesados y tipos de acero','clasifica'],['Test de metales','test']]],
+['Día 2','Plásticos',[['Leer las 9 píldoras de plásticos','plasticos'],['Clasifica: termoestable o termoplástico y relaciona','clasifica'],['¿Qué usarías? Plásticos','usarias']]],
+['Día 3','Taller y reciclaje',[['Píldoras de trabajar plásticos','trabajo'],['Píldoras de reciclaje','ambiente'],['Clasifica herramientas, códigos y ordena','clasifica']]],
+['Día 4','Construcción',[['Píldoras de construcción','construccion'],['Clasifica natural o transformado','clasifica'],['5 preguntas de desarrollo','desarrollo']]],
+['Día 5','Simulacro',[['Repaso rápido con «Ver resumen»','metales'],['Simulacro de 20 preguntas','test'],['Repasar mis fallos y 5 desarrollos más','desarrollo']]]
+];
+
+/* ======================= MOTOR ======================= */
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='tm3-estado';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign({pts:0,streak:0,best:0,pill:{},pos:{},fails:[],dev:{},plan:{},boards:{}},S||{});
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}hud()};
+const LV=[[0,'Chatarra'],[100,'Hierro'],[300,'Acero'],[600,'Titanio'],[1000,'Oro']];
+function hud(){$('#pts').textContent=S.pts;$('#stk').textContent=S.streak;let i=0;while(i<LV.length-1&&S.pts>=LV[i+1][0])i++;$('#lvl').textContent=LV[i][1];const nx=LV[i+1];$('#lvb').style.width=(nx?Math.round((S.pts-LV[i][0])/(nx[0]-LV[i][0])*100):100)+'%'}
+function award(ok,n=10){if(ok){S.streak++;S.best=Math.max(S.best,S.streak);S.pts+=n}else S.streak=0;persist()}
+
+/* pregunta de opción múltiple: q=[texto,[correcta,...],explicación] */
+function mcq(el,q,onDone){
+ const opts=shuf(q[1]);
+ el.innerHTML=`<p class="q">${q[0]}</p><div class="ans">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+ el.querySelectorAll('.opt').forEach((b,k)=>b.onclick=()=>{
+  const ok=opts[k]===q[1][0];
+  el.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(opts[j]===q[1][0])x.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  const fb=el.querySelector('.fb');fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=`<h4>${ok?'¡Correcto!':'Casi…'}</h4><p>${ok?'':'La respuesta es <b>'+esc(q[1][0])+'</b>. '}${q[2]}</p>`;
+  onDone(ok);
+ });
+}
+
+/* ---------- termómetro ---------- */
+const MET=[['Hg','Mercurio',-39,'#c9d2da'],['Sn','Estaño',232,'#c7ccd1'],['Pb','Plomo',327,'#9aa3ad'],['Zn','Zinc',420,'#a9bccd'],['Al','Aluminio',660,'#e6eaee'],['Ag','Plata',962,'#dfe3e7'],['Au','Oro',1064,'#f2c94c'],['Cu','Cobre',1083,'#d98a5b'],['Ni','Níquel',1453,'#b7bcc2'],['Fe','Hierro',1535,'#a3abb3'],['Ti','Titanio',1660,'#eef0f2'],['Cr','Cromo',1857,'#d5dbe1'],['W','Volframio',3410,'#8e979f']];
+$('#metals').innerHTML=MET.map(m=>`<div class="mt" style="--m:${m[3]}"><b>${m[0]}</b><span>${m[1]}</span><small>${m[2]} °C</small></div>`).join('')+`<div class="mt pl"><b>🧴</b><span>Plásticos</span><small>&lt; 200 °C</small></div>`;
+const toT=s=>-60+3560*Math.pow(s/1000,2.2), toS=t=>Math.round(1000*Math.pow((t+60)/3560,1/2.2));
+function thermo(){
+ let t=toT(+$('#tr').value);t=Math.abs(t)<300?Math.round(t):Math.round(t/5)*5;
+ $('#temp').textContent=t.toLocaleString('es-ES')+' °C';
+ const tiles=[...document.querySelectorAll('.mt')];let n=0;
+ MET.forEach((m,i)=>{const l=t>=m[2];tiles[i].classList.toggle('liq',l);if(l)n++});
+ tiles[MET.length].classList.toggle('liq',t>=200);
+ let f;
+ if(n===0)f='Todo sólido. Ni siquiera el mercurio, que funde a −39 °C.';
+ else if(n===1)f='Solo el mercurio es líquido: es el único metal líquido a temperatura ambiente.';
+ else if(n===MET.length)f='¡Todo fundido! El volframio, el último, aguanta hasta 3 410 °C.';
+ else{const last=MET[n-1];f=`${n} de ${MET.length} metales fundidos. El último en fundirse: ${last[1].toLowerCase()} (${last[2].toLocaleString('es-ES')} °C).`}
+ if(t>=200&&t<232)f='A 200 °C ya no aguanta ningún plástico, pero los metales (menos el mercurio) siguen sólidos.';
+ $('#fact').textContent=f;
+}
+$('#tr').oninput=thermo;
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{$('#tr').value=toS(+b.dataset.t);thermo()});
+thermo();
+
+/* ---------- navegación ---------- */
+const secDone=k=>TEORIA[k]&&TEORIA[k].p.every((_,i)=>S.pill[k+i]!==undefined);
+function drawNav(cur){$('#nav').innerHTML=NAV.map(([k,n])=>`<a href="#${k}"${k===cur?' aria-current="page"':''}>${n}${secDone(k)?'<span class="ok">✓</span>':''}</a>`).join('')}
+function route(){
+ const k=(location.hash.slice(1)||'plan');const cur=NAV.some(n=>n[0]===k)?k:'plan';
+ drawNav(cur);
+ const V={plan:vPlan,test:vTest,usarias:vUso,clasifica:vClas,desarrollo:vDev}[cur];if(V)V();else vTeoria(cur);
+ const a=document.querySelector('nav a[aria-current]');a&&a.scrollIntoView({block:'nearest',inline:'center'});
+}
+addEventListener('hashchange',()=>{route();$('nav').scrollIntoView()});
+
+/* ---------- plan ---------- */
+function vPlan(){
+ $('#main').innerHTML=`<h2>Plan para el examen</h2><p class="intro">Cinco días, unos 30–40 minutos cada uno. Marca lo que vayas haciendo. El examen tiene una parte <b>tipo test</b> y otra de <b>desarrollo</b>: este taller entrena las dos, además de las preguntas de «¿qué material usarías?» y las tablas de clasificar.</p>
+ <div class="plan">${PLAN.map((d,i)=>`<div class="box"><p class="tag">${d[0]}</p><h3>${d[1]}</h3>${d[2].map((x,j)=>`<label><input type="checkbox" data-k="${i}-${j}"${S.plan[i+'-'+j]?' checked':''}><span>${x[0]} · <a href="#${x[1]}">Ir</a></span></label>`).join('')}</div>`).join('')}</div>
+ <div class="box" style="margin-top:16px"><h3 style="color:var(--teal)">Trucos para el examen</h3><ul class="txt"><li><b>Test</b>: lee todas las opciones antes de marcar. Fíjate en las palabras «solo», «siempre», «ningún».</li><li><b>Desarrollo</b>: 1) define el concepto, 2) explícalo o compáralo, 3) pon un ejemplo, 4) cierra con una frase. Usa el vocabulario del libro (tracción, compresión, aleación, termoestable…).</li><li><b>«¿Qué material usarías?»</b>: di el material <b>y la propiedad</b> que lo hace adecuado («PET, porque es ligero y se deforma sin romperse»).</li><li><b>Tablas</b>: empieza por lo que tengas seguro y deja lo dudoso para el final.</li></ul></div>`;
+ $('#main').querySelectorAll('input[data-k]').forEach(c=>c.onchange=()=>{S.plan[c.dataset.k]=c.checked;persist()});
+}
+
+/* ---------- teoría en píldoras ---------- */
+function vTeoria(k,sum){
+ const T=TEORIA[k];const N=T.p.length;let i=Math.min(S.pos[k]||0,N-1);
+ const prac={metales:'m',plasticos:'p',trabajo:'t',ambiente:'a',construccion:'c'}[k];
+ $('#main').innerHTML=`<div class="btns" style="justify-content:space-between"><h2>${T.t}</h2><button class="btn sec sm" id="sum">${sum?'Volver a las píldoras':'Ver resumen'}</button></div><p class="intro">${sum?'Toda la teoría seguida, para repasar rápido.':T.i}</p><div id="pz"></div>
+ <div class="box" style="margin-top:18px"><p class="tag">Y ahora, a practicar</p><div class="btns" style="margin-top:8px"><a class="btn pri sm" href="#test" data-tema="${prac}">Test de este apartado</a><a class="btn sec sm" href="#clasifica" data-g="${prac}">Tablas de clasificar</a>${['m','p','c'].includes(prac)?'<a class="btn sec sm" href="#usarias" data-u="'+prac+'">¿Qué usarías?</a>':''}</div></div>`;
+ $('#sum').onclick=()=>vTeoria(k,!sum);
+ $('#main').querySelector('[data-tema]').onclick=()=>{pend.tema=prac};
+ $('#main').querySelector('[data-g]').onclick=()=>{pend.g=prac};
+ const u=$('#main').querySelector('[data-u]');if(u)u.onclick=()=>{pend.u=prac};
+ const pz=$('#pz');
+ if(sum){pz.className='sum';pz.innerHTML=T.p.map(p=>`<div class="box pill"><h3>${p.t}</h3><div class="txt">${p.h}</div>${p.tr?`<div class="truco"><b>Truco</b>${p.tr}</div>`:''}</div>`).join('');return}
+ const draw=()=>{
+  S.pos[k]=i;persist();const p=T.p[i],id=k+i;
+  pz.innerHTML=`<div class="box pill"><p class="tag">Píldora ${i+1} de ${N}</p><div class="dots">${T.p.map((_,j)=>`<button data-j="${j}" class="${S.pill[k+j]===true?'ok':S.pill[k+j]===false?'ko':''}"${j===i?' aria-current="step"':''} aria-label="Píldora ${j+1}">${j+1}</button>`).join('')}</div>
+  <h3>${p.t}</h3><div class="txt">${p.h}</div>${p.tr?`<div class="truco"><b>Truco</b>${p.tr}</div>`:''}
+  <div class="check"><p class="tag">¿Lo pillas?</p><div id="pq"></div></div>
+  <div class="btns" style="margin-top:14px;justify-content:space-between"><button class="btn sec" id="prev"${i?'':' disabled'}>← Anterior</button><button class="btn pri" id="next">${i<N-1?'Siguiente →':'¡Terminado! Ir a practicar'}</button></div></div>`;
+  pz.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{i=+b.dataset.j;draw();pz.scrollIntoView({block:'start'})});
+  mcq($('#pq'),p.q,ok=>{const first=S.pill[id]===undefined;if(first){S.pill[id]=ok;award(ok)}else persist();drawNav(k);const d=pz.querySelector(`.dots [data-j="${i}"]`);d.className=S.pill[id]?'ok':'ko'});
+  $('#prev').onclick=()=>{i--;draw();pz.scrollIntoView({block:'start'})};
+  $('#next').onclick=()=>{if(i<N-1){i++;draw();pz.scrollIntoView({block:'start'})}else{pend.tema=prac;location.hash='test'}};
+ };
+ draw();
+}
+const pend={};
+
+/* ---------- test ---------- */
+function vTest(){
+ const tema=pend.tema;delete pend.tema;
+ const nf=S.fails.length;
+ $('#main').innerHTML=`<h2>Test</h2><p class="intro">Como la parte tipo test del examen. Elige un modo. Las que falles se guardan en «Mis fallos» para que las repitas hasta que salgan.</p>
+ <div class="seg" id="modes"><button data-m="all">Simulacro <small>20 preguntas</small></button><button data-m="q10">Rápido <small>10</small></button>${Object.entries(TEMAS).map(([k,n])=>`<button data-m="${k}">${n} <small>10</small></button>`).join('')}<button data-m="fails"${nf?'':' disabled'}>Mis fallos <small>${nf}</small></button></div><div id="run"></div>`;
+ $('#modes').querySelectorAll('button').forEach(b=>b.onclick=()=>startTest(b.dataset.m));
+ startTest(tema||'q10');
+}
+function startTest(m){
+ $('#modes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ let ids=TEST.map((_,i)=>i);
+ if(TEMAS[m])ids=ids.filter(i=>TEST[i][0]===m);
+ if(m==='fails')ids=S.fails.filter(i=>TEST[i]);
+ ids=shuf(ids).slice(0,m==='all'?20:m==='fails'?20:10);
+ if(!ids.length){$('#run').innerHTML='<div class="fb warn">No tienes fallos guardados. ¡Bien!</div>';return}
+ let n=0,ok=0;const wr=[];
+ const step=()=>{
+  if(n>=ids.length){
+   const nota=Math.round(ok/ids.length*100)/10;
+   $('#run').innerHTML=`<div class="box end"><p class="tag">Resultado</p><h3>${nota.toLocaleString('es-ES')}</h3><p>${ok} de ${ids.length} correctas. ${nota>=9?'¡Sobresaliente! 🏆':nota>=7?'¡Muy bien! Repasa las que fallaste.':nota>=5?'Aprobado. Vuelve a las píldoras de lo que has fallado.':'Toca repasar. Usa «Ver resumen» del apartado y vuelve a intentarlo.'}</p>${wr.length?`<ol class="wrongs">${wr.map(i=>`<li>${TEST[i][1]} → <b>${esc(TEST[i][2][0])}</b></li>`).join('')}</ol>`:''}<div class="btns" style="justify-content:center"><button class="btn pri" id="again">Otro test</button></div></div>`;
+   $('#again').onclick=()=>startTest(m);
+   const fb=$('#modes [data-m=fails]');fb.disabled=!S.fails.length;fb.querySelector('small').textContent=S.fails.length;return;
+  }
+  const i=ids[n];
+  $('#run').innerHTML=`<div class="box"><div class="prog"><span>Pregunta ${n+1} de ${ids.length}</span><span>${TEMAS[TEST[i][0]]}</span></div><div class="bar"><i style="width:${n/ids.length*100}%"></i></div><div id="tq"></div><div class="btns" style="margin-top:12px"><button class="btn pri" id="tn" hidden>${n<ids.length-1?'Siguiente →':'Ver nota'}</button></div></div>`;
+  mcq($('#tq'),TEST[i].slice(1),r=>{award(r);if(r){ok++;S.fails=S.fails.filter(x=>x!==i)}else{wr.push(i);if(!S.fails.includes(i))S.fails.push(i)}persist();const b=$('#tn');b.hidden=false;b.focus()});
+  $('#tn').onclick=()=>{n++;step()};
+ };
+ step();
+}
+
+/* ---------- ¿qué usarías? ---------- */
+function vUso(){
+ let g=pend.u||'all';delete pend.u;
+ $('#main').innerHTML=`<h2>¿Qué material usarías?</h2><p class="intro">Como en el examen: «¿con qué material harías…?». Elige el más adecuado y fíjate en la <b>propiedad</b> que lo justifica: es lo que tienes que escribir.</p><div class="seg" id="ug">${[['all','Todo'],['m','Metales'],['p','Plásticos'],['c','Construcción']].map(([k,n])=>`<button data-g="${k}">${n}</button>`).join('')}</div><div id="ur"></div>`;
+ let deck=[],hits=0,tot=0;
+ const set=k=>{g=k;deck=shuf(USO.map((_,i)=>i).filter(i=>g==='all'||USO[i][0]===g));hits=0;tot=0;$('#ug').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));next()};
+ const next=()=>{
+  if(!deck.length){$('#ur').innerHTML=`<div class="box end"><p class="tag">Ronda terminada</p><h3>${hits} / ${tot}</h3><div class="btns" style="justify-content:center"><button class="btn pri" id="ua">Otra ronda</button></div></div>`;$('#ua').onclick=()=>set(g);return}
+  const i=deck.pop(),u=USO[i];
+  $('#ur').innerHTML=`<div class="box"><div class="prog"><span>${TEMAS[u[0]]}</span><span>Aciertos: ${hits} de ${tot}</span></div><p class="tag" style="margin-top:10px">Situación</p><div id="uq"></div><div class="btns" style="margin-top:12px"><button class="btn pri" id="un" hidden>Otra situación →</button></div></div>`;
+  mcq($('#uq'),[u[1]+' ¿Qué material usarías?',u[2],u[3]],r=>{tot++;if(r)hits++;award(r);const b=$('#un');b.hidden=false;b.focus()});
+  $('#un').onclick=next;
+ };
+ $('#ug').querySelectorAll('button').forEach(b=>b.onclick=()=>set(b.dataset.g));
+ set(g);
+}
+
+/* ---------- clasificar (arrastrar y soltar o tocar) ---------- */
+let BD=null;
+function vClas(){
+ const g=pend.g;delete pend.g;
+ $('#main').innerHTML=`<h2>Clasifica y relaciona</h2><p class="intro">Arrastra cada tarjeta a su columna. En el móvil también puedes <b>tocar la tarjeta y luego la columna</b>. Si fallas, la tarjeta vuelve y te damos una pista.</p><div class="boardlist" id="bl"></div><div id="bd"></div>`;
+ const first=BOARDS.find(b=>b.g===g&&!S.boards[b.id])||BOARDS.find(b=>b.g===g)||BOARDS[0];
+ drawBoardList(first.id);openBoard(first.id);
+}
+function drawBoardList(cur){
+ $('#bl').innerHTML=BOARDS.map(b=>`<button data-b="${b.id}" aria-pressed="${b.id===cur}" class="${S.boards[b.id]?'done':''}">${b.o?'↕ ':''}${b.t}</button>`).join('');
+ $('#bl').querySelectorAll('button').forEach(x=>x.onclick=()=>{drawBoardList(x.dataset.b);openBoard(x.dataset.b)});
+}
+function openBoard(id){
+ const b=BOARDS.find(x=>x.id===id);BD={b,left:b.it.length,err:0,tries:{}};sel=null;
+ $('#bd').innerHTML=`<div class="box ${b.o?'order':''}"><p class="tag">${TEMAS[b.g]}</p><h3 style="font-size:26px;margin:4px 0">${b.t}</h3><p style="margin:4px 0">${b.d}</p>
+ <div class="pool" id="pool">${shuf(b.it.map((x,i)=>i)).map(i=>`<button class="dchip" data-i="${i}">${esc(b.it[i][0])}</button>`).join('')}</div>
+ <div class="fb" id="bfb" aria-live="polite"></div><div class="buckets" style="--bw:${b.o?'100%':(b.bw||200)+'px'}">${b.b.map((n,k)=>`<div class="bucket" data-b="${k}" role="button" tabindex="0" aria-label="Columna ${esc(n)}"><h4>${esc(n)}</h4><div class="in"></div></div>`).join('')}</div></div>`;
+}
+let drag=null,sel=null;
+function place(chip,bk){
+ if(!BD||!chip||chip.classList.contains('done'))return;
+ const i=+chip.dataset.i,it=BD.b.it[i],ok=+bk.dataset.b===it[1];
+ const fb=$('#bfb');
+ if(ok){
+  chip.classList.remove('sel');chip.classList.add('done');chip.disabled=true;bk.querySelector('.in').append(chip);sel=null;
+  if(!BD.tries[i])award(true,5);else persist();
+  BD.left--;fb.className='fb';fb.innerHTML='';
+  if(!BD.left){const perf=!BD.err;S.boards[BD.b.id]=1;award(true,perf?20:10);fb.className='fb ok';fb.innerHTML=`<h4>¡Tabla completa!</h4><p>${perf?'Sin un solo fallo: +20 puntos extra.':'Con '+BD.err+' fallo'+(BD.err>1?'s':'')+'. +10 puntos extra. Repítela para hacerla perfecta.'}</p><div class="btns"><button class="btn sec sm" id="rep">Repetir</button><button class="btn pri sm" id="nxt">Siguiente tabla →</button></div>`;
+   $('#rep').onclick=()=>openBoard(BD.b.id);
+   $('#nxt').onclick=()=>{const k=BOARDS.indexOf(BD.b);const n=BOARDS[(k+1)%BOARDS.length];drawBoardList(n.id);openBoard(n.id);$('#bl').scrollIntoView({block:'start'})};
+   drawBoardList(BD.b.id);}
+ }else{
+  BD.err++;BD.tries[i]=1;award(false);
+  chip.classList.remove('shake');void chip.offsetWidth;chip.classList.add('shake');
+  fb.className='fb bad';fb.innerHTML=`<p><b>«${esc(it[0])}»</b> no va en «${esc(BD.b.b[+bk.dataset.b])}». Pista: ${BD.b.hint}</p>`;
+ }
+}
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.dchip');if(!c||c.disabled||e.button>0)return;drag={c,x:e.clientX,y:e.clientY,moved:false}});
+document.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;drag.moved=true;const r=drag.c.getBoundingClientRect();drag.ox=drag.x-r.left;drag.oy=drag.y-r.top;drag.g=drag.c.cloneNode(true);drag.g.classList.add('ghost');drag.g.classList.remove('sel');drag.g.style.width=r.width+'px';document.body.append(drag.g);drag.c.classList.add('lift')}
+ e.preventDefault();drag.g.style.transform=`translate(${e.clientX-drag.ox}px,${e.clientY-drag.oy}px)`;
+ const el=document.elementFromPoint(e.clientX,e.clientY),bk=el&&el.closest('.bucket');
+ document.querySelectorAll('.bucket.hot').forEach(x=>x!==bk&&x.classList.remove('hot'));bk&&bk.classList.add('hot');
+},{passive:false});
+function endDrag(e,cancel){
+ if(!drag)return;const d=drag;drag=null;
+ document.querySelectorAll('.bucket.hot').forEach(x=>x.classList.remove('hot'));
+ if(d.moved){d.g.remove();d.c.classList.remove('lift');if(!cancel){const el=document.elementFromPoint(e.clientX,e.clientY),bk=el&&el.closest('.bucket');if(bk)place(d.c,bk)}}
+ else if(!cancel)select(d.c);
+}
+document.addEventListener('pointerup',e=>endDrag(e));
+document.addEventListener('pointercancel',e=>endDrag(e,true));
+function select(c){document.querySelectorAll('.dchip.sel').forEach(x=>x!==c&&x.classList.remove('sel'));c.classList.toggle('sel');sel=c.classList.contains('sel')?c:null;if(sel){const fb=$('#bfb');fb.className='fb warn';fb.innerHTML='<p>Ahora toca la columna donde va <b>«'+esc(c.textContent)+'»</b>.</p>'}}
+document.addEventListener('click',e=>{const c=e.target.closest('.dchip');if(c&&e.detail===0&&!c.disabled){select(c);return}const bk=e.target.closest('.bucket');if(bk&&sel)place(sel,bk)});
+document.addEventListener('keydown',e=>{const bk=e.target.closest&&e.target.closest('.bucket');if(bk&&sel&&(e.key==='Enter'||e.key===' ')){e.preventDefault();place(sel,bk)}});
+
+/* ---------- desarrollo ---------- */
+function vDev(){
+ $('#main').innerHTML=`<h2>Preguntas de desarrollo</h2><p class="intro">Escribe tu respuesta como en el examen (se guarda sola). Luego compárala con la respuesta modelo y marca las ideas clave que hayas puesto: cada idea vale puntos. Estructura que funciona: <b>definición → explicación o comparación → ejemplo → cierre</b>.</p><div id="dl"></div>`;
+ $('#dl').innerHTML=DEV.map((d,i)=>{const s=S.dev[i]||{};const n=(s.c||[]).filter(Boolean).length;return `<details class="dev" data-i="${i}"><summary><span>${i+1}. ${d[0]}</span><span class="st">${n?n+'/'+d[3].length+' ideas':''}</span></summary>
+ <textarea aria-label="Tu respuesta" placeholder="Escribe aquí tu respuesta…">${esc(s.t||'')}</textarea>
+ <div class="btns" style="margin:10px 0"><button class="btn sec sm" data-a="hint">Pista</button><button class="btn pri sm" data-a="model">Comparar con la respuesta modelo</button></div>
+ <div class="fb warn" data-r="hint" hidden><p>${d[1]}</p></div>
+ <div data-r="model" hidden><div class="model"><p class="tag">Respuesta modelo</p><p>${d[2]}</p></div><p class="tag">¿Qué ideas clave has incluido?</p><div class="ideas">${d[3].map((x,j)=>`<label><input type="checkbox" data-j="${j}"${(s.c||[])[j]?' checked':''}><span>${x}</span></label>`).join('')}</div><div class="fb" data-r="score"></div></div><div style="height:12px"></div></details>`}).join('');
+ $('#dl').querySelectorAll('details').forEach(el=>{
+  const i=+el.dataset.i,d=DEV[i];const st=()=>S.dev[i]||(S.dev[i]={t:'',c:[],g:[]});
+  let tm;el.querySelector('textarea').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{st().t=e.target.value;persist()},400)};
+  el.querySelector('[data-a=hint]').onclick=()=>el.querySelector('[data-r=hint]').hidden^=1;
+  el.querySelector('[data-a=model]').onclick=()=>{const m=el.querySelector('[data-r=model]');m.hidden=false;score()};
+  const score=()=>{const s=st();const n=d[3].filter((_,j)=>s.c[j]).length;const f=el.querySelector('[data-r=score]');const r=n/d[3].length;
+   f.className='fb '+(r>=.75?'ok':r>=.5?'warn':'bad');f.innerHTML=`<p><b>${n} de ${d[3].length} ideas clave.</b> ${r===1?'¡Respuesta completa de 10!':r>=.75?'Muy buena: añade lo que falta y será perfecta.':r>=.5?'Vas bien, pero te faltan ideas importantes.':'Vuelve a escribirla con ayuda de la respuesta modelo.'}</p>`;
+   el.querySelector('.st').textContent=n?n+'/'+d[3].length+' ideas':''};
+  el.querySelectorAll('.ideas input').forEach(c=>c.onchange=()=>{const s=st(),j=+c.dataset.j;s.c[j]=c.checked;if(c.checked&&!(s.g||(s.g=[]))[j]){s.g[j]=1;award(true,4)}else persist();score()});
+ });
+}
+
+/* ---------- reiniciar ---------- */
+const rs=$('#reset');rs.onclick=()=>{if(rs.dataset.c){localStorage.removeItem(KEY);location.reload()}else{rs.dataset.c=1;rs.textContent='¿Seguro? Pulsa otra vez'}};
+hud();route();
+</script>
+<a href="../../index.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#000;color:#fff;font:800 15px Figtree,Helvetica Neue,Arial,sans-serif;padding:12px 18px;border-radius:4px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">← Biblioteca</a>
+</body>
+</html>

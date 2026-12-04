@@ -65,7 +65,21 @@ window.CATALOGO = {
     {
       id: "2-eso",
       nombre: "2.º de ESO",
-      asignaturas: []
+      asignaturas: [
+        {
+          nombre: "Tecnología",
+          color: "#0b7d72",
+          actividades: [
+            {
+              titulo: "Taller de materiales",
+              tema: "Tema 3 · Metales, plásticos y construcción",
+              descripcion: "Teoría en píldoras, test, ¿qué material usarías?, tablas de arrastrar y preguntas de desarrollo. Plan de 5 días.",
+              archivo: "2-eso/tecnologia/tema-3-materiales.html",
+              fecha: "2026-12-04"
+            }
+          ]
+        }
+      ]
     }
   ]
 };
