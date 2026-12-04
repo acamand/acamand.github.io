@@ -1,0 +1,71 @@
+/*
+  CATÁLOGO DE LA BIBLIOTECA DE REPASO
+  -----------------------------------
+  Para añadir una actividad nueva:
+  1. Guarda su archivo .html en la carpeta del curso y la asignatura
+     (por ejemplo: 6-primaria/lengua/tema-4.html).
+  2. Copia un bloque { ... } de "actividades" dentro de su asignatura y cambia los datos.
+  3. Si la asignatura no existe todavía, copia un bloque de asignatura entero.
+  Cuida las comas entre bloques y las comillas: si falta una, la portada mostrará un aviso.
+*/
+window.CATALOGO = {
+  cursos: [
+    {
+      id: "6-primaria",
+      nombre: "6.º de Primaria",
+      asignaturas: [
+        {
+          nombre: "Matemáticas",
+          color: "#2f4ae0",
+          actividades: [
+            {
+              titulo: "Taller de ángulos",
+              tema: "Tema 4 · Ángulos",
+              descripcion: "Unidades sexagesimales, tipos de ángulos, suma y resta, problemas y reto final.",
+              archivo: "6-primaria/matematicas/angulos.html",
+              fecha: "2026-11-25"
+            }
+          ]
+        },
+        {
+          nombre: "Lengua",
+          color: "#6a2c91",
+          actividades: [
+            {
+              titulo: "Lengua · Tema 3",
+              tema: "Tema 3",
+              descripcion: "Sufijos, monosílabos, numerales e indefinidos, análisis morfológico y literatura. Plan de 5 días y simulacro.",
+              archivo: "6-primaria/lengua/tema-3.html",
+              fecha: "2026-12-04"
+            }
+          ]
+        },
+        {
+          nombre: "Conocimiento del Medio",
+          color: "#b4472a",
+          actividades: [
+            {
+              titulo: "Los cambios de los siglos XIX y XX",
+              tema: "Edad Contemporánea",
+              descripcion: "Revolución Industrial, clases sociales y fechas clave, con juegos de arrastrar y test.",
+              archivo: "6-primaria/conocimiento-del-medio/cambios-siglos-xix-xx.html",
+              fecha: "2026-11-30"
+            },
+            {
+              titulo: "Conoce la España reciente",
+              tema: "De 1808 a hoy",
+              descripcion: "Línea del tiempo, trucos para recordar, tarjetas, tests y preguntas de desarrollo.",
+              archivo: "6-primaria/conocimiento-del-medio/espana-reciente.html",
+              fecha: "2026-11-30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "1-eso",
+      nombre: "1.º de ESO",
+      asignaturas: []
+    }
+  ]
+};

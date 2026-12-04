@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cambios de los siglos XIX y XX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: juego de estudio cercano para un estudiante de 6º, con prisa y ganas de acertar.
+   IDEA: un taller de la Revolución Industrial: piezas que se arrastran y encajan en su sitio.
+   PICTURE: la fábrica con chimenea y vapor en la cabecera; cada actividad es un tablero de piezas.
+   COLOUR and TYPE: ladrillo, hollín y blanco vapor, con un verde de acierto; Alfa Slab One + Nunito.
+   LAYOUT: cabecera con fábrica, pestañas, una actividad por pantalla con banco de piezas y zonas. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf8,#17181b);--ink:light-dark(#22252a,#eef0f2);--soft:light-dark(#efece7,#24262b);--line:light-dark(#d9d3ca,#3a3d44);--muted:light-dark(#5f6168,#a8abb3);
+--brick:light-dark(#b4472a,#ff7b57);--soot:#22252a;--ok:light-dark(#1f7a3d,#5fd38a);--bad:light-dark(#b3261e,#ff8a80);--sel:light-dark(#f2b705,#ffd54a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(28px,5.5vw,46px)}h2{font-size:clamp(23px,4vw,32px)}h3{font-size:19px}
+.top{background:var(--soot);color:#fff;padding:clamp(22px,4vw,40px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:end}
+.top p{margin:0;opacity:.85;max-width:52ch}
+.fac{width:100%;height:auto;max-height:190px}
+.smoke circle{animation:up 4s linear infinite;opacity:0}
+.smoke circle:nth-child(2){animation-delay:1.3s}.smoke circle:nth-child(3){animation-delay:2.6s}
+@keyframes up{0%{transform:translate(0,0) scale(.6);opacity:.9}100%{transform:translate(30px,-90px) scale(1.8);opacity:0}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;padding:10px 14px;border-radius:10px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a[aria-current=page]{background:var(--brick);color:#fff}
+nav a .ck{color:var(--ok);font-weight:800}nav a[aria-current=page] .ck{color:#fff}
+main{max-width:920px;margin:0 auto;padding:clamp(22px,4vw,40px) max(5vw,16px) 70px}
+section[hidden]{display:none}
+.lead{color:var(--muted);margin-top:-.2em}
+.tl{list-style:none;padding:0;margin:0 0 22px;border-left:4px solid var(--brick)}
+.tl li{position:relative;padding:6px 0 12px 22px}
+.tl li::before{content:"";position:absolute;left:-11px;top:12px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--brick)}
+.tl b.y{font-family:"Alfa Slab One",serif;font-weight:400;color:var(--brick);font-size:20px;margin-right:8px;white-space:nowrap}
+.box{background:var(--soft);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.box ul{margin:0;padding-left:1.1em}.box li{margin:.35em 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+/* piezas y zonas */
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;padding:12px;border:2px dashed var(--line);border-radius:14px;margin-bottom:16px;background:var(--soft)}
+.bank:empty::after{content:"¡Todas las piezas colocadas! Pulsa Comprobar.";color:var(--muted);font-weight:700;align-self:center}
+.chip{font:700 15px/1.3 Nunito,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:8px 12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;text-align:left;min-height:44px;box-shadow:0 3px 0 var(--line);max-width:100%}
+.chip.sel{outline:4px solid var(--sel);outline-offset:1px}
+.chip.lifted{opacity:.35}
+.chip.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.chip.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--bg));animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) rotate(-2deg);box-shadow:0 12px 24px rgba(0,0,0,.25);cursor:grabbing}
+.zone{border:2px dashed var(--line);border-radius:12px;min-height:52px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;transition:background .15s}
+.zone.hot{background:color-mix(in srgb,var(--sel) 30%,transparent);border-color:var(--sel)}
+.zone:focus-visible,.chip:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.slots{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center}
+.slot .lab{font-family:"Alfa Slab One",serif;color:var(--brick);font-size:20px;text-align:right}
+.chain .lab{font-size:24px}
+.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+.col h3{text-align:center;background:var(--ink);color:var(--bg);border-radius:10px 10px 0 0;padding:8px;margin:0;font-size:17px}
+.col .zone{border-radius:0 0 12px 12px;min-height:220px;flex-direction:column;flex-wrap:nowrap}
+.txt{background:var(--soft);border-radius:14px;padding:18px 20px;font-size:18px;line-height:2.4}
+.blank{display:inline-flex;vertical-align:middle;min-width:130px;min-height:46px;padding:3px;margin:2px 2px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{font:800 15px Nunito,sans-serif;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.main{background:var(--brick);border-color:var(--brick);color:#fff}
+.res{font-weight:800;margin-left:auto}
+.res.good{color:var(--ok)}
+.help{font-size:14px;color:var(--muted);margin:0 0 10px}
+.q{font-size:21px;font-weight:800;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;font:600 17px Nunito,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;cursor:pointer;min-height:48px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 14px}.bar i{display:block;height:100%;background:var(--brick);transition:width .3s}
+.score{font:400 clamp(40px,9vw,64px)/1 "Alfa Slab One",serif;color:var(--brick)}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.fac{max-height:130px}.two{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.col .zone{min-height:90px}.slot{grid-template-columns:62px minmax(0,1fr)}.slot .lab{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<div><h1>Los cambios de los siglos XIX y XX</h1><p>Lee el resumen y después juega: arrastra cada pieza a su sitio. Si arrastrar no te va bien, toca una pieza y luego toca el hueco.</p></div>
+<svg class="fac" viewBox="0 0 320 190" aria-hidden="true">
+<g class="smoke" fill="#e9e6e1"><circle cx="232" cy="38" r="12"/><circle cx="232" cy="38" r="12"/><circle cx="232" cy="38" r="12"/></g>
+<rect x="220" y="40" width="24" height="110" fill="#b4472a"/><rect x="216" y="40" width="32" height="8" fill="#8a321c"/>
+<path d="M20 150V100l50 30V100l50 30V100l50 30V90h40v60z" fill="#b4472a"/>
+<path d="M20 100l50 30v8L20 108zM70 100l50 30v8L70 108zM120 100l50 30v8l-50-30z" fill="#8a321c"/>
+<g fill="#ffd54a"><rect x="34" y="122" width="14" height="12" rx="2"/><rect x="84" y="122" width="14" height="12" rx="2"/><rect x="134" y="122" width="14" height="12" rx="2"/><rect x="180" y="110" width="12" height="12" rx="2"/></g>
+<rect x="0" y="150" width="320" height="10" fill="#5f6168"/>
+<g fill="#e9e6e1"><rect x="246" y="128" width="64" height="20" rx="4"/><rect x="262" y="114" width="12" height="16"/></g>
+<g fill="#22252a" stroke="#e9e6e1" stroke-width="3"><circle cx="258" cy="152" r="7"/><circle cx="296" cy="152" r="7"/></g>
+<rect x="0" y="166" width="320" height="4" fill="#5f6168"/><g fill="#5f6168"><rect x="10" y="170" width="6" height="6"/><rect x="60" y="170" width="6" height="6"/><rect x="110" y="170" width="6" height="6"/><rect x="160" y="170" width="6" height="6"/><rect x="210" y="170" width="6" height="6"/><rect x="260" y="170" width="6" height="6"/><rect x="306" y="170" width="6" height="6"/></g>
+</svg>
+</header>
+<nav id="nav"></nav>
+<main>
+<section id="v-resumen">
+<h2>Resumen</h2>
+<p class="lead">La Edad Contemporánea empieza en España con el fin de la Guerra de la Independencia (1814) y llega hasta hoy.</p>
+<ul class="tl" id="tl"></ul>
+<div class="two">
+<div class="box"><h3>La Revolución Industrial</h3><ul>
+<li>Siglo XVIII, Gran Bretaña: <b>James Watt</b> inventa la <b>máquina de vapor</b>. Al usarse en las fábricas, aumenta la producción: es el origen de la <b>Revolución Industrial</b>.</li>
+<li>Llega a España <b>más tarde</b> que al resto de Europa. Hasta el siglo XX, la mayoría de la población trabajaba en el <b>campo</b>.</li>
+<li>Las <b>fábricas</b> pasan a ser el nuevo lugar de trabajo. Hay un <b>éxodo rural</b>: la gente va del campo a la ciudad. La sociedad agraria y rural se vuelve <b>industrial y urbana</b>.</li>
+<li>En las <b>ciudades</b> se construyen fábricas y barrios para quienes trabajan en ellas: mal organizados, con pocos servicios y viviendas pequeñas, sin luz, ventilación ni condiciones sanitarias.</li>
+<li>El vapor también revoluciona el <b>transporte</b>: <b>barcos</b> y <b>ferrocarril</b>.</li></ul></div>
+<div class="box"><h3>Los cambios sociales</h3><ul>
+<li>Desaparece la <b>sociedad estamental</b>: las reformas traen la <b>igualdad jurídica</b> y la nobleza pierde sus privilegios.</li>
+<li>Surge la <b>sociedad de clases</b>: los grupos se diferencian por su <b>riqueza</b>.</li>
+<li><b>Burguesía:</b> gana poder porque es dueña de empresas, fábricas y medios de transporte. Hace revoluciones para acabar con los privilegios de la nobleza y lograr la igualdad ante la ley.</li>
+<li><b>Clase obrera:</b> nueva clase social que trabaja en las fábricas por un sueldo, con jornadas de hasta 14 horas, sin vacaciones, con mala higiene y con niños y niñas trabajando sin ir a la escuela. Por eso empieza a <b>luchar por sus derechos</b>.</li></ul></div>
+</div>
+</section>
+<div id="acts"></div>
+<section id="v-test" hidden>
+<h2>Test final</h2>
+<p class="lead">Preguntas mezcladas de todo el tema. Al acabar puedes repetir solo las que hayas fallado.</p>
+<div id="t-box"></div>
+</section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const st={get(k,d){try{return JSON.parse(localStorage.getItem('cx-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('cx-'+k,JSON.stringify(v))}catch(e){}}};
+
+const TL=[['1814','Fernando VII llega al trono tras vencer a las tropas francesas'],['1833','Isabel II sucede a Fernando VII tras ganar las guerras carlistas'],['1873','Se proclama la Primera República'],['1874','Empieza el reinado de Alfonso XII'],['1886','Empieza el reinado de Alfonso XIII'],['1931','Se proclama la Segunda República'],['1936','Golpe de Estado y comienzo de la Guerra Civil'],['1939','Franco establece una dictadura'],['1975','Muere Franco y Juan Carlos I pasa a ser jefe del Estado'],['1977','Primeras elecciones democráticas'],['1978','Se vota la nueva Constitución']];
+const TLX={1814:'La debilidad de España tras la guerra contra Francia facilita la <b>independencia de las colonias de América</b>.',1873:'Una república es un sistema de gobierno <b>sin monarquía</b>.',1886:'Su reinado dura hasta 1931 y España sufre problemas políticos, sociales y económicos.',1931:'Época de reformas y nueva Constitución con <b>igualdad de derechos</b>.',1936:'Los militares se levantan contra el Gobierno legítimo de la República. Dos bandos: <b>republicano y sublevado</b>.',1939:'Primeras decisiones: fin de la libertad de prensa y prohibición de elecciones libres, partidos y sindicatos.',1975:'Empieza la <b>Transición</b> hacia la democracia. El rey nombra presidente a <b>Adolfo Suárez</b>.',1977:'Las primeras desde la Segunda República.'};
+$('#tl').innerHTML=TL.map(t=>`<li><b class="y">${t[0]}</b>${t[1]}.${TLX[t[0]]?` <span style="color:var(--muted)">${TLX[t[0]]}</span>`:''}</li>`).join('');
+
+/* actividades: type slots (una pieza por hueco), cols (columnas), blanks (texto con huecos) */
+const ACTS=[
+{id:'fechas',tab:'Fechas',title:'Cada hecho en su fecha',lead:'Arrastra cada hecho al año en que ocurrió.',type:'slots',
+ slots:TL.map(t=>({z:t[0],lab:t[0]})),chips:TL.map(t=>({a:t[0],t:t[1]}))},
+{id:'industria',tab:'Revolución Industrial',title:'La cadena de la Revolución Industrial',lead:'Ordena los pasos: cada uno es la causa del siguiente.',type:'slots',chain:true,
+ slots:[1,2,3,4,5,6].map(n=>({z:'p'+n,lab:n})),
+ chips:[['p1','James Watt inventa la máquina de vapor (siglo XVIII, Gran Bretaña)'],['p2','La máquina de vapor se usa para mover las máquinas de las fábricas'],['p3','Aumenta mucho la producción: nace la Revolución Industrial'],['p4','Las fábricas pasan a ser el nuevo lugar de trabajo'],['p5','Mucha gente deja el campo y se va a la ciudad (éxodo rural)'],['p6','Surgen barrios obreros con viviendas pequeñas y sin buenas condiciones']].map(c=>({a:c[0],t:c[1]}))},
+{id:'clases',tab:'Clases sociales',title:'¿Nobleza, burguesía o clase obrera?',lead:'Arrastra cada frase a la columna del grupo social que describe.',type:'cols',
+ cols:[['nob','Nobleza'],['bur','Burguesía'],['obr','Clase obrera']],
+ chips:[['nob','Tenía privilegios en la sociedad estamental'],['nob','Perdió sus privilegios con la igualdad jurídica'],['bur','Era dueña de empresas, fábricas y medios de transporte'],['bur','Fue ganando cada vez más poder'],['bur','Hizo revoluciones para lograr la igualdad ante la ley'],['obr','Trabajaba en las fábricas a cambio de un sueldo'],['obr','Jornadas de hasta catorce horas y sin vacaciones'],['obr','Niños y niñas trabajaban en vez de ir a la escuela'],['obr','Empezó a luchar por sus derechos'],['obr','Surgió como una nueva clase social']].map(c=>({a:c[0],t:c[1]}))},
+{id:'antes',tab:'Antes y después',title:'Antes y después de la industrialización',lead:'¿Cómo era España antes de la Revolución Industrial y cómo fue después?',type:'cols',
+ cols:[['a','Antes'],['d','Después']],
+ chips:[['a','La mayoría de la gente trabajaba en el campo'],['a','Sociedad agraria y rural'],['a','Sociedad estamental, con privilegios para la nobleza'],['a','Transporte sin máquinas de vapor'],['d','Las fábricas son el nuevo lugar de trabajo'],['d','Sociedad industrial y urbana'],['d','Sociedad de clases, según la riqueza'],['d','Barcos de vapor y ferrocarril'],['d','Barrios obreros en las ciudades']].map(c=>({a:c[0],t:c[1]}))},
+{id:'huecos',tab:'Huecos',title:'Completa el texto',lead:'Arrastra cada palabra a su hueco. Ojo: sobran tres palabras.',type:'blanks',
+ text:'La Edad Contemporánea empieza en España con el fin de la {Guerra de la Independencia} en {1814}. La {Revolución Industrial} comenzó en {Gran Bretaña} gracias a la {máquina de vapor}, que inventó {James Watt}. Mucha gente se marchó del campo a la ciudad: es el {éxodo rural}. Desapareció la sociedad estamental y surgió la sociedad de {clases}, en la que los grupos se diferencian por su {riqueza}. La {clase obrera} trabajaba en las fábricas en muy malas condiciones.',
+ extra:['1808','Francia','burguesía']}];
+
+const done=st.get('done',{});
+function drawNav(){const tabs=[['resumen','Resumen'],...ACTS.map(a=>[a.id,a.tab]),['test','Test']];$('#nav').innerHTML=tabs.map(t=>`<a href="#${t[0]}">${t[1]}${done[t[0]]?' <span class="ck">✓</span>':''}</a>`).join('');route()}
+
+$('#acts').innerHTML=ACTS.map(a=>{let board='';
+ if(a.type==='slots')board=`<div class="slots${a.chain?' chain':''}">${a.slots.map(s=>`<div class="slot"><span class="lab">${s.lab}</span><div class="zone" tabindex="0" data-cap="1" data-z="${s.z}"></div></div>`).join('')}</div>`;
+ if(a.type==='cols')board=`<div class="cols" style="--n:${a.cols.length}">${a.cols.map(c=>`<div class="col"><h3>${c[1]}</h3><div class="zone" tabindex="0" data-z="${c[0]}"></div></div>`).join('')}</div>`;
+ if(a.type==='blanks'){let i=0;board=`<div class="txt">${esc(a.text).replace(/\{([^}]+)\}/g,()=>`<span class="zone blank" tabindex="0" data-cap="1" data-z="w${i++}"></span>`)}</div>`}
+ return `<section id="v-${a.id}" hidden data-act="${a.id}"><h2>${a.title}</h2><p class="lead">${a.lead}</p><p class="help">Arrastra las piezas o toca una pieza y después su sitio.</p><div class="zone bank" data-z="" tabindex="0"></div>${board}<div class="row"><button class="btn main" data-do="check">Comprobar</button><button class="btn" data-do="sol">Ver solución</button><button class="btn" data-do="reset">Empezar de nuevo</button><span class="res" aria-live="polite"></span></div></section>`}).join('');
+
+function chipsOf(a){if(a.type!=='blanks')return a.chips;const w=[...a.text.matchAll(/\{([^}]+)\}/g)].map((m,i)=>({a:'w'+i,t:m[1]}));return [...w,...a.extra.map(t=>({a:'',t}))]}
+function fill(sec){const a=ACTS.find(x=>x.id===sec.dataset.act);sec.querySelectorAll('.chip').forEach(c=>c.remove());sec.querySelector('.bank').innerHTML=shuffle(chipsOf(a)).map(c=>`<button class="chip" data-a="${c.a}">${esc(c.t)}</button>`).join('');sec.querySelector('.res').textContent='';sec.querySelector('.res').className='res'}
+document.querySelectorAll('[data-act]').forEach(fill);
+
+/* motor de arrastrar y soltar (ratón y pantalla táctil) + tocar para colocar */
+let sel=null;
+const clearMarks=sec=>{sec.querySelectorAll('.chip').forEach(c=>c.classList.remove('right','wrong'));const r=sec.querySelector('.res');r.textContent='';r.className='res'};
+function place(c,z){if(!z||!c)return;const sec=z.closest('section');if(sec!==c.closest('section'))return;
+ if(z.dataset.cap==='1'){const old=z.querySelector('.chip');if(old&&old!==c)c.parentElement.append(old)}
+ z.append(c);clearMarks(sec)}
+function select(c){if(sel)sel.classList.remove('sel');sel=(sel===c)?null:c;if(sel)sel.classList.add('sel')}
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c||e.button>0)return;e.preventDefault();
+ const sx=e.clientX,sy=e.clientY;let ghost=null,hot=null;
+ const move=ev=>{if(!ghost&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){ghost=c.cloneNode(true);ghost.classList.add('ghost');ghost.classList.remove('sel');ghost.style.width=c.offsetWidth+'px';document.body.append(ghost);c.classList.add('lifted')}
+  if(ghost){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';const z=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.zone');if(hot!==z){hot?.classList.remove('hot');hot=z;hot?.classList.add('hot')}
+   if(ev.clientY<60)scrollBy(0,-12);else if(ev.clientY>innerHeight-60)scrollBy(0,12)}};
+ const up=ev=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+  if(ghost){ghost.remove();c.classList.remove('lifted');hot?.classList.remove('hot');if(sel){sel.classList.remove('sel');sel=null}place(c,hot)}else select(c)};
+ addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+document.addEventListener('click',e=>{if(e.target.closest('.chip'))return;const z=e.target.closest('.zone');if(z&&sel){place(sel,z);sel.classList.remove('sel');sel=null}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=document.activeElement;if(t?.classList.contains('chip')){e.preventDefault();select(t)}else if(t?.classList.contains('zone')&&sel){e.preventDefault();place(sel,t);sel.classList.remove('sel');sel=null}});
+
+document.getElementById('acts').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const sec=b.closest('section');const chips=[...sec.querySelectorAll('.chip')];const r=sec.querySelector('.res');
+ if(b.dataset.do==='reset'){fill(sec);return}
+ if(b.dataset.do==='sol'){chips.forEach(c=>{const z=c.dataset.a?sec.querySelector(`.zone[data-z="${c.dataset.a}"]`):sec.querySelector('.bank');if(z.dataset.cap==='1'&&z.querySelector('.chip')&&z.querySelector('.chip')!==c){const free=[...sec.querySelectorAll(`.zone[data-z="${c.dataset.a}"]`)].find(x=>!x.querySelector('.chip'));(free||z).append(c)}else z.append(c)});chips.forEach(c=>c.classList.add('right'));r.textContent='Esta es la solución. Pulsa «Empezar de nuevo» e inténtalo tú.';r.className='res';return}
+ const real=chips.filter(c=>c.dataset.a);let ok=0;
+ chips.forEach(c=>{const z=c.parentElement.dataset.z;c.classList.remove('right','wrong');if(z==='')return;void c.offsetWidth;if(z===c.dataset.a){c.classList.add('right');ok++}else c.classList.add('wrong')});
+ const placed=real.filter(c=>c.parentElement.dataset.z!=='').length;
+ if(ok===real.length&&!chips.some(c=>c.classList.contains('wrong'))){r.textContent=`¡Perfecto! ${ok} de ${real.length}`;r.className='res good';done[sec.dataset.act]=1;st.set('done',done);drawNav()}
+ else r.textContent=`${ok} de ${real.length} bien colocadas${placed<real.length?` · te quedan ${real.length-placed} por colocar`:''}. Mueve las rojas y vuelve a comprobar.`});
+
+/* test */
+const Q=[
+['¿Cuándo empieza la Edad Contemporánea en España?',['Con el fin de la Guerra de la Independencia (1814)','Con la Guerra Civil (1936)','Con la Constitución de 1978','Con la Primera República (1873)'],0],
+['¿Qué facilitó la independencia de las colonias de América?',['La Revolución Industrial','La debilidad de España tras la guerra contra Francia','La Constitución de 1978','El éxodo rural'],1],
+['¿Cómo llegó Isabel II al trono?',['Ganando las guerras carlistas a quienes se oponían a ella','Por unas elecciones','Tras un golpe de Estado','Invadiendo Francia'],0],
+['¿Qué es una república?',['Un sistema de gobierno sin monarquía','Un tipo de fábrica','Una dictadura','Una colonia'],0],
+['¿Cuánto duró el reinado de Alfonso XIII?',['1814-1833','1886-1931','1939-1975','1874-1886'],1],
+['¿Qué estableció la Constitución de la Segunda República?',['La monarquía absoluta','La igualdad de derechos','La dictadura','Los privilegios de la nobleza'],1],
+['El golpe de Estado de 1936 fue contra…',['El Gobierno legítimo de la República','Franco','El rey Juan Carlos I','Gran Bretaña'],0],
+['¿Cuál fue una de las primeras decisiones de Franco?',['Convocar elecciones libres','Acabar con la libertad de prensa','Legalizar los sindicatos','Votar una Constitución'],1],
+['¿A quién nombró el rey presidente del Gobierno tras la muerte de Franco?',['Adolfo Suárez','Alfonso XIII','James Watt','Felipe VI'],0],
+['¿Quién inventó la máquina de vapor?',['Napoleón','James Watt','Isabel II','Adolfo Suárez'],1],
+['¿Dónde empezó la Revolución Industrial?',['En España','En Gran Bretaña','En América','En Francia'],1],
+['¿Qué es el éxodo rural?',['Ir de la ciudad al campo','Ir del campo a la ciudad','Viajar en barco','Una guerra'],1],
+['¿Qué transportes cambiaron gracias al vapor?',['Los barcos y el ferrocarril','Los aviones y los coches','Las bicicletas','Ninguno'],0],
+['¿Cómo se diferencian los grupos en la sociedad de clases?',['Por su nacimiento','Por su riqueza','Por su edad','Por su ciudad'],1],
+['¿Por qué ganó poder la burguesía?',['Porque era dueña de empresas, fábricas y transportes','Porque trabajaba en el campo','Porque tenía privilegios de nacimiento','Porque luchaba en la guerra'],0],
+['¿Cuántas horas podía durar la jornada de la clase obrera?',['Seis','Ocho','Hasta catorce','Dos'],2]];
+let tq=[],ti=0,ok=0,fails=[],ans=false;
+function startTest(list){tq=shuffle(list).map(q=>({src:q,q:q[0],o:shuffle(q[1].map((t,i)=>({t,r:i===q[2]})))}));ti=0;ok=0;fails=[];drawQ()}
+function drawQ(){ans=false;const box=$('#t-box');
+ if(ti>=tq.length){const pct=ok/tq.length;if(pct>=.8){done.test=1;st.set('done',done);drawNav()}box.innerHTML=`<div class="box"><div class="score">${ok}/${tq.length}</div><p><b>${pct>=.9?'¡Lo dominas!':pct>=.7?'Muy bien. Repasa las que fallaste.':'Vuelve al resumen y a los juegos, y repite.'}</b></p><div class="row">${fails.length?'<button class="btn main" id="t-rep">Repetir las falladas</button>':''}<button class="btn" id="t-new">Test nuevo</button></div></div>`;$('#t-rep')?.addEventListener('click',()=>startTest(fails));$('#t-new').addEventListener('click',()=>startTest(Q));return}
+ const q=tq[ti];box.innerHTML=`<div class="bar"><i style="width:${ti/tq.length*100}%"></i></div><p class="help">Pregunta ${ti+1} de ${tq.length} · aciertos: ${ok}</p><p class="q">${esc(q.q)}</p>${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.t)}</button>`).join('')}<p aria-live="polite" id="t-fb" style="font-weight:700"></p><div class="row"><button class="btn main" id="t-next" hidden>Siguiente</button></div>`}
+$('#t-box').addEventListener('click',e=>{if(e.target.id==='t-next'){ti++;drawQ();return}const b=e.target.closest('.opt');if(!b||ans)return;ans=true;const q=tq[ti];const o=q.o[+b.dataset.i];
+ document.querySelectorAll('.opt').forEach((x,i)=>{if(q.o[i].r)x.classList.add('right')});
+ if(o.r){ok++;$('#t-fb').textContent='¡Correcto!'}else{b.classList.add('wrong');fails.push(q.src);$('#t-fb').textContent='No es esa: la correcta está en verde.'}
+ const n=$('#t-next');n.hidden=false;n.focus()});
+startTest(Q);
+
+function route(){const ids=['resumen',...ACTS.map(a=>a.id),'test'];const h=location.hash.slice(1);const v=ids.includes(h)?h:'resumen';ids.forEach(x=>{$('#v-'+x).hidden=x!==v});document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'))}
+addEventListener('hashchange',()=>{route();if(sel){sel.classList.remove('sel');sel=null}});
+drawNav();
+}
+</script>
+<a href="../../index.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f5f4a;color:#fff;font:800 15px Nunito,system-ui,sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">← Biblioteca</a>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca de repaso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: biblioteca familiar de repaso, alegre y ordenada, para Primaria y ESO
+   IDEA: una estantería: cada asignatura es un libro de su color con sus actividades dentro
+   PICTURE: la balda con los lomos de las asignaturas del curso elegido
+   COLOUR and TYPE: verde pizarra dominante, el color propio de cada asignatura, amarillo tiza de acento; Baloo 2 + Nunito
+   LAYOUT: cabecera con cursos y estantería, buscador, novedades, una tarjeta por asignatura */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121614);--ink:light-dark(#18221e,#eef3f0);--mute:light-dark(#56635d,#a7b3ad);--soft:light-dark(#f1f5f3,#1c2320);--line:light-dark(#dbe4df,#2f3a35);--green:light-dark(#1f5f4a,#173b30);--chalk:#ffd84a;--card:light-dark(#fff,#18201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.06;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--green);color:#fff;padding-bottom:0}
+h1{font-size:clamp(34px,6vw,52px)}
+header p{margin:6px 0 18px;opacity:.9;max-width:60ch}
+.cursos{display:flex;gap:8px;flex-wrap:wrap}
+.cursos a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:800;background:rgba(255,255,255,.14);color:#fff}
+.cursos a[aria-current]{background:var(--chalk);color:#18221e}
+.cursos small{font-weight:600;opacity:.8}
+.shelf{margin-top:22px;display:flex;align-items:flex-end;gap:8px;min-height:190px;padding:0 6px;border-bottom:14px solid #8a5a32;overflow-x:auto}
+.spine{flex:none;width:clamp(62px,12vw,92px);border-radius:8px 8px 2px 2px;background:var(--c);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:12px 6px 10px;box-shadow:inset -8px 0 0 rgba(0,0,0,.14),inset 0 10px 0 rgba(255,255,255,.12);transition:transform .2s}
+.spine:hover,.spine:focus-visible{transform:translateY(-8px)}
+.spine b{writing-mode:vertical-rl;transform:rotate(180deg);font:800 17px "Baloo 2",sans-serif;line-height:1.1;max-height:150px;overflow:hidden}
+.spine span{font:800 15px Nunito,sans-serif;background:rgba(255,255,255,.25);border-radius:999px;min-width:28px;text-align:center;padding:0 6px}
+.shelf .empty{color:#fff;opacity:.85;padding:0 0 30px;font-weight:600}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.tools input{flex:1 1 260px;font:600 17px Nunito,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.tools small{color:var(--mute)}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:12px}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:30px}
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.subj{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;scroll-margin-top:16px}
+.subj h3{background:var(--c);color:#fff;padding:14px 18px;font-size:24px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.subj h3 small{font:700 14px Nunito,sans-serif;opacity:.9;white-space:nowrap}
+.subj ul{list-style:none;margin:0;padding:8px}
+.act{display:block;text-decoration:none;border-radius:14px;padding:12px 12px;border:2px solid transparent}
+.act:hover,.act:focus-visible{border-color:var(--c);background:var(--soft)}
+.act b{display:block;font-size:18px;line-height:1.25}
+.act .meta{font-size:13px;font-weight:800;color:var(--c2,var(--mute));letter-spacing:0}
+.act p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.act .date{display:block;margin-top:4px;color:var(--mute);font-size:13px}
+.newc{background:var(--soft);border-radius:16px;padding:4px}
+.newc .act{height:100%}
+.void{background:var(--soft);border-radius:22px;padding:28px;text-align:center;color:var(--mute)}
+.void b{display:block;color:var(--ink);font:800 24px "Baloo 2",sans-serif}
+:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
+footer{color:var(--mute);font-size:14px;border-top:2px solid var(--line)}
+footer p{margin:4px 0}
+@media(prefers-reduced-motion:reduce){.spine{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Biblioteca de repaso</h1>
+  <p>Todo lo que hemos ido repasando, ordenado por curso y asignatura. Elige tu curso y abre un libro.</p>
+  <nav class="cursos" id="cursos" aria-label="Cursos"></nav>
+  <div class="shelf" id="shelf" aria-label="Asignaturas"></div>
+</div></header>
+<main class="band"><div class="wrap">
+  <div class="tools"><input id="q" type="search" placeholder="Buscar: ángulos, sufijos, Revolución Industrial…" aria-label="Buscar actividades"><small id="count"></small></div>
+  <section id="newsWrap"><h2>Lo último que hemos añadido</h2><div class="news" id="news"></div></section>
+  <h2 id="ttl">Asignaturas</h2>
+  <div class="subjects" id="subjects"></div>
+</div></main>
+<footer class="band"><div class="wrap"><p>El progreso de cada actividad se guarda en el navegador de cada dispositivo.</p><p>Para añadir actividades, edita el archivo <code>catalogo.js</code>.</p></div></footer>
+<script src="catalogo.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const C=window.CATALOGO;
+if(!C||!Array.isArray(C.cursos)){document.querySelector('main .wrap').innerHTML='<div class="void"><b>No se ha podido leer el catálogo</b>Revisa el archivo catalogo.js: puede faltar una coma o unas comillas.</div>';}
+else{
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fdate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${+m[3]} de ${MES[+m[2]-1]} de ${m[1]}`:''};
+const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const n=c=>c.asignaturas.reduce((a,s)=>a+s.actividades.length,0);
+const actHTML=(a,s,showSubj)=>`<a class="act" style="--c:${esc(s.color)}" href="${encodeURI(a.archivo)}"><span class="meta" style="color:${esc(s.color)}">${showSubj?esc(s.nombre)+' · ':''}${esc(a.tema)}</span><b>${esc(a.titulo)}</b><p>${esc(a.descripcion)}</p>${a.fecha?`<small class="date">Añadida el ${fdate(a.fecha)}</small>`:''}</a>`;
+let cur=null;
+function render(){
+ const h=location.hash.slice(1);cur=C.cursos.find(c=>c.id===h)||C.cursos[0];
+ $('#cursos').innerHTML=C.cursos.map(c=>`<a href="#${esc(c.id)}"${c===cur?' aria-current="page"':''}>${esc(c.nombre)} <small>${n(c)}</small></a>`).join('');
+ const subs=cur.asignaturas.filter(s=>s.actividades.length);
+ $('#shelf').innerHTML=subs.length?subs.map(s=>`<a class="spine" style="--c:${esc(s.color)};height:${Math.min(186,120+s.actividades.length*18)}px" href="#${esc(cur.id)}" data-s="${slug(s.nombre)}"><b>${esc(s.nombre)}</b><span>${s.actividades.length}</span></a>`).join(''):'<p class="empty">Esta balda está vacía de momento.</p>';
+ document.querySelectorAll('.spine').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('s-'+a.dataset.s)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ draw();
+}
+function draw(){
+ const q=slug($('#q').value).replace(/-/g,' ').trim();
+ const match=(a,s)=>!q||slug([a.titulo,a.tema,a.descripcion,s.nombre].join(' ')).replace(/-/g,' ').includes(q);
+ const subs=cur.asignaturas.map(s=>({s,acts:s.actividades.filter(a=>match(a,s)).sort((x,y)=>(y.fecha||'').localeCompare(x.fecha||''))})).filter(x=>x.acts.length);
+ const total=subs.reduce((a,x)=>a+x.acts.length,0);
+ $('#count').textContent=q?`${total} resultado${total==1?'':'s'}`:'';
+ const all=cur.asignaturas.flatMap(s=>s.actividades.map(a=>({a,s}))).sort((x,y)=>(y.a.fecha||'').localeCompare(x.a.fecha||'')).slice(0,3);
+ $('#newsWrap').hidden=!!q||!all.length;
+ $('#news').innerHTML=all.map(({a,s})=>`<div class="newc">${actHTML(a,s,true)}</div>`).join('');
+ $('#ttl').textContent=`Asignaturas de ${cur.nombre}`;
+ $('#subjects').innerHTML=subs.length?subs.map(({s,acts})=>`<section class="subj" id="s-${slug(s.nombre)}" style="--c:${esc(s.color)}"><h3>${esc(s.nombre)} <small>${acts.length} actividad${acts.length==1?'':'es'}</small></h3><ul>${acts.map(a=>`<li>${actHTML(a,s)}</li>`).join('')}</ul></section>`).join(''):`<div class="void"><b>${q?'No hay resultados':'Todavía no hay actividades'}</b>${q?'Prueba con otra palabra.':'Las actividades de este curso aparecerán aquí en cuanto se añadan al catálogo.'}</div>`;
+}
+$('#q').addEventListener('input',draw);
+addEventListener('hashchange',render);
+render();
+}
+}
+</script>
+</body>
+</html>

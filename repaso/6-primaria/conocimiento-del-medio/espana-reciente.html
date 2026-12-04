@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>España reciente: estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano y claro, para un estudiante de 6º que tiene examen mañana.
+   IDEA: la doble página del libro de texto convertida en cuaderno de estudio.
+   PICTURE: una gran línea del tiempo con 5 estaciones de colores que manda en toda la página.
+   COLOUR and TYPE: blanco, rojo del titular del libro, un color por etapa; Archivo Black + Nunito.
+   LAYOUT: línea del tiempo arriba, pestañas debajo, una columna tranquila. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15161a);--ink:light-dark(#1c1c22,#f1f1f3);--soft:light-dark(#f4f2ee,#22242a);--line:light-dark(#dedad2,#363944);--muted:light-dark(#5d5d66,#a9abb5);
+--red:light-dark(#c3261c,#ff6a5c);--ok:light-dark(#1d7a3a,#5fd28a);--bad:light-dark(#b3261e,#ff8a80);
+--e1:#c3261c;--e2:#d9822b;--e3:#5a5a60;--e4:#4a4a8c;--e5:#1f7a8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px}
+.top{background:var(--red);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) 0}
+.top p{margin:0 0 18px;max-width:60ch;opacity:.92}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;position:relative;padding-bottom:22px}
+.tl button{all:unset;cursor:pointer;background:#fff;color:#1c1c22;border-radius:14px 14px 4px 4px;padding:14px 10px 12px;border-top:8px solid var(--c);display:flex;flex-direction:column;gap:4px;min-height:118px;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
+.tl button:hover,.tl button[aria-pressed=true]{transform:translateY(-6px)}
+.tl button:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
+.tl .y{font:400 clamp(16px,2.6vw,24px)/1 "Archivo Black",sans-serif;color:var(--c)}
+.tl .n{font-weight:800;font-size:14px;line-height:1.2}.tl .k{font-size:13px;color:#5d5d66}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:clamp(22px,4vw,44px) max(5vw,16px) 60px}
+section[hidden]{display:none}
+.lead{color:var(--muted);margin-top:-.3em}
+.card{background:var(--soft);border-radius:14px;padding:18px 20px;margin:0 0 14px}
+.et{border-left:8px solid var(--c);background:var(--soft);border-radius:6px 14px 14px 6px;padding:18px 20px;margin-bottom:16px}
+.et h3{color:var(--c)}.et ul{margin:0;padding-left:1.1em}.et li{margin:.35em 0}
+.et .fecha{font-weight:800;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips button,.btn{font:800 15px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true],.btn.main{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.chips button:focus-visible,.opt:focus-visible,.flip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.trick{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;border:2px dashed var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.trick b.big{font:400 26px/1.1 "Archivo Black",sans-serif;color:var(--red)}
+.flip{all:unset;cursor:pointer;display:grid;place-items:center;text-align:center;min-height:220px;border-radius:18px;padding:24px;background:var(--soft);border-top:10px solid var(--c);font-size:21px;font-weight:800;width:100%;box-sizing:border-box}
+.flip.back{background:var(--ink);color:var(--bg);font-weight:600;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.count{color:var(--muted);font-weight:800;margin-left:auto}
+.q{font-size:21px;font-weight:800;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;font:600 17px Nunito,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;cursor:pointer;min-height:48px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.fb{font-weight:600;margin:6px 0}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 16px}.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.score{font:400 clamp(40px,9vw,64px)/1 "Archivo Black",sans-serif;color:var(--red)}
+details{background:var(--soft);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:800;font-size:18px;min-height:32px}
+.guia{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.guia span{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px}.guia b{display:block}
+.modelo{border-left:4px solid var(--ok);padding-left:14px;margin-top:10px}
+.plan li{margin:.5em 0;list-style:none}.plan label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.plan input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{font-size:14px;color:var(--muted)}
+@media(max-width:600px){.tl{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.tl button{padding:10px 6px;min-height:96px}.tl .k{display:none}.tl .n{font-size:12px}.guia{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Conoce la España reciente</h1>
+<p>Todo el tema: resumen, trucos, tarjetas, tests y preguntas de desarrollo. Pulsa una etapa para ver su resumen.</p>
+<div class="tl" id="tl"></div>
+</header>
+<nav id="nav">
+<a href="#plan">Plan</a><a href="#resumen">Resumen</a><a href="#trucos">Trucos</a><a href="#tarjetas">Tarjetas</a><a href="#test">Test</a><a href="#desarrollo">Desarrollo</a>
+</nav>
+<main>
+<section id="v-plan">
+<h2>Plan de estudio</h2>
+<p class="lead">Ve marcando cada paso. Mejor ratos cortos con descansos que leer el tema muchas veces.</p>
+<ul class="plan" id="plan-list"></ul>
+</section>
+
+<section id="v-resumen" hidden>
+<h2>Resumen por etapas</h2>
+<p class="lead">Cinco etapas en orden. Primero aprende la fecha de cada una; después, sus ideas clave.</p>
+<div id="resumen"></div>
+<div class="card"><h3>Presidentes del Gobierno en democracia</h3>
+<table><thead><tr><th>Presidente</th><th>Años</th><th>Partido</th></tr></thead><tbody id="pres"></tbody></table></div>
+</section>
+
+<section id="v-trucos" hidden>
+<h2>Trucos para recordar</h2>
+<p class="lead">Las listas que más suelen caer, con una frase para cada una.</p>
+<div id="trucos"></div>
+</section>
+
+<section id="v-tarjetas" hidden>
+<h2>Tarjetas</h2>
+<p class="lead">Lee la pregunta, contesta en voz alta y pulsa la tarjeta para ver si acertaste.</p>
+<div class="chips" id="fc-f"></div>
+<button class="flip" id="fc-card"></button>
+<div class="row"><button class="btn" id="fc-prev">Anterior</button><button class="btn main" id="fc-next">Siguiente</button><button class="btn" id="fc-mix">Barajar</button><span class="count" id="fc-n"></span></div>
+</section>
+
+<section id="v-test" hidden>
+<h2>Tests rápidos</h2>
+<p class="lead">Elige una etapa o el test de todo el tema mezclado. Al terminar puedes repetir solo las que fallaste.</p>
+<div class="chips" id="t-f"></div>
+<div id="t-box"></div>
+</section>
+
+<section id="v-desarrollo" hidden>
+<h2>Preguntas de desarrollo</h2>
+<p class="lead">Contesta primero sin mirar, en voz alta o por escrito, siguiendo estos cuatro pasos. Después abre la respuesta modelo y compara.</p>
+<div class="guia"><span><b>1. Cuándo</b>la fecha</span><span><b>2. Quién</b>las personas o grupos</span><span><b>3. Qué pasó</b>los hechos</span><span><b>4. Consecuencias</b>qué cambió</span></div>
+<div id="des"></div>
+</section>
+</main>
+
+<script>
+{
+const E=[
+{id:'e1',c:'var(--e1)',y:'1808',n:'Siglo XIX',k:'Guerra de la Independencia',p:[
+'<span class="fecha">1808:</span> Napoleón Bonaparte, emperador de Francia, invade España. Obliga al rey español a renunciar al trono y nombra rey a su hermano, <b>José I</b>.',
+'<span class="fecha">2 de mayo de 1808:</span> levantamiento popular en Madrid contra la invasión, que se extiende por todo el país: empieza la <b>Guerra de la Independencia</b>.',
+'Durante la guerra se crean las <b>Juntas</b>: grupos de representantes que organizan el gobierno.',
+'<span class="fecha">1812:</span> las <b>Cortes de Cádiz</b> redactan la <b>primera Constitución</b>. Se pasa del Antiguo Régimen (monarquía absoluta) a la <b>monarquía constitucional</b>.',
+'<span class="fecha">1814:</span> termina la guerra con la derrota francesa y empieza el reinado de <b>Fernando VII</b>.',
+'Después: Fernando VII → Isabel II → Amadeo I → Primera República → Alfonso XII.',
+'Economía: de subsistencia a <b>capitalista</b>. La <b>industrialización llega tarde</b> por la baja demanda del mercado y la falta de dinero al perder las colonias americanas.']},
+{id:'e2',c:'var(--e2)',y:'1931',n:'Principios del XX',k:'Segunda República',p:[
+'El siglo empieza con el reinado de <b>Alfonso XIII</b>.',
+'Problemas: <b>pérdida de Cuba, Filipinas y Puerto Rico</b>, las últimas colonias.',
+'<b>Conflictos sociales</b> por la industrialización: rivalidad entre la <b>burguesía</b> y la <b>clase obrera</b>, que se organiza para mejorar sus duras condiciones de trabajo.',
+'<span class="fecha">1931:</span> ganan las elecciones los partidos republicanos y el <b>14 de abril</b> se proclama la <b>Segunda República</b>.',
+'Su <b>Constitución</b> establece la igualdad de derechos y, por primera vez, las <b>mujeres pueden votar</b>. Hay reformas sociales y económicas que causan malestar en parte de la población.',
+'<span class="fecha">1936:</span> el <b>Frente Popular</b> (partidos que defendían la República) gana las elecciones. Gran división en la sociedad e inestabilidad.']},
+{id:'e3',c:'var(--e3)',y:'1936',n:'Guerra Civil',k:'1936-1939',p:[
+'<span class="fecha">18 de julio de 1936:</span> el general <b>Francisco Franco</b> da un <b>golpe de Estado</b> con parte del ejército contra el Gobierno republicano.',
+'El golpe no consigue el poder y el país queda dividido en dos bandos: empieza la <b>Guerra Civil</b>.',
+'<b>Bando republicano:</b> los partidos del Gobierno salido de las elecciones de 1936.',
+'<b>Bando sublevado</b> (o nacional): reúne a quienes se oponían a la República.',
+'<span class="fecha">1939:</span> termina la guerra con la victoria del bando sublevado.',
+'Más de <b>500.000 muertes</b> y muchísimas personas huyen del país.']},
+{id:'e4',c:'var(--e4)',y:'1939',n:'Dictadura',k:'Franco, 1939-1975',p:[
+'Franco establece una <b>dictadura</b>: elimina la Constitución.',
+'Sin libertades: se acaba la <b>libertad de prensa y de expresión</b>, se prohíben las <b>elecciones libres</b>, los <b>sindicatos</b> y los <b>partidos políticos</b>.',
+'Persecución y cárcel para muchas personas por sus ideas.',
+'Posguerra: <b>pobreza, hambre</b>, destrucción de infraestructuras y falta de recursos.',
+'<b>Bloqueo internacional</b>: España queda aislada.',
+'Mucha gente <b>emigra</b> al extranjero en busca de oportunidades.',
+'<span class="fecha">1975:</span> muere Franco y acaba la dictadura.']},
+{id:'e5',c:'var(--e5)',y:'1978',n:'Democracia',k:'Constitución',p:[
+'<span class="fecha">1975:</span> <b>Juan Carlos I</b>, nieto de Alfonso XIII, es proclamado rey.',
+'El rey nombra presidente a <b>Adolfo Suárez</b>, que dirige la <b>Transición</b>: el paso de la dictadura a la democracia. Se libera a las personas encarceladas por sus ideas y se legalizan partidos y sindicatos.',
+'<span class="fecha">Junio de 1977:</span> <b>primeras elecciones democráticas</b> desde la Segunda República.',
+'<span class="fecha">1978:</span> las Cortes redactan la <b>Constitución</b>: igualdad de la ciudadanía, separación de poderes (ejecutivo, legislativo y judicial), Estado de las autonomías (fin del centralismo) y monarquía parlamentaria.',
+'<span class="fecha">1981:</span> dimite Suárez y le sustituye Leopoldo Calvo-Sotelo. Desde <b>1982</b> se alternan en el Gobierno el <b>PSOE</b> y el <b>PP</b>.',
+'<span class="fecha">2014:</span> Juan Carlos I <b>abdica</b> (renuncia al trono) y el rey pasa a ser <b>Felipe VI</b>.']}];
+
+const PRES=[['Adolfo Suárez','1977-1981','UCD'],['Leopoldo Calvo-Sotelo','1981-1982','UCD'],['Felipe González','1982-1996','PSOE'],['José María Aznar','1996-2004','PP'],['José Luis Rodríguez Zapatero','2004-2011','PSOE'],['Mariano Rajoy','2011-2018','PP'],['Pedro Sánchez','desde 2018','PSOE (desde 2020, en coalición con Unidas Podemos)']];
+
+const TR=[
+['Las 5 etapas y sus fechas','1808 · 1931 · 1936 · 1939 · 1978','Invasión francesa (1808) → República (1931) → Guerra (1936) → Dictadura (1939) → Constitución (1978). Fíjate: la guerra dura 3 años (36 a 39).'],
+['Orden del siglo XIX','«Fernando e Isabel amaron la República de Alfonso»','Fernando VII → Isabel II → Amadeo I → Primera República → Alfonso XII.'],
+['Las colonias que se perdieron','C-F-P: «Con Fuerza Perdimos»','Cuba, Filipinas y Puerto Rico.'],
+['Constitución de 1978','I-S-A-M','Igualdad de la ciudadanía · Separación de poderes · Autonomías · Monarquía parlamentaria.'],
+['Los tres poderes','«El Ejecutivo gobierna, el Legislativo hace leyes y el Judicial juzga»','Ejecutivo = Gobierno · Legislativo = Cortes · Judicial = jueces y juezas.'],
+['Dos constituciones que no hay que confundir','1812 = Cádiz · 1978 = la de ahora','La de 1812 es la primera; la de 1978 es la que tenemos hoy. Entre medias, la de la Segunda República (1931) dio el voto a las mujeres.'],
+['Cuatro fechas exactas','2 de mayo · 14 de abril · 18 de julio · junio del 77','2/5/1808 levantamiento en Madrid · 14/4/1931 Segunda República · 18/7/1936 golpe de Estado · junio 1977 primeras elecciones.'],
+['Presidentes en orden','«Sube Con Fe, Aunque Zumben Rayos, Pasa»','Suárez · Calvo-Sotelo · Felipe González · Aznar · Zapatero · Rajoy · Pedro Sánchez.']];
+
+const FC=[
+['e1','¿Quién invadió España en 1808?','Napoleón Bonaparte, emperador de Francia.'],
+['e1','¿A quién nombró Napoleón rey de España?','A su hermano, José I.'],
+['e1','¿Qué pasó el 2 de mayo de 1808?','Un levantamiento popular en Madrid contra la invasión francesa. Empezó la Guerra de la Independencia.'],
+['e1','¿Qué eran las Juntas?','Grupos de representantes que organizaron el gobierno durante la guerra.'],
+['e1','¿Qué se aprobó en Cádiz en 1812?','La primera Constitución española.'],
+['e1','¿Qué cambio supuso la Constitución de 1812?','El paso de la monarquía absoluta a la monarquía constitucional.'],
+['e1','¿Por qué llegó tarde la industrialización?','Por la baja demanda del mercado y la falta de dinero tras perder las colonias americanas.'],
+['e2','¿Qué rey empieza el siglo XX?','Alfonso XIII.'],
+['e2','¿Qué colonias se perdieron?','Cuba, Filipinas y Puerto Rico.'],
+['e2','¿Entre quién había conflictos sociales?','Entre la burguesía y la clase obrera.'],
+['e2','¿Cuándo se proclamó la Segunda República?','El 14 de abril de 1931.'],
+['e2','¿Qué novedad importante trajo su Constitución?','La igualdad de derechos y, por primera vez, el voto de las mujeres.'],
+['e2','¿Qué ganó las elecciones de 1936?','El Frente Popular.'],
+['e3','¿Qué pasó el 18 de julio de 1936?','El general Franco dio un golpe de Estado contra el Gobierno republicano.'],
+['e3','¿Cuáles fueron los dos bandos de la Guerra Civil?','El republicano y el sublevado (o nacional).'],
+['e3','¿Cuándo y cómo terminó la guerra?','En 1939, con la victoria del bando sublevado.'],
+['e4','¿Qué libertades eliminó la dictadura?','Prensa y expresión, elecciones libres, partidos y sindicatos.'],
+['e4','¿Cómo fue la vida en la posguerra?','Pobreza, hambre, falta de recursos, aislamiento internacional y emigración.'],
+['e4','¿Cuándo terminó la dictadura?','En 1975, con la muerte de Franco.'],
+['e5','¿Qué fue la Transición?','El paso de la dictadura a la democracia, dirigido por Adolfo Suárez.'],
+['e5','¿Cuándo fueron las primeras elecciones democráticas?','En junio de 1977.'],
+['e5','¿Qué establece la Constitución de 1978?','Igualdad, separación de poderes, Estado de las autonomías y monarquía parlamentaria.'],
+['e5','¿Qué partidos se alternan en el Gobierno desde 1982?','El PSOE y el PP.'],
+['e5','¿Quién es rey desde 2014?','Felipe VI, tras la abdicación de Juan Carlos I.']];
+
+const Q=[
+['e1','¿Quién invadió España en 1808?',['Napoleón Bonaparte','Fernando VII','Amadeo I','Alfonso XII'],0],
+['e1','¿Qué pasó el 2 de mayo de 1808?',['Se aprobó la primera Constitución','Terminó la guerra','Hubo un levantamiento popular en Madrid','Se proclamó la República'],2],
+['e1','La Guerra de la Independencia fue contra…',['Inglaterra','Francia','Portugal','Cuba'],1],
+['e1','¿Dónde se redactó la primera Constitución?',['Madrid','Sevilla','Cádiz','Barcelona'],2],
+['e1','¿En qué año terminó la Guerra de la Independencia?',['1808','1812','1814','1898'],2],
+['e1','¿Cuál es el orden correcto?',['Isabel II, Fernando VII, Amadeo I, Alfonso XII','Fernando VII, Isabel II, Amadeo I, Primera República, Alfonso XII','Amadeo I, Isabel II, Fernando VII, Alfonso XII','Fernando VII, Amadeo I, Primera República, Isabel II'],1],
+['e2','¿Quién reinaba a principios del siglo XX?',['Alfonso XII','Fernando VII','Alfonso XIII','Juan Carlos I'],2],
+['e2','¿Cuál NO fue una de las últimas colonias perdidas?',['Cuba','Filipinas','Puerto Rico','México'],3],
+['e2','¿Qué día se proclamó la Segunda República?',['14 de abril de 1931','18 de julio de 1936','2 de mayo de 1808','1 de abril de 1939'],0],
+['e2','La Constitución de 1931 permitió por primera vez…',['Elegir rey','El voto de las mujeres','Las autonomías actuales','La dictadura'],1],
+['e2','La clase obrera se organizó para…',['Mejorar sus condiciones de trabajo','Volver a la monarquía absoluta','Invadir Francia','Conseguir colonias'],0],
+['e2','¿Quién ganó las elecciones de 1936?',['El PSOE','El Frente Popular','El PP','La UCD'],1],
+['e3','¿Quién dio el golpe de Estado de 1936?',['Adolfo Suárez','Alfonso XIII','El general Francisco Franco','Napoleón'],2],
+['e3','¿Contra quién fue el golpe de Estado?',['Contra el rey','Contra el Gobierno republicano','Contra Francia','Contra las Juntas'],1],
+['e3','El bando sublevado también se llamó…',['Bando nacional','Frente Popular','Bando republicano','Las Cortes'],0],
+['e3','¿Cuándo terminó la Guerra Civil?',['1936','1939','1975','1978'],1],
+['e3','¿Cuántas muertes causó la guerra aproximadamente?',['Unas 5.000','Unas 50.000','Más de 500.000','Ninguna'],2],
+['e4','¿Qué hizo Franco al acabar la guerra?',['Convocar elecciones','Establecer una dictadura','Aprobar la Constitución de 1978','Abdicar'],1],
+['e4','Durante la dictadura…',['Había libertad de prensa','Se prohibieron partidos y sindicatos','Las mujeres votaron por primera vez','Se crearon las autonomías'],1],
+['e4','¿Qué significa «bloqueo internacional»?',['Que España quedó aislada de otros países','Que España invadió otros países','Que hubo muchas fiestas','Que llegó mucha gente a vivir'],0],
+['e4','En la posguerra mucha gente emigró porque…',['Había demasiado trabajo','Buscaba oportunidades por la pobreza','Se lo pedía la Constitución','Ganaron las elecciones'],1],
+['e4','¿Cuándo terminó la dictadura?',['1939','1975','1977','1982'],1],
+['e5','¿Quién fue proclamado rey en 1975?',['Felipe VI','Alfonso XIII','Juan Carlos I','Amadeo I'],2],
+['e5','¿Quién dirigió la Transición?',['Felipe González','Adolfo Suárez','Francisco Franco','Mariano Rajoy'],1],
+['e5','La Transición fue…',['El paso de la dictadura a la democracia','Una guerra','El paso de la República a la dictadura','La pérdida de las colonias'],0],
+['e5','¿Cuándo fueron las primeras elecciones democráticas?',['1931','1975','1977','1982'],2],
+['e5','¿Qué NO establece la Constitución de 1978?',['Separación de poderes','Estado de las autonomías','Monarquía absoluta','Igualdad de la ciudadanía'],2],
+['e5','El Estado de las autonomías puso fin al…',['Centralismo','Voto','Capitalismo','Comercio'],0],
+['e5','¿Quién es rey desde 2014?',['Juan Carlos I','Felipe VI','Alfonso XIII','Fernando VII'],1],
+['e5','Desde 1982 se alternan en el Gobierno…',['UCD y PP','PSOE y PP','PSOE y UCD','Frente Popular y PP'],1]];
+
+const D=[
+['La Guerra de la Independencia','1808-1814','Napoleón, su hermano José I, el pueblo español, las Juntas','En 1808 Napoleón invadió España, obligó al rey a renunciar y nombró rey a su hermano José I. El 2 de mayo de 1808 el pueblo de Madrid se levantó contra los franceses y la rebelión se extendió por todo el país. Durante la guerra se crearon las Juntas para organizar el gobierno.','La guerra terminó en 1814 con la derrota francesa y empezó el reinado de Fernando VII.'],
+['La Constitución de 1812','1812','Las Cortes de Cádiz','En plena Guerra de la Independencia, las Cortes reunidas en Cádiz redactaron la primera Constitución española.','Supuso el paso del Antiguo Régimen, con una monarquía absoluta, a una monarquía constitucional, en la que el poder del rey tenía límites.'],
+['Los problemas de España a principios del siglo XX','Reinado de Alfonso XIII','El Gobierno, la burguesía y la clase obrera','España perdió Cuba, Filipinas y Puerto Rico, sus últimas colonias. Además, la industrialización aumentó los conflictos sociales entre la burguesía y la clase obrera, que se organizó para mejorar sus condiciones de trabajo.','Hubo mucha inestabilidad que terminó con la llegada de la Segunda República en 1931.'],
+['La Segunda República','1931-1936','Los partidos republicanos; el Frente Popular en 1936','En las elecciones de 1931 ganaron los partidos republicanos y el 14 de abril se proclamó la Segunda República. Se aprobó una Constitución que establecía la igualdad de derechos y permitía votar a las mujeres por primera vez. Se hicieron reformas sociales y económicas.','Las reformas causaron malestar en parte de la población. En 1936 ganó el Frente Popular y la sociedad quedó muy dividida.'],
+['La Guerra Civil','1936-1939','El general Franco, el bando republicano y el bando sublevado','El 18 de julio de 1936 el general Franco dio un golpe de Estado contra el Gobierno republicano. No consiguió el poder y el país quedó dividido en dos bandos: el republicano, que defendía al Gobierno, y el sublevado o nacional, que reunía a quienes se oponían a la República.','La guerra terminó en 1939 con la victoria del bando sublevado. Hubo más de 500.000 muertes y muchas personas huyeron del país. Franco estableció una dictadura.'],
+['La dictadura de Franco y la posguerra','1939-1975','Francisco Franco','Franco eliminó la Constitución y las libertades: no había libertad de prensa ni de expresión, se prohibieron las elecciones libres, los partidos y los sindicatos, y se persiguió y encarceló a muchas personas por sus ideas.','En la posguerra hubo pobreza, hambre y falta de recursos. España sufrió un bloqueo internacional y mucha gente emigró. La dictadura terminó con la muerte de Franco en 1975.'],
+['La Transición y la Constitución de 1978','1975-1978','Juan Carlos I, Adolfo Suárez, las Cortes','Tras la muerte de Franco, Juan Carlos I fue proclamado rey y nombró presidente a Adolfo Suárez, que dirigió la Transición: el paso de la dictadura a la democracia. Se liberó a las personas encarceladas por sus ideas y se legalizaron partidos y sindicatos. En junio de 1977 hubo las primeras elecciones democráticas desde la Segunda República.','Las Cortes elegidas redactaron la Constitución de 1978, que establece la igualdad de la ciudadanía, la separación de poderes, el Estado de las autonomías y la monarquía parlamentaria. Es la Constitución que tenemos hoy.']];
+
+const PLAN=[
+['Primer día · 20 min','Resumen: aprende primero las 5 fechas de la línea del tiempo y luego lee cada etapa.'],
+['Primer día · 15 min','Trucos: repite cada frase y comprueba que sabes lo que significa.'],
+['Descanso','Cinco o diez minutos sin pantalla.'],
+['Primer día · 15 min','Tarjetas: pasa todas. Las que falles, repítelas al final.'],
+['Primer día · 15 min','Test: haz el de cada etapa. Si fallas más de dos, relee esa etapa y repite.'],
+['Primer día · 30 min','Desarrollo: contesta al menos 4 preguntas sin mirar y compara con la respuesta modelo.'],
+['Antes de dormir · 5 min','Di en voz alta la línea del tiempo completa.'],
+['Segundo día · 10 min','Test de todo el tema mezclado y una pregunta de desarrollo al azar.']];
+
+const $=s=>document.querySelector(s);
+const st={get(k,d){try{return JSON.parse(localStorage.getItem('er-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('er-'+k,JSON.stringify(v))}catch(e){}}};
+const col=id=>E.find(e=>e.id===id).c;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+$('#tl').innerHTML=E.map(e=>`<button style="--c:${e.c}" data-e="${e.id}" aria-pressed="false"><span class="y">${e.y}</span><span class="n">${e.n}</span><span class="k">${e.k}</span></button>`).join('');
+$('#resumen').innerHTML=E.map((e,i)=>`<div class="et" id="r-${e.id}" style="--c:${e.c}"><h3>${i+1}. ${e.n} (${e.y})</h3><ul>${e.p.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('#pres').innerHTML=PRES.map(p=>`<tr><td>${p[0]}</td><td style="white-space:nowrap">${p[1]}</td><td>${p[2]}</td></tr>`).join('');
+$('#trucos').innerHTML=TR.map(t=>`<div class="trick"><span>${t[0]}</span><b class="big">${t[1]}</b><span>${t[2]}</span></div>`).join('');
+$('#des').innerHTML=D.map((d,i)=>`<details><summary>${i+1}. Explica: ${d[0]}</summary><div class="guia"><span><b>Cuándo</b>${d[1]}</span><span><b>Quién</b>${d[2]}</span><span><b>Qué pasó</b>mira abajo</span><span><b>Consecuencias</b>mira abajo</span></div><div class="modelo"><p><b>Respuesta modelo:</b> ${d[3]}</p><p><b>Consecuencias:</b> ${d[4]}</p></div></details>`).join('');
+
+const done=st.get('plan',[]);
+$('#plan-list').innerHTML=PLAN.map((p,i)=>`<li><label><input type="checkbox" data-i="${i}" ${done.includes(i)?'checked':''}><span><b>${p[0]}.</b> ${p[1]}</span></label></li>`).join('');
+$('#plan-list').addEventListener('change',ev=>{const i=+ev.target.dataset.i;let d=st.get('plan',[]);d=ev.target.checked?[...d,i]:d.filter(x=>x!==i);st.set('plan',d)});
+
+const views=['plan','resumen','trucos','tarjetas','test','desarrollo'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'plan';views.forEach(x=>{$('#v-'+x).hidden=x!==v});document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'))}
+addEventListener('hashchange',route);route();
+
+$('#tl').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;document.querySelectorAll('.tl button').forEach(x=>x.setAttribute('aria-pressed',x===b));location.hash='resumen';route();setTimeout(()=>document.getElementById('r-'+b.dataset.e).scrollIntoView({behavior:'smooth'}),30)});
+
+const filt=(box,cb,all)=>{const opts=[['all',all],...E.map(e=>[e.id,e.n])];box.innerHTML=opts.map((o,i)=>`<button data-f="${o[0]}" aria-pressed="${i===0}">${o[1]}</button>`).join('');box.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.f)})};
+
+let deck=FC,fi=0,back=false;
+function drawFc(){const c=deck[fi];const card=$('#fc-card');card.style.setProperty('--c',col(c[0]));card.className='flip'+(back?' back':'');card.textContent=back?c[2]:c[1];$('#fc-n').textContent=`${fi+1} de ${deck.length}`}
+filt($('#fc-f'),f=>{deck=f==='all'?FC:FC.filter(c=>c[0]===f);fi=0;back=false;drawFc()},'Todas');
+$('#fc-card').addEventListener('click',()=>{back=!back;drawFc()});
+$('#fc-next').addEventListener('click',()=>{fi=(fi+1)%deck.length;back=false;drawFc()});
+$('#fc-prev').addEventListener('click',()=>{fi=(fi-1+deck.length)%deck.length;back=false;drawFc()});
+$('#fc-mix').addEventListener('click',()=>{deck=shuffle(deck);fi=0;back=false;drawFc()});
+drawFc();
+
+let tq=[],ti=0,ok=0,fails=[],answered=false,tf='all';
+function startTest(list){tq=list.map(q=>{const o=q[2].map((t,i)=>({t,r:i===q[3]}));return{e:q[0],q:q[1],o:shuffle(o),src:q}});ti=0;ok=0;fails=[];drawQ()}
+function newTest(f){tf=f;startTest(f==='all'?shuffle(Q).slice(0,12):shuffle(Q.filter(q=>q[0]===f)))}
+function drawQ(){answered=false;const box=$('#t-box');if(ti>=tq.length){const best=st.get('best',{});const pct=Math.round(ok/tq.length*100);if(!(best[tf]>=pct)){best[tf]=pct;st.set('best',best)}const msg=pct>=90?'¡Lo dominas!':pct>=70?'Muy bien, repasa las que fallaste.':'Relee el resumen de esta parte y vuelve a intentarlo.';box.innerHTML=`<div class="card"><div class="score">${ok}/${tq.length}</div><p><b>${msg}</b></p><div class="row">${fails.length?'<button class="btn main" id="t-rep">Repetir las falladas</button>':''}<button class="btn" id="t-new">Otro test</button></div></div>`;$('#t-rep')?.addEventListener('click',()=>startTest(fails));$('#t-new').addEventListener('click',()=>newTest(tf));return}
+const q=tq[ti];box.innerHTML=`<div class="bar"><i style="width:${ti/tq.length*100}%"></i></div><div class="count">Pregunta ${ti+1} de ${tq.length} · aciertos: ${ok}</div><p class="q">${q.q}</p>${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o.t}</button>`).join('')}<p class="fb" id="t-fb" aria-live="polite"></p><div class="row"><button class="btn main" id="t-next" hidden>Siguiente</button></div>`}
+$('#t-box').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(!b||answered)return;answered=true;const q=tq[ti];const o=q.o[+b.dataset.i];document.querySelectorAll('.opt').forEach((x,i)=>{if(q.o[i].r)x.classList.add('right')});if(o.r){ok++;$('#t-fb').textContent='¡Correcto!'}else{b.classList.add('wrong');fails.push(q.src);$('#t-fb').textContent='No es esa. La correcta está en verde.'}const n=$('#t-next');n.hidden=false;n.focus();n.addEventListener('click',()=>{ti++;drawQ()})});
+filt($('#t-f'),newTest,'Todo el tema');
+newTest('all');
+
+document.addEventListener('keydown',ev=>{if($('#v-tarjetas').hidden)return;if(ev.key==='ArrowRight')$('#fc-next').click();if(ev.key==='ArrowLeft')$('#fc-prev').click();if(ev.key===' '&&document.activeElement===document.body){ev.preventDefault();$('#fc-card').click()}});
+}
+</script>
+<a href="../../index.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f5f4a;color:#fff;font:800 15px Nunito,system-ui,sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">← Biblioteca</a>
+</body>
+</html>

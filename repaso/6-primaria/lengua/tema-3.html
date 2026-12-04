@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lengua · Tema 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cuaderno de Lengua con misiones, cercano y claro para 6.º de Primaria
+   IDEA: el libro del tema 3 convertido en un plan de misiones diarias y juegos
+   PICTURE: el plan de 5 días con su progreso, abierto en la misión de hoy
+   COLOUR and TYPE: berenjena de "Herramientas de Lengua", naranja del tema 3, rosa de acento; Baloo 2 + Nunito
+   LAYOUT: cabecera con puntos, pestañas Plan / Zona libre, actividades a pantalla completa */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15121b);--ink:light-dark(#1d1630,#f1ecf8);--mute:light-dark(#5d5470,#b3a9c4);--soft:light-dark(#f6f1fb,#211b2c);--line:light-dark(#e3d8ef,#372c47);--pur:light-dark(#6a2c91,#c79bea);--head:light-dark(#5b2481,#2c1640);--org:#f08c00;--pink:light-dark(#d62e72,#ff7fb0);--ok:light-dark(#16804a,#53d08f);--bad:light-dark(#c62f37,#ff7f86);--mid:light-dark(#a8670c,#f0b84a);--card:light-dark(#fff,#1b1624)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button{font-family:inherit}
+.band{padding:clamp(18px,4vw,40px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--head);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center}
+.badge{flex:none;width:62px;height:62px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;font:800 38px "Baloo 2",sans-serif}
+header h1{font-size:clamp(30px,6vw,46px)}header p{margin:2px 0 0;opacity:.9;font-size:15px}
+.score{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.15);border-radius:14px;padding:6px 14px;line-height:1.2;min-width:84px}
+.chip b{display:block;font:800 22px "Baloo 2",sans-serif}.chip small{font-size:13px;opacity:.9}
+.lvbar{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:4px;overflow:hidden}.lvbar i{display:block;height:100%;width:0;background:var(--org);transition:width .4s}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .in{display:flex;gap:6px;max-width:1100px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:0 18px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:800;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--pur);color:var(--bg)}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:700px){.days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.days .day{flex:0 0 128px;scroll-snap-align:start}}
+.day{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:10px 12px;text-align:left;cursor:pointer;min-height:96px;display:flex;flex-direction:column;gap:2px}
+.day small{font-weight:800;color:var(--org);font-size:13px}.day span{font-weight:800;font-size:15px;line-height:1.2}
+.day.sel{border-color:var(--pur);background:var(--soft);box-shadow:inset 0 0 0 2px var(--pur)}
+.day .pb{margin-top:auto;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.day .pb i{display:block;height:100%;background:var(--ok)}
+.mission{margin-top:16px;background:var(--soft);border-radius:24px;padding:clamp(16px,3vw,26px)}
+.mission h2{font-size:clamp(28px,5vw,40px)}.mission .meta{color:var(--mute);margin:4px 0 14px;font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.step{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 14px;text-align:left;cursor:pointer;min-height:64px}
+.step:hover{border-color:var(--pur)}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;background:var(--soft);color:var(--pur);border:2px solid var(--pur)}
+.step.done .num{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.step b{display:block;line-height:1.25}.step small{color:var(--mute);font-size:14px}
+.step .r{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+.stars{color:var(--org);letter-spacing:1px;font-size:15px}
+.tip{margin:14px 0 0;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0 26px}
+.act{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;min-height:72px}
+.act:hover{border-color:var(--pur)}.act b{display:block}.act small{color:var(--mute);font-size:14px}
+.free h3{font-size:24px;color:var(--pur);margin-top:8px}
+#run{max-width:760px;margin:0 auto}
+.rhead{display:flex;align-items:center;gap:12px}.rt{display:flex;flex-direction:column;line-height:1.25}.rt span{color:var(--mute);font-size:14px}
+.bar{height:8px;background:var(--soft);border-radius:4px;margin:12px 0 16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--org);transition:width .3s}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,24px)}
+.tag{margin:0;font-size:13px;font-weight:800;color:var(--pink)}
+.q{font-size:20px;font-weight:600;margin:6px 0 14px}.q b.big,.q .big{font:800 30px "Baloo 2",sans-serif;color:var(--pur)}
+.blank{display:inline-block;min-width:64px;border-bottom:3px solid var(--org)}
+.opts{display:grid;gap:8px}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{min-height:50px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:17px;text-align:left;cursor:pointer}
+.opts.two .opt{text-align:center;font-size:22px}
+.opt:hover:not(:disabled){border-color:var(--pur)}.opt:disabled{cursor:default;color:var(--ink)}
+.right{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 15%,var(--bg))!important}
+.wrong{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 13%,var(--bg))!important}
+.miss{outline:2px dashed var(--ok);outline-offset:1px}
+.tin{display:flex;gap:8px;flex-wrap:wrap}
+.tin input,textarea{flex:1 1 220px;font:700 18px Nunito,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;font-weight:600;resize:vertical;margin-bottom:10px}
+.hint{color:var(--mute);font-size:15px;margin:8px 0}
+.sent{font-size:20px;line-height:2.1;margin:4px 0 14px}
+.tk{font:inherit;font-weight:700;color:var(--ink);background:transparent;border:2px solid transparent;border-bottom:2px dashed var(--pur);border-radius:8px;padding:0 4px;cursor:pointer;margin:0 1px}
+.tk.on{background:color-mix(in srgb,var(--org) 25%,transparent);border-color:var(--org)}
+.tk:disabled{cursor:default}
+mark{background:color-mix(in srgb,var(--org) 35%,transparent);color:var(--ink);border-radius:6px;padding:0 4px;font-weight:800}
+.lab{font-weight:800;margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip2{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer}
+.chip2:hover{border-color:var(--pur)}
+.chosen{display:flex;flex-wrap:wrap;gap:6px;min-height:8px}
+.pill{border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}.pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent)}.pill.no{background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.slot,.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:14px}
+.slot{border:2px dashed var(--pur);margin-bottom:10px}.pool{background:var(--soft)}
+.pc{min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer;text-align:left}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:48px;padding:0 20px;border-radius:14px;border:0;font-weight:800;font-size:17px;cursor:pointer}
+.pri{background:var(--pur);color:var(--bg)}.sec{background:var(--soft);color:var(--ink);border:2px solid var(--line)}.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);min-height:44px;padding:0 14px}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.fb{margin-top:14px;border-radius:14px}.fb:empty{display:none}
+.fb.ok,.fb.bad,.fb.mid{padding:12px 16px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 13%,transparent)}.fb.ok h4{color:var(--ok)}
+.fb.mid{background:color-mix(in srgb,var(--mid) 15%,transparent)}.fb.mid h4{color:var(--mid)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 11%,transparent)}.fb.bad h4{color:var(--bad)}
+.fb h4{font-size:22px;margin-bottom:4px}.fb p{margin:6px 0}.fb ul{margin:6px 0;padding-left:22px}
+.fb.ok h4{animation:pop .45s ease-out}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.fb.ok h4{animation:none}.lvbar i,.bar i{transition:none}}
+.ideas{list-style:none;padding:0!important}.ideas .y{color:var(--ok);font-weight:700}.ideas .n{color:var(--bad);font-weight:700}
+.model{background:var(--bg);border-radius:10px;padding:8px 12px}
+.flip{min-height:220px;display:grid;place-items:center;text-align:center;background:var(--soft);border:2px solid var(--line);border-radius:22px;padding:22px;cursor:pointer}
+.flip h3{font-size:clamp(26px,5vw,34px)}.flip .back{font-size:19px;font-weight:600}
+.end{text-align:center}.end h3{font-size:44px;margin:6px 0}.big3{font-size:44px;color:var(--org);letter-spacing:4px}
+footer{color:var(--mute);font-size:14px;border-top:2px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+@media(max-width:600px){.q{font-size:18px}.sent{font-size:18px}.step{grid-template-columns:36px minmax(0,1fr);}.step .r{grid-column:2;text-align:left}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand"><div class="badge">3</div><div><h1>Lengua · Tema 3</h1><p>Sufijos, monosílabos, numerales e indefinidos, análisis morfológico y literatura</p></div></div>
+  <div class="score" aria-live="polite">
+    <div class="chip"><small>Puntos</small><b id="sP">0</b></div>
+    <div class="chip"><small>Racha</small><b id="sR">0</b></div>
+    <div class="chip"><small>Nivel</small><b id="sL">Aprendiz</b><div class="lvbar"><i id="sB"></i></div></div>
+  </div>
+</div></header>
+<nav id="nav"><div class="in"><a href="#plan">Plan de 5 días</a><a href="#libre">Zona libre</a></div></nav>
+<main class="band" id="main"><div class="wrap">
+  <section id="v-plan"><div class="days" id="days"></div><div class="mission" id="mission"></div></section>
+  <section id="v-libre" class="free" hidden></section>
+</div></main>
+<section class="band" id="runWrap" hidden><div id="run"></div></section>
+<footer class="band"><div class="wrap"><span>Repaso del tema 3 de Lengua · 6.º de Primaria</span><button class="btn sec" id="reset">Reiniciar progreso</button></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const noAc=w=>w.normalize('NFD').replace(/́/g,'').normalize('NFC');
+const acOn=w=>w.replace(/[aeiouAEIOU]/,v=>({a:'á',e:'é',i:'í',o:'ó',u:'ú',A:'Á',E:'É',I:'Í',O:'Ó',U:'Ú'})[v]);
+
+/* ===== progreso ===== */
+const KEY='lengua6-t3';
+const st={pts:0,streak:0,done:{},best:{},fail:{},day:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const LV=[[0,'Aprendiz'],[80,'Lector/a'],[250,'Redactor/a'],[500,'Experto/a'],[900,'Maestría']];
+function paint(){$('#sP').textContent=st.pts;$('#sR').textContent=st.streak;let i=LV.length-1;while(st.pts<LV[i][0])i--;$('#sL').textContent=LV[i][1];const nx=LV[i+1];$('#sB').style.width=nx?((st.pts-LV[i][0])/(nx[0]-LV[i][0])*100)+'%':'100%'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}paint()}
+paint();
+
+/* ===== datos: sufijos ===== */
+const CLS={S:'sustantivo',A:'adjetivo',V:'verbo'};
+const SUFLIST={S:'-ción, -dad, -ero, -era, -eza, -ista, -ismo',A:'-ano/-ana, -al, -ble, -ico/-ica, -ino/-ina, -oso/-osa',V:'-ear, -ecer, -ificar, -izar'};
+const SW='invención -ción S,confirmación -ción S,animación -ción S,explicación -ción S,tranquilidad -dad S,solemnidad -dad S,maldad -dad S,crueldad -dad S,bondad -dad S,tamborilero -ero S,panadero -ero S,zapatero -ero S,jardinero -ero S,frutera -era S,panadera -era S,gentileza -eza S,ligereza -eza S,belleza -eza S,tristeza -eza S,grandeza -eza S,pianista -ista S,bromista -ista S,ciclista -ista S,futbolista -ista S,triunfalismo -ismo S,heroísmo -ismo S,compañerismo -ismo S,modernismo -ismo S,sevillano -ano A,americana -ana A,semanal -al A,primaveral -al A,ideal -al A,mensual -al A,mejorable -ble A,traducible -ble A,edificable -ble A,lavable -ble A,metálico -ico A,histórica -ica A,artístico -ico A,blanquecino -ino A,granadina -ina A,cariñosa -osa A,ruidoso -oso A,peligroso -oso A,montañosa -osa A,parpadear -ear V,clarear -ear V,piratear -ear V,colorear -ear V,golpear -ear V,palidecer -ecer V,florecer -ecer V,oscurecer -ecer V,humedecer -ecer V,solidificar -ificar V,fortificar -ificar V,intensificar -ificar V,ramificar -ificar V,minimizar -izar V,hospitalizar -izar V,suavizar -izar V,modernizar -izar V'.split(',').map(x=>x.split(' '));
+const SUFS=[...new Set(SW.map(x=>x[1]))];
+const MAKE=[['broma','S','bromista'],['malo','S','maldad'],['confirmar','S','confirmación'],['grande','S','grandeza'],['moderno','S','modernidad modernismo'],['bello','S','belleza'],['animar','S','animación'],['triste','S','tristeza'],['cruel','S','crueldad'],['ciclo','S','ciclista'],['jardín','S','jardinero jardinera'],['explicar','S','explicación'],['héroe','S','heroísmo'],['piano','S','pianista'],['ruido','A','ruidoso ruidosa'],['semana','A','semanal'],['mes','A','mensual'],['metal','A','metálico metálica'],['cariño','A','cariñoso cariñosa'],['montaña','A','montañoso montañosa'],['peligro','A','peligroso peligrosa'],['lavar','A','lavable'],['Sevilla','A','sevillano sevillana'],['Granada','A','granadino granadina'],['primavera','A','primaveral'],['historia','A','histórico histórica'],['nación','A','nacional'],['blanco','A','blanquecino blanquecina'],['flor','V','florecer'],['pirata','V','piratear'],['rama','V','ramificar'],['hospital','V','hospitalizar'],['claro','V','clarear clarificar'],['pálido','V','palidecer'],['sólido','V','solidificar'],['mínimo','V','minimizar'],['oscuro','V','oscurecer'],['color','V','colorear'],['moderno','V','modernizar'],['suave','V','suavizar'],['golpe','V','golpear'],['húmedo','V','humedecer']];
+const BYDEF=[['Que hace mucho ruido','ruidoso ruidosa','-oso'],['Natural de Granada','granadino granadina','-ino'],['Que se puede edificar','edificable','-ble'],['Propio de la primavera','primaveral','-al'],['Natural de Sevilla','sevillano sevillana','-ano'],['Que se puede lavar','lavable','-ble'],['Lleno de peligros','peligroso peligrosa','-oso'],['Que sucede cada semana','semanal','-al'],['Que sucede cada mes','mensual','-al'],['Persona que toca el piano','pianista','-ista'],['Persona que hace o vende pan','panadero panadera','-ero / -era'],['Persona que juega al fútbol','futbolista','-ista'],['Cualidad de lo que es bello','belleza','-eza'],['Cualidad de lo que es tranquilo','tranquilidad','-dad'],['Ponerse pálido','palidecer','-ecer'],['Hacer sólida una cosa','solidificar','-ificar'],['Echar flores una planta','florecer','-ecer'],['Ingresar a alguien en un hospital','hospitalizar','-izar'],['Que tiene mucho cariño','cariñoso cariñosa','-oso'],['Acción de inventar','invención','-ción'],['Acción de explicar','explicación','-ción'],['Cualidad de lo que es ligero','ligereza','-eza'],['Persona que toca el tambor','tamborilero tamborilera','-ero / -era'],['Con muchas montañas','montañoso montañosa','-oso']];
+
+/* ===== datos: monosílabos ===== */
+const PAIR={el:1,mi:1,tu:1,te:1,si:1,de:1,se:1,ti:1};
+const EXPL={'el':'«el» sin tilde es artículo: <i>el reloj</i>.','él':'«él» con tilde es pronombre: <i>él es mi abuelo</i>.','mi':'«mi» sin tilde es posesivo: <i>mi colegio</i>.','mí':'«mí» con tilde es pronombre: <i>a mí, para mí, de mí</i>.','tu':'«tu» sin tilde es posesivo: <i>tu álbum</i>.','tú':'«tú» con tilde es pronombre: <i>tú has llegado</i>.','te':'«te» sin tilde es pronombre: <i>te llamé</i>.','té':'«té» con tilde es la bebida: <i>té con leche</i>.','si':'«si» sin tilde es conjunción: <i>si vienes, avísame</i>.','sí':'«sí» con tilde es adverbio de afirmación (<i>sí, iré</i>) o pronombre (<i>de sí mismo</i>).','de':'«de» sin tilde es preposición: <i>la casa de mi tía</i>.','dé':'«dé» con tilde es del verbo dar: <i>que le dé</i>.','se':'«se» sin tilde es pronombre: <i>se ríe</i>.','sé':'«sé» con tilde es del verbo saber: <i>yo sé</i>.','ti':'«ti» nunca lleva tilde: no hay otro «ti» con el que confundirlo.'};
+const GAP=['Ayer celebramos el aniversario de [mi] colegio.','El profesor me felicitó especialmente a [mí] por el trabajo.','Le dije que yo [sí] iba a ir a la clase de flamenco.','[Si] te das prisa, podrás coger el autobús.','Mi abuela me ha hecho una tarta [de] cumpleaños.','Espero que ella me [dé] la razón en eso.','¿Qué quieres que [te] ponga?','Yo prefiero tomar [té] con leche.','[Él] es mi abuelo.','[El] reloj se ha estropeado.','[Tú] has llegado algo tarde.','[Tu] álbum de fotos está aquí.','Se ríe de [sí] mismo.','Dile a Marina que te [dé] su teléfono.','Este regalo es para [ti].','No sé [si] vendrá mañana.','La casa [de] mi tía es azul.','Ayer [te] llamé tres veces.','¿Has visto a [tu] prima?','Me lo dijo [él] mismo.','Dijo que [sí] con la cabeza.','El [té] verde es mi bebida favorita.','[Mi] hermana juega al baloncesto.','A [mí] no me gusta el helado.','Ya [sé] la respuesta del problema.','Marta [se] peina antes de salir.','Quiero que me [dé] tu opinión.','¿Vienes con [él] al cine?'];
+const HUNT=['Dile a Marina que te dé su teléfono.','Si me pregunta, le diré que sí iré con él al cine.','Tú no te olvides de traer tu paraguas mañana.','Él no para de hablar de ti y de mí.','Si tiras mucho de las mangas, se darán de sí.','Te escribo para invitarte a mi cumpleaños.','Sé que vives lejos, pero a mí me gustaría mucho que vinieras.','Tú solo tienes que decir que sí y yo lo organizo todo.','A mí me gustan tanto las fiestas como a ti.','El té de mi abuela es el mejor.','Si quieres, te preparo un té.','Espero que a la gente no le dé vergüenza cantar en público.','Siempre dice que sí a todo el mundo.','Si el director nos da permiso, montaremos un karaoke.','Él apoya todas las iniciativas de mi clase.','Muchas personas acuden a él para pedir que les dé un consejo.'];
+const MONOC=[['¿Cuántas sílabas tiene una palabra monosílaba?',['Una','Dos','Ninguna'],'Monosílabo: palabra de una sola sílaba.'],['Como norma general, ¿los monosílabos llevan tilde?',['No','Sí','Solo si son verbos'],'Como norma general, los monosílabos no llevan tilde: <i>sol, pan, mar</i>.'],['¿Por qué algunos monosílabos llevan tilde?',['Para diferenciarse de otras palabras que se escriben igual pero significan otra cosa','Porque son palabras agudas','Porque son palabras muy cortas'],'La tilde sirve para distinguir palabras con la misma forma y distinto significado: <i>él / el</i>.'],['En «A mí me gustan las fiestas tanto como a ti», ¿por qué «ti» no lleva tilde?',['Porque no hay otro «ti» con el que confundirlo','Porque es un posesivo','Porque va al final de la oración'],'«mí» lleva tilde para no confundirse con el posesivo «mi»; «ti» no tiene pareja, así que nunca lleva tilde.'],['El cartel dice «TÉ CON LECHE». ¿Debe llevar tilde «TÉ»?',['Sí, las mayúsculas también llevan tilde','No, en mayúsculas nunca se pone tilde','Solo si está en un título'],'Las mayúsculas llevan tilde igual que las minúsculas.'],['¿Qué clase de palabra es «dé» en «Quiere que le dé una solución»?',['Verbo dar','Preposición','Sustantivo'],EXPL['dé']],['¿Qué clase de palabra es «el» en «El reloj se ha estropeado»?',['Artículo','Pronombre','Posesivo'],EXPL['el']],['¿Qué clase de palabra es «tu» en «Tu álbum de fotos está aquí»?',['Posesivo','Pronombre personal','Verbo'],EXPL['tu']],['«Sí» con tilde puede ser…',['Adverbio de afirmación o pronombre','Conjunción','Preposición'],EXPL['sí']],['«Si» sin tilde es…',['Conjunción','Adverbio de afirmación','Sustantivo'],EXPL['si']],['¿Qué clase de palabra es «té» en «Tomará té con pastas»?',['Sustantivo','Pronombre','Verbo'],EXPL['té']],['¿Qué clase de palabra es «mí» en «A mí no me gusta el helado»?',['Pronombre','Posesivo','Artículo'],EXPL['mí']]];
+
+/* ===== datos: numerales ===== */
+const UO=['','primero','segundo','tercero','cuarto','quinto','sexto','séptimo','octavo','noveno'];
+const TO=['','décimo','vigésimo','trigésimo','cuadragésimo','quincuagésimo','sexagésimo','septuagésimo','octogésimo','nonagésimo'];
+const fem=w=>w.split(' ').map(x=>x.replace(/o$/,'a')).join(' ');
+function ordW(n,f){const t=Math.floor(n/10),u=n%10;let F;
+ if(n<10)F=[UO[n]];else if(!u)F=[TO[t]];
+ else if(n==11)F=['undécimo','decimoprimero','décimo primero'];
+ else if(n==12)F=['duodécimo','decimosegundo','décimo segundo'];
+ else{const pre=N(TO[t]);F=u==8?[pre.slice(0,-1)+'octavo',pre+'octavo']:[pre+UO[u]];F.push(TO[t]+' '+UO[u])}
+ return f?F.map(fem):F}
+const U30=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+const DEC=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+const card=n=>n<30?U30[n]:n<100?DEC[Math.floor(n/10)]+(n%10?' y '+U30[n%10]:''):n==100?'cien':'ciento '+card(n-100);
+const INDEF=['algún','alguna','algunos','ninguna','ningún','pocos','poca','muchos','mucha','demasiados','demasiada','todos','toda','nadie','algo','alguien','cualquiera','varios','bastantes','nada'];
+const FUNC=[['<b>trece</b> kilómetros',0],['<b>dos</b> kilos de manzanas',0],['<b>ciento veinte</b> minutos',0],['<b>tres</b> gatos negros',0],['<b>alguna</b> actriz',0],['<b>muchas</b> fotografías',0],['<b>pocas</b> flores',0],['<b>demasiado</b> tiempo',0],['<b>diez</b> meses',0],['<b>ningún</b> problema',0],['la planta <b>segunda</b>',2],['el piso <b>tercero</b>',2],['la salida <b>primera</b>',2],['la <b>quinta</b> fila',2],['un animal <b>cualquiera</b>',2],['una mañana <b>cualquiera</b>',2],['el capítulo <b>décimo</b>',2],['Cogí <b>uno</b>.',1],['<b>Nadie</b> habló.',1],['Vinieron <b>tres</b>.',1],['<b>Todos</b> aportaron una idea.',1],['<b>Alguien</b> llama a la puerta.',1],['<b>Muchos</b> piensan así.',1],['<b>Nada</b> me asusta.',1]];
+const FEXP=['<b>Determinante</b>: va delante del sustantivo y lo presenta (no hay otro determinante).','<b>Núcleo</b>: no hay sustantivo; el numeral o indefinido es la palabra principal del sintagma.','<b>Complemento</b>: acompaña a un sustantivo que ya tiene su determinante (el, la, un…).'];
+const NOUNS=[['libro','libros','m'],['casa','casas','f'],['árbol','árboles','m'],['flor','flores','f'],['coche','coches','m'],['ventana','ventanas','f'],['perro','perros','m'],['ciudad','ciudades','f'],['lápiz','lápices','m'],['canción','canciones','f'],['cuaderno','cuadernos','m'],['montaña','montañas','f']];
+const DETS={'Artículo':{ms:['el'],fs:['la'],mp:['los'],fp:['las']},'Demostrativo':{ms:['este','ese','aquel'],fs:['esta','esa','aquella'],mp:['estos','esos','aquellos'],fp:['estas','esas','aquellas']},'Posesivo':{ms:['mi','tu','su','nuestro','vuestro'],fs:['mi','tu','su','nuestra','vuestra'],mp:['mis','tus','sus','nuestros','vuestros'],fp:['mis','tus','sus','nuestras','vuestras']},'Numeral':{mp:['dos','tres','cinco','diez','veinte','cien'],fp:['dos','tres','cinco','diez','veinte','cien']},'Indefinido':{ms:['algún','ningún'],fs:['alguna','ninguna'],mp:['algunos','pocos','muchos','demasiados','varios','bastantes'],fp:['algunas','pocas','muchas','demasiadas','varias','bastantes']}};
+const DEXP={'Artículo':'Los artículos (el, la, los, las) presentan al sustantivo.','Demostrativo':'Los demostrativos (este, ese, aquel…) indican cercanía o lejanía.','Posesivo':'Los posesivos (mi, tu, su, nuestro, vuestro…) indican a quién pertenece algo.','Numeral':'Los numerales indican una cantidad exacta.','Indefinido':'Los indefinidos indican una cantidad imprecisa o la existencia.'};
+
+/* ===== datos: análisis morfológico ===== */
+const MS=['Pocos{ind m p} viajeros{sus c m p} cogieron{ver coger 3 p pps 2} el{art d m s} primer{ord} tren{sus c m s}.','Algunas{ind f p} semanas{sus c f p} teníamos{ver tener 1 p pimp 2} tres{car} partidos{sus c m p}.','No{adv} había{ver haber 3 s pimp 2} nadie{ind - -} en{pre} la{art d f s} terraza{sus c f s} del décimo{ord} piso{sus c m s}.','Este{dem m s} zumo{sus c m s} lleva{ver llevar 3 s pres 1} dos{car} naranjas{sus c f p} y{con} muchas{ind f p} fresas{sus c f p}.','Marta{sus p f s} compró{ver comprar 3 s pps 1} seis{car} peras{sus c f p} y{con} tres{car} plátanos{sus c m p}.','En{pre} la{art d f s} duodécima{ord} edición{sus c f s}, Jaime{sus p m s} quedó{ver quedar 3 s pps 1} en{pre} quinto{ord} puesto{sus c m s}.','Todos{ind m p} aportaron{ver aportar 3 p pps 1} alguna{ind f s} idea{sus c f s} para{pre} el{art d m s} cartel{sus c m s}.','Mi{pos - s} abuela{sus c f s} prepara{ver preparar 3 s pres 1} demasiados{ind m p} dulces{sus c m p}.','Aquellos{dem m p} niños{sus c m p} leerán{ver leer 3 p fut 2} dos{car} novelas{sus c f p}.','Nosotros{pro 1 p} viviremos{ver vivir 1 p fut 3} en{pre} el{art d m s} tercer{ord} piso{sus c m s}.','Tú{pro 2 s} tienes{ver tener 2 s pres 2} muchos{ind m p} amigos{sus c m p} simpáticos{adj m p}.','Esas{dem f p} leyendas{sus c f p} antiguas{adj f p} explican{ver explicar 3 p pres 1} muchos{ind m p} misterios{sus c m p}.','Ella{pro 3 s} ganó{ver ganar 3 s pps 1} el{art d m s} segundo{ord} premio{sus c m s}.','Cinco{car} personas{sus c f p} viajaban{ver viajar 3 p pimp 1} en{pre} burro{sus c m s}.','Ningún{ind m s} alumno{sus c m s} llegó{ver llegar 3 s pps 1} tarde{adv}.','Vuestros{pos m p} primos{sus c m p} encontraron{ver encontrar 3 p pps 1} varias{ind f p} conchas{sus c f p} bonitas{adj f p}.','Nuestra{pos f s} clase{sus c f s} escribió{ver escribir 3 s pps 3} veinte{car} cuentos{sus c m p} populares{adj m p}.','Mis{pos - p} hermanas{sus c f p} leen{ver leer 3 p pres 2} cuentos{sus c m p} por{pre} la{art d f s} noche{sus c f s}.','Se alquilan el{art d m s} séptimo{ord} piso{sus c m s} y{con} el{art d m s} ático{sus c m s} de{pre} dos{car} plantas{sus c f p}.','El{art d m s} local{sus c m s} tenía{ver tener 3 s pimp 2} aforo{sus c m s} para{pre} ochenta{car} personas{sus c f p}.','No{adv} tiene{ver tener 3 s pres 2} ninguna{ind f s} raqueta{sus c f s} de{pre} bádminton{sus c m s}.','Algún{ind m s} día{sus c m s} viajaré{ver viajar 1 s fut 1} a{pre} ese{dem m s} lugar{sus c m s} de{pre} Andalucía{sus p f s}.','Perdió{ver perder 3 s pps 2} demasiado{ind m s} tiempo{sus c m s} en{pre} la{art d f s} prueba{sus c f s}.','Muchas{ind f p} personas{sus c f p} piensan{ver pensar 3 p pres 1} así{adv}.','La{art d f s} planta{sus c f s} tiene{ver tener 3 s pres 2} pocas{ind f p} flores{sus c f p}.'];
+const LET='A-Za-zÁÉÍÓÚÜÑáéíóúüñ';
+function parseS(s){const T=[];for(const p of s.split(/([^\s{}]+\{[^}]*\})/)){if(!p)continue;const m=p.match(/^([^\s{}]+)\{([^}]*)\}$/);if(m)T.push({w:m[1],c:m[2].split(' ')});else for(const q of p.split(new RegExp('(['+LET+']+)')))if(q)T.push(new RegExp('^['+LET+']+$').test(q)?{w:q}:{t:q})}return T}
+const SENT=MS.map(parseS);
+const CAT={sus:'sustantivo',adj:'adjetivo',art:'artículo',dem:'demostrativo',pos:'posesivo',car:'numeral cardinal',ord:'numeral ordinal',ind:'indefinido',pro:'pronombre personal',ver:'verbo',pre:'preposición',con:'conjunción',adv:'adverbio'};
+const TI={pres:'presente',pps:'pretérito perfecto simple',pimp:'pretérito imperfecto',fut:'futuro simple'};
+const GN={m:'masculino',f:'femenino'},NU={s:'singular',p:'plural'},CONJ=['1.ª (-ar)','2.ª (-er)','3.ª (-ir)'];
+function steps(c){const k=c[0],S=[{l:'¿Qué clase de palabra es?',o:Object.values(CAT),a:CAT[k]}];
+ const gn=(g,n)=>{if(GN[g])S.push({l:'Género',o:['masculino','femenino'],a:GN[g]});if(NU[n])S.push({l:'Número',o:['singular','plural'],a:NU[n]})};
+ if(k=='sus'){S.push({l:'Tipo de sustantivo',o:['común','propio'],a:c[1]=='c'?'común':'propio'});gn(c[2],c[3])}
+ else if(k=='art'){S.push({l:'Tipo de artículo',o:['determinado','indeterminado'],a:'determinado'});gn(c[2],c[3])}
+ else if(['adj','dem','pos','ind'].includes(k))gn(c[1],c[2]);
+ else if(k=='pro'){S.push({l:'Persona',o:['1.ª','2.ª','3.ª'],a:c[1]+'.ª'});gn(0,c[2])}
+ else if(k=='ver'){S.push({l:'Persona',o:['1.ª','2.ª','3.ª'],a:c[2]+'.ª'});gn(0,c[3]);S.push({l:'Tiempo (modo indicativo)',o:Object.values(TI),a:TI[c[4]]});S.push({l:'Conjugación (piensa en su infinitivo)',o:CONJ,a:CONJ[c[5]-1]})}
+ return S}
+function line(w,c){const k=c[0],word=k=='sus'&&c[1]=='p'?w:w.toLowerCase();let s;
+ const gn=(g,n)=>[GN[g],NU[n]].filter(Boolean);
+ if(k=='sus')s=['sustantivo '+(c[1]=='c'?'común':'propio'),...gn(c[2],c[3])].join(', ');
+ else if(k=='art')s=['artículo determinado',...gn(c[2],c[3])].join(', ');
+ else if(['adj','dem','pos','ind'].includes(k))s=[CAT[k],...gn(c[1],c[2])].join(', ');
+ else if(k=='pro')s=`pronombre personal, ${c[1]}.ª persona, ${NU[c[2]]}`;
+ else if(k=='ver')s=`verbo ${c[1]}, ${c[2]}.ª persona del ${NU[c[3]]}, ${TI[c[4]]}, modo indicativo, ${c[5]}.ª conjugación`;
+ else s=CAT[k];
+ return `<b>${word}</b>: ${s}`}
+
+/* ===== datos: literatura ===== */
+const LTYPE=[['Relato breve protagonizado por animales que termina con una moraleja.',3],['Relato extenso con personajes complejos que parecen personas reales.',1],['Relato de hechos prodigiosos, muy antiguo, que explica el origen de algo de la naturaleza o de un lugar.',2],['Relato breve de hechos imaginarios con personajes esquemáticos y una historia muy sencilla.',0],['Una zorra no alcanza unas uvas y dice que están verdes. Enseñanza: a veces despreciamos lo que no podemos conseguir.',3],['La cigarra canta todo el verano mientras la hormiga trabaja. En invierno, la cigarra pasa hambre.',3],['Un libro de cientos de páginas en el que una detective resuelve varios misterios y se cruzan distintas historias.',1],['Desde hace siglos se cuenta en un pueblo que una montaña tiene forma de gigante porque un gigante se quedó dormido allí para siempre.',2],['«Caperucita Roja», una historia breve y sencilla que se ha contado oralmente durante años.',0],['Un relato corto e inventado sobre un rey que pierde su corona y la encuentra en el jardín.',0],['Un relato antiguo, contado de boca en boca, que explica por qué el agua de un lago de la sierra es rojiza.',2],['Una historia larga en la que conocemos los sentimientos, las dudas y los cambios de su protagonista durante muchos años.',1]];
+const LTN=['Cuento','Novela','Leyenda','Fábula'];
+const LTEXP=['<b>Cuento</b>: relato breve de hechos imaginarios, con personajes esquemáticos y una historia sencilla.','<b>Novela</b>: relato extenso; los personajes son complejos y la acción también.','<b>Leyenda</b>: hechos prodigiosos de origen muy antiguo, transmitidos oralmente, que suelen explicar algo de la naturaleza o de un lugar.','<b>Fábula</b>: relato breve, normalmente con animales, que encierra una enseñanza o moraleja.'];
+const NOV=[['Unos piratas buscan un tesoro escondido en una isla desconocida.',0],['Una inspectora investiga quién ha robado un cuadro del museo.',1],['La vida de un niño en la Córdoba de la época romana.',2],['Una tripulación viaja en el año 3000 a un planeta lejano.',3],['En una vieja mansión se oyen ruidos espeluznantes cada medianoche.',4],['Dos amigas cruzan la selva en busca de una ciudad perdida.',0],['Un robot del futuro aprende a tener sentimientos.',3],['Un detective sigue las pistas de un misterioso secuestro.',1],['Un fantasma aterroriza a quienes viven en un castillo.',4],['Una joven vive la construcción de la Alhambra en tiempos de los nazaríes.',2]];
+const NOVN=['De aventuras','Policiaca','Histórica','De ciencia ficción','De terror'];
+const TF=[['El cuento es un relato breve de hechos imaginarios.',1,''],['Los personajes de los cuentos son muy complejos.',0,'Son esquemáticos; los personajes complejos son propios de la novela.'],['En la novela pueden confluir diferentes historias.',1,''],['La novela es un relato breve.',0,'La novela es un relato extenso.'],['Las leyendas cuentan hechos prodigiosos de origen muy antiguo.',1,''],['Las leyendas se han transmitido, generalmente, de forma oral.',1,''],['Las fábulas suelen estar protagonizadas por animales.',1,''],['Las fábulas no tienen ninguna enseñanza.',0,'Las fábulas encierran una enseñanza o moraleja.'],['Los cuentos populares se han transmitido oralmente durante años.',1,''],['Muchas leyendas surgen para explicar cuestiones de la naturaleza o de la cultura de un lugar.',1,''],['Según su tema, hay novelas de aventuras, policiacas, históricas, de ciencia ficción y de terror.',1,''],['En la novela, los personajes son esquemáticos y la acción es muy sencilla.',0,'Eso describe el cuento. En la novela, la acción y los personajes son más complejos.'],['El cuento y la novela son formas narrativas.',1,'']];
+
+/* ===== definiciones ===== */
+const DEF={
+suf:{tp:'Sufijos',term:'Los sufijos',q:'¿Qué son los sufijos?',def:'Los sufijos son morfemas derivativos que se añaden al final de algunas palabras para formar sustantivos, adjetivos y verbos.',parts:['Morfemas derivativos','que se añaden al final','de algunas palabras','para formar','sustantivos, adjetivos y verbos.'],need:3,ideas:[['Son morfemas (partes de una palabra)',['morfema','particula','parte','trozo','terminacion']],['Se añaden al final',['final','detras','despues de','acaba','ultim']],['Sirven para formar palabras nuevas',['formar','forman','crear','nueva','deriv','otra palabra','otras palabras']],['Forman sustantivos, adjetivos y verbos',['sustantiv','adjetiv','verbo']]]},
+mono:{tp:'Monosílabos',term:'Los monosílabos',q:'¿Qué son los monosílabos?',def:'Los monosílabos son palabras que solo tienen una sílaba.',parts:['Palabras','que solo tienen','una sílaba.'],need:1,ideas:[['Son palabras',['palabra']],['Tienen una sola sílaba',['una silaba','1 silaba','una sola','solo una','unica silaba']]]},
+tilde:{tp:'Monosílabos',term:'La tilde en los monosílabos',q:'¿Cuándo llevan tilde los monosílabos?',def:'Como norma general, los monosílabos no llevan tilde. Algunos la llevan para diferenciarse de otras palabras que tienen la misma forma pero un significado diferente.',parts:['Como norma general,','los monosílabos no llevan tilde.','Algunos la llevan','para diferenciarse de otras palabras','que tienen la misma forma','pero un significado diferente.'],need:3,ideas:[['Normalmente no llevan tilde',['no llevan','no tienen tilde','no se acentuan','normalmente no','general no','casi nunca','no suelen','no lleva']],['Para diferenciarse de otras palabras',['diferenci','distingu','confund']],['Que se escriben igual',['misma forma','igual','mismas letras','se escriben']],['Pero significan otra cosa',['significado','significa','sentido','otra cosa','funcion','distint','diferente']]]},
+num:{tp:'Numerales',term:'Los numerales',q:'¿Qué son los numerales?',def:'Los numerales son palabras que expresan cantidad u orden de forma precisa.',parts:['Palabras que expresan','cantidad u orden','de forma precisa.'],need:2,ideas:[['Expresan cantidad',['cantidad','cuant','numero de']],['o el orden',['orden','lugar','posicion','puesto']],['de forma precisa',['precis','exact','concret']]]},
+card:{tp:'Numerales',term:'Los numerales cardinales',q:'¿Qué expresan los numerales cardinales?',def:'Los numerales cardinales expresan cantidades exactas de seres u objetos.',parts:['Expresan cantidades exactas','de seres u objetos.'],need:2,ideas:[['Expresan cantidad',['cantidad','cuant','numero de']],['exacta',['exact','precis','concret']],['de seres u objetos',['seres','objeto','cosa','persona','animal']]]},
+ord:{tp:'Numerales',term:'Los numerales ordinales',q:'¿Qué expresan los numerales ordinales?',def:'Los numerales ordinales expresan el lugar que ocupa un ser u objeto en un grupo ordenado.',parts:['Expresan el lugar','que ocupa un ser u objeto','en un grupo ordenado.'],need:2,ideas:[['El lugar o la posición',['lugar','posicion','puesto','sitio']],['que ocupa un ser u objeto',['ocupa','seres','ser ','objeto','cosa','persona']],['en un grupo ordenado',['grupo','serie','fila','lista','ordenad','orden','clasificacion']]]},
+indef:{tp:'Indefinidos',term:'Los indefinidos',q:'¿Qué son los indefinidos?',def:'Los indefinidos son palabras que expresan cantidad o existencia de manera imprecisa.',parts:['Palabras que expresan','cantidad o existencia','de manera imprecisa.'],need:2,ideas:[['Expresan cantidad',['cantidad','cuant']],['o existencia',['existencia','existe','si hay','hay ']],['de manera imprecisa',['imprecis','no exact','inexact','no precis','no es exact','no es precis','aproximad','vag','no se sabe','sin precis','no concret']]]},
+func:{tp:'Numerales e indefinidos',term:'Funciones en el sintagma nominal',q:'¿Qué funciones pueden tener los numerales y los indefinidos en el sintagma nominal?',def:'En el sintagma nominal, los numerales y los indefinidos pueden funcionar como determinantes, como núcleos o como complementos.',parts:['En el sintagma nominal,','pueden funcionar','como determinantes,','como núcleos','o como complementos.'],need:3,ideas:[['Determinante',['determinante']],['Núcleo',['nucleo']],['Complemento',['complemento']]]},
+cuento:{tp:'Literatura',term:'El cuento',q:'¿Qué es el cuento?',def:'El cuento es un relato breve de hechos imaginarios que les suceden a unos personajes. Los personajes de los cuentos son esquemáticos y la historia es muy sencilla.',parts:['Relato breve','de hechos imaginarios','que les suceden a unos personajes.','Los personajes son esquemáticos','y la historia es muy sencilla.'],need:3,ideas:[['Es breve',['breve','corto','corta']],['Cuenta hechos imaginarios',['imaginari','inventad','ficti','fantasia','no real','no son real']],['Les suceden a unos personajes',['personaje']],['Personajes esquemáticos e historia sencilla',['sencill','simple','esquematic','facil']]]},
+popular:{tp:'Literatura',term:'Los cuentos populares',q:'¿Qué son los cuentos populares?',def:'Son cuentos que se han transmitido oralmente durante años. Muchas de sus historias nos resultan familiares.',parts:['Cuentos','que se han transmitido oralmente','durante años.'],need:2,ideas:[['Son cuentos',['cuento','relato','historia']],['Se transmiten de forma oral',['oral','boca','contad','hablad','de palabra','voz']],['Desde hace muchos años',['anos','generacion','antiguo','tiempo','siglos']]]},
+novela:{tp:'Literatura',term:'La novela',q:'¿Qué es la novela?',def:'La novela es un relato extenso en el que el narrador cuenta hechos imaginarios que les suceden a unos personajes. Los personajes presentan cierta complejidad, como si fuesen seres humanos reales, y la acción es más compleja que la del cuento.',parts:['Relato extenso','en el que el narrador','cuenta hechos imaginarios','que les suceden a unos personajes.','Los personajes son complejos,','como si fuesen seres humanos reales.'],need:3,ideas:[['Es extensa',['extens','larg']],['Hechos imaginarios',['imaginari','inventad','ficti','no real']],['Que les suceden a unos personajes (los cuenta un narrador)',['personaje','narrador']],['Personajes complejos, como personas reales',['complej','reales','real','humanos','sentimiento','comportamiento']],['Acción compleja; pueden unirse varias historias',['historias','tramas','varias','diferentes','accion']]]},
+leyenda:{tp:'Literatura',term:'La leyenda',q:'¿Qué es una leyenda?',def:'Las leyendas son relatos de hechos prodigiosos que tienen un origen muy antiguo y, generalmente, se han transmitido de forma oral. Muchas surgen para explicar cuestiones de la naturaleza o la cultura de un lugar.',parts:['Relatos de hechos prodigiosos','que tienen un origen muy antiguo','y se han transmitido de forma oral.','Muchas explican cuestiones','de la naturaleza o la cultura de un lugar.'],need:3,ideas:[['Hechos prodigiosos',['prodigios','fantastic','extraordinari','magic','sobrenatural','asombros','maravill','increible']],['Origen muy antiguo',['antigu','hace mucho','siglos']],['Transmitidas de forma oral',['oral','boca','contad','hablad']],['Explican algo de la naturaleza o de un lugar',['explic','naturaleza','cultura','lugar','origen de']]]},
+fabula:{tp:'Literatura',term:'La fábula',q:'¿Qué es una fábula?',def:'Las fábulas son relatos breves, generalmente protagonizados por animales, que encierran una enseñanza o moraleja.',parts:['Relatos breves,','generalmente protagonizados por animales,','que encierran','una enseñanza o moraleja.'],need:2,ideas:[['Son breves',['breve','cort']],['Protagonizadas por animales',['animal']],['Tienen una enseñanza o moraleja',['ensenanza','moraleja','leccion','aprend','ensena']]]}};
+
+/* ===== fichas ===== */
+const CARDS=[
+...Object.values(DEF).map(d=>({tp:d.tp=='Monosílabos'?'mono':d.tp=='Literatura'?'lit':d.tp=='Sufijos'?'suf':'num',name:d.tp,f:d.q,b:d.def})),
+{tp:'suf',name:'Sufijos',f:'Sufijos que forman sustantivos',b:'-ción, -dad, -ero, -era, -eza, -ista, -ismo<br><i>invención, tranquilidad, tamborilero, gentileza, pianista, triunfalismo</i>'},
+{tp:'suf',name:'Sufijos',f:'Sufijos que forman adjetivos',b:'-ana, -ano, -al, -ble, -ico, -ica, -ino, -ina, -oso, -osa<br><i>sevillano, semanal, mejorable, metálico, blanquecino, cariñosa</i>'},
+{tp:'suf',name:'Sufijos',f:'Sufijos que forman verbos',b:'-ear, -ecer, -ificar, -izar<br><i>clarear, palidecer, solidificar, minimizar</i>'},
+{tp:'suf',name:'Sufijos',f:'¿De dónde sale «semanal»?',b:'Del sustantivo <i>semana</i> + el sufijo <b>-al</b>: forma un adjetivo.'},
+{tp:'mono',name:'Monosílabos',f:'él / el',b:'<b>él</b>: pronombre (<i>Él es mi abuelo</i>)<br><b>el</b>: artículo (<i>El reloj se ha estropeado</i>)'},
+{tp:'mono',name:'Monosílabos',f:'mí / mi',b:'<b>mí</b>: pronombre (<i>A mí no me gusta el helado</i>)<br><b>mi</b>: posesivo (<i>Hoy es mi cumpleaños</i>)'},
+{tp:'mono',name:'Monosílabos',f:'tú / tu',b:'<b>tú</b>: pronombre (<i>Tú has llegado algo tarde</i>)<br><b>tu</b>: posesivo (<i>Tu álbum de fotos está aquí</i>)'},
+{tp:'mono',name:'Monosílabos',f:'té / te',b:'<b>té</b>: sustantivo (<i>Tomará té con pastas</i>)<br><b>te</b>: pronombre (<i>Ayer te llamé tres veces</i>)'},
+{tp:'mono',name:'Monosílabos',f:'sí / si',b:'<b>sí</b>: adverbio (<i>Sí, iré contigo</i>) o pronombre (<i>Se ríe de sí mismo</i>)<br><b>si</b>: conjunción (<i>Si vas al cine, avísame</i>)'},
+{tp:'mono',name:'Monosílabos',f:'dé / de',b:'<b>dé</b>: verbo dar (<i>Quiere que le dé una solución</i>)<br><b>de</b>: preposición (<i>El coche de mi tía es rojo</i>)'},
+{tp:'mono',name:'Monosílabos',f:'¿Y «ti»? ¿Y las mayúsculas?',b:'<b>ti</b> nunca lleva tilde.<br>Las mayúsculas sí llevan tilde: <i>TÉ CON LECHE</i>.'},
+{tp:'num',name:'Numerales',f:'Ordinales del 1.º al 10.º',b:'primero, segundo, tercero, cuarto, quinto, sexto, séptimo, octavo, noveno, décimo'},
+{tp:'num',name:'Numerales',f:'Ordinales del 11.º al 19.º',b:'undécimo, duodécimo, decimotercero, decimocuarto, decimoquinto, decimosexto, decimoséptimo, decimoctavo, decimonoveno'},
+{tp:'num',name:'Numerales',f:'Ordinales 20.º, 30.º, 40.º, 50.º',b:'vigésimo, trigésimo, cuadragésimo, quincuagésimo<br><i>21.º vigesimoprimero · 34.º trigésimo cuarto</i>'},
+{tp:'num',name:'Numerales',f:'Determinante, núcleo o complemento',b:'Determinante: <i>diez meses, alguna actriz</i><br>Núcleo: <i>cogí uno, nadie habló</i><br>Complemento: <i>la quinta fila, un animal cualquiera</i>'},
+{tp:'num',name:'Indefinidos',f:'Indefinidos más frecuentes',b:'algún/alguno, ningún/ninguno, poco, mucho, demasiado, todo (con sus femeninos y plurales). También: nadie, nada, algo, alguien, cualquiera, varios.'},
+{tp:'num',name:'Determinantes',f:'Clases de determinantes',b:'Artículos (el, la…), demostrativos (este, ese, aquel…), posesivos (mi, tu, nuestro…), numerales (dos, tercer…) e indefinidos (algún, muchos…).'},
+{tp:'morf',name:'Análisis morfológico',f:'¿Cómo se analiza un indefinido?',b:'<b>pocos</b>: indefinido, masculino, plural'},
+{tp:'morf',name:'Análisis morfológico',f:'¿Cómo se analiza un numeral?',b:'<b>primer</b>: numeral ordinal<br><b>tres</b>: numeral cardinal'},
+{tp:'morf',name:'Análisis morfológico',f:'¿Cómo se analiza un sustantivo?',b:'<b>viajeros</b>: sustantivo común, masculino, plural<br><b>Marta</b>: sustantivo propio, femenino, singular'},
+{tp:'morf',name:'Análisis morfológico',f:'¿Cómo se analiza un artículo, un demostrativo o un posesivo?',b:'<b>el</b>: artículo determinado, masculino, singular<br><b>aquellos</b>: demostrativo, masculino, plural<br><b>nuestra</b>: posesivo, femenino, singular'},
+{tp:'morf',name:'Análisis morfológico',f:'¿Cómo se analiza un verbo?',b:'<b>cogieron</b>: verbo coger, 3.ª persona del plural, pretérito perfecto simple, modo indicativo, 2.ª conjugación'},
+{tp:'morf',name:'Análisis morfológico',f:'Las tres conjugaciones',b:'1.ª: verbos en -ar (cantar)<br>2.ª: verbos en -er (coger)<br>3.ª: verbos en -ir (vivir)'},
+{tp:'lit',name:'Literatura',f:'Tipos de novela según su tema',b:'De aventuras, policiacas, históricas, de ciencia ficción, de terror…'}];
+
+/* ===== generadores ===== */
+const mc=(q,o,a,e,mix=true,tag='')=>{let opts=o.map((t,i)=>[t,i]);if(mix)opts=shuf(opts);return{kind:'mc',q,o:opts.map(x=>x[0]),a:opts.findIndex(x=>x[1]===a),e,tag,two:o.length==2}};
+const tx=(q,acc,e,tag,h)=>({kind:'text',q,acc,e,tag,h});
+const G={
+'suf.class':()=>{const [w,s,c]=pick(SW);return mc(`¿Qué clase de palabra es <span class="big">${w}</span>?`,['Sustantivo','Adjetivo','Verbo'],'SAV'.indexOf(c),`<p>«${w}» lleva el sufijo <b>${s}</b>, que forma ${CLS[c]}s.</p>`,false,'Sufijos')},
+'suf.which':()=>{const [w,s,c]=pick(SW);return mc(`¿Cuál es el sufijo de <span class="big">${w}</span>?`,[s,...shuf(SUFS.filter(x=>x!==s)).slice(0,3)],0,`<p>El sufijo es <b>${s}</b> y forma un ${CLS[c]}.</p>`,true,'Sufijos')},
+'suf.make':()=>{const [b,c,a]=pick(MAKE);return tx(`Forma un <b>${CLS[c]}</b> a partir de «${b}» añadiendo un sufijo.`,a.split(' '),`<p>Sufijos que forman ${CLS[c]}s: ${SUFLIST[c]}.</p>`,'Sufijos',`Usa uno de estos sufijos: ${SUFLIST[c]}.`)},
+'suf.bydef':()=>{const [d,a,s]=pick(BYDEF);return tx(`Escribe la palabra que corresponde a esta definición: <b>${d}</b>.`,a.split(' '),`<p>Sufijo: <b>${s}</b>.</p>`,'Sufijos','Piensa en la palabra principal de la definición y añádele un sufijo.')},
+'mono.gap':()=>{const s=pick(GAP),w=s.match(/\[(.+?)\]/)[1],alt=/[áéíóú]/i.test(w)?noAc(w):acOn(w);const lw=w.toLowerCase(),la=alt.toLowerCase();return mc(s.replace(/\[.+?\]/,'<span class="blank">&nbsp;</span>'),[w,alt],0,`<p>${EXPL[lw]||''}</p>${EXPL[la]?`<p>${EXPL[la]}</p>`:''}`,true,'Monosílabos')},
+'mono.hunt':()=>({kind:'hunt',q:'Pon la tilde en los monosílabos que deban llevarla.',s:pick(HUNT),tag:'Monosílabos'}),
+'mono.concept':()=>{const c=pick(MONOC);return mc(c[0],c[1],0,`<p>${c[2]}</p>`,true,'Monosílabos')},
+'num.ord':()=>{const n=R(1,59),f=!R(0,3),F=ordW(n,f);return tx(`Escribe con letras el ordinal <span class="big">${n}.${f?'ª':'º'}</span>`,F,`<p>${n}.${f?'ª':'º'} = <b>${F[0]}</b>${F.length>1?` (también <b>${F[F.length-1]}</b>)`:''}.</p>`,'Numerales',n==11||n==12?'Es un ordinal especial: no empieza por «décimo».':n<10?'Piensa en primero, segundo, tercero…':`Empieza por «${(f?fem:x=>x)(TO[Math.floor(n/10)])}».`)},
+'num.ordnum':()=>{const n=R(5,59),w=pick(ordW(n,false));return tx(`¿Qué número es <b>${w}</b>? Escríbelo en cifras.`,[String(n)],`<p><b>${w}</b> = ${n}.º</p>`,'Numerales')},
+'num.ordcard':()=>{const n=R(11,59),w=ordW(n)[0];return tx(`Escribe el numeral cardinal que corresponde a «<b>${w}</b>».`,[card(n)],`<p>${w} → ${n} → <b>${card(n)}</b></p>`,'Numerales','Piensa primero en qué número es.')},
+'num.card':()=>{const n=pick([R(13,29),R(31,99),R(101,130)]);return tx(`Escribe con letras el numeral cardinal <span class="big">${n}</span>`,[card(n)],'','Numerales','Del 16 al 29 se escriben en una sola palabra (dieciséis, veintitrés). Desde el 31, con «y» (treinta y uno).')},
+'num.class':()=>{const r=R(0,2),w=r==0?card(R(2,99)):r==1?ordW(R(1,59),R(0,1))[0]:pick(INDEF);return mc(`¿Qué es <span class="big">${w}</span>?`,['Numeral cardinal','Numeral ordinal','Indefinido'],r,`<p>${['Cardinal: expresa una cantidad exacta.','Ordinal: expresa el lugar en un grupo ordenado.','Indefinido: expresa cantidad o existencia de manera imprecisa.'][r]}</p>`,false,'Numerales e indefinidos')},
+'num.find':()=>{const T=pick(SENT.filter(T=>T.some(t=>t.c&&['car','ord','ind'].includes(t.c[0]))));const hasN=T.some(t=>t.c&&['car','ord'].includes(t.c[0])),hasI=T.some(t=>t.c&&t.c[0]=='ind');const modes=[];if(hasN)modes.push(['numerales',['car','ord']]);if(hasI)modes.push(['indefinidos',['ind']]);if(hasN&&hasI)modes.push(['numerales e indefinidos',['car','ord','ind']]);const [l,set]=pick(modes);return{kind:'find',q:`Toca todos los <b>${l}</b> de esta oración.`,T,isT:t=>!!(t.c&&set.includes(t.c[0])),tag:'Numerales e indefinidos'}},
+'num.func':()=>{const [h,a]=pick(FUNC);return mc(`¿Qué función tiene la palabra destacada? <span class="big">${h}</span>`,['Determinante','Núcleo','Complemento'],a,`<p>${FEXP[a]}</p>`,false,'Numerales e indefinidos')},
+'det.class':()=>{const c=pick(Object.keys(DETS)),k=pick(Object.keys(DETS[c])),w=pick(DETS[c][k]),n=pick(NOUNS.filter(x=>x[2]==k[0]));const np=k[1]=='p'?n[1]:n[0];return mc(`¿Qué clase de determinante es <b>${w}</b> en «${w} ${np}»?`,Object.keys(DETS),Object.keys(DETS).indexOf(c),`<p>${DEXP[c]}</p>`,false,'Determinantes')},
+'morph.an':p=>{const T=pick(SENT);let ids=T.map((t,i)=>t.c?i:-1).filter(i=>i>=0);if(p){const f=ids.filter(i=>['car','ord','ind'].includes(T[i].c[0]));if(f.length)ids=f}const ix=pick(ids);return{kind:'morph',q:`Analiza morfológicamente la palabra marcada: <b>${T[ix].w}</b>`,T,ix,c:T[ix].c,tag:'Análisis morfológico'}},
+'morph.ni':()=>G['morph.an'](1),
+'lit.type':()=>{const [t,a]=pick(LTYPE);return mc(`¿Qué tipo de relato es? <br><i>${t}</i>`,LTN,a,`<p>${LTEXP[a]}</p>`,false,'Literatura')},
+'lit.novel':()=>{const [t,a]=pick(NOV);return mc(`¿Qué tipo de novela sería? <br><i>${t}</i>`,NOVN,a,'<p>Según su tema, las novelas pueden ser de aventuras, policiacas, históricas, de ciencia ficción, de terror…</p>',false,'Literatura')},
+'lit.tf':()=>{const [s,v,e]=pick(TF);return mc(`¿Verdadero o falso? <br><b>${s}</b>`,['Verdadero','Falso'],v?0:1,e?`<p>${e}</p>`:'',false,'Literatura')},
+'def.write':p=>{const d=DEF[p]||pick(Object.values(DEF));return{kind:'def',q:`<b>${d.q}</b><br><span class="hint">Escríbelo con tus palabras. No hace falta que sea exacto.</span>`,d,tag:'Definiciones · '+d.tp}},
+'def.puzzle':p=>{const d=DEF[p]||pick(Object.values(DEF));return{kind:'puz',q:`Ordena la definición: <b>${d.term}</b>`,d,tag:'Definiciones · '+d.tp}}
+};
+const gen=k=>{const [b,p]=k.split(':');const it=G[b](p);it.key=k;return it};
+const ALLK=['suf.class','suf.which','suf.make','suf.bydef','mono.gap','mono.hunt','mono.concept','num.ord','num.ordcard','num.class','num.find','num.func','det.class','morph.an','lit.type','lit.tf','def.puzzle'];
+
+/* ===== actividades y plan ===== */
+const A=(t,d,gens,n,min)=>({t,d,gens,n,min});
+const ACT={
+'f-suf':{t:'Fichas: sufijos',d:'Lee y comprueba si lo sabes',cards:'suf',min:3},
+'f-mono':{t:'Fichas: monosílabos',d:'Las parejas con y sin tilde',cards:'mono',min:4},
+'f-num':{t:'Fichas: numerales e indefinidos',d:'Definiciones, ordinales y funciones',cards:'num',min:4},
+'f-morf':{t:'Fichas: análisis morfológico',d:'Cómo se analiza cada palabra',cards:'morf',min:3},
+'f-lit':{t:'Fichas: literatura',d:'Cuento, novela, leyenda y fábula',cards:'lit',min:3},
+'f-all':{t:'Fichas: todas las definiciones',d:'Repaso completo antes del examen',cards:'all',min:6},
+'puz-suf':A('Puzle: definición de sufijo','Ordena los trozos',['def.puzzle:suf'],1,2),
+'suf-class':A('¿Sustantivo, adjetivo o verbo?','Mira el sufijo y decide',['suf.class'],15,5),
+'suf-which':A('Caza el sufijo','¿Qué sufijo lleva cada palabra?',['suf.which'],10,4),
+'suf-make':A('Fábrica de palabras','Forma palabras nuevas con sufijos',['suf.make'],10,7),
+'suf-def':A('Adivina la palabra','De la definición a la palabra',['suf.bydef'],8,5),
+'def-suf':A('Escríbela de memoria: sufijos','Definición con tus palabras',['def.write:suf'],1,2),
+'mix1':A('Reto del día 1','Todo sobre sufijos',['suf.class','suf.which','suf.make','suf.bydef'],8,4),
+'mono-gap':A('¿Con tilde o sin tilde?','Elige la palabra correcta',['mono.gap'],15,6),
+'mono-con':A('¿Por qué lleva tilde?','Preguntas para entender la regla',['mono.concept'],8,4),
+'mono-hunt':A('A la caza de la tilde','Toca las palabras para ponerles tilde',['mono.hunt'],6,8),
+'def-mono':A('Escríbelas de memoria: monosílabos','Dos definiciones con tus palabras',['def.write:mono','def.write:tilde'],2,4),
+'mix2':A('Reto del día 2','Monosílabos y repaso de sufijos',['mono.gap','mono.hunt','mono.concept','suf.class','suf.make'],10,5),
+'puz-num':A('Puzles de definiciones','Numerales, cardinales, ordinales e indefinidos',['def.puzzle:num','def.puzzle:card','def.puzzle:ord','def.puzzle:indef','def.puzzle:func'],5,5),
+'num-ord':A('Ordinales a toda máquina','Del número a la palabra y al revés',['num.ord','num.ordnum'],12,6),
+'num-card':A('Del ordinal al cardinal','Escribe los cardinales',['num.ordcard','num.card'],8,4),
+'num-class':A('¿Cardinal, ordinal o indefinido?','Clasifica rápido',['num.class'],12,3),
+'num-find':A('Detective de numerales','Encuéntralos en la oración',['num.find'],5,3),
+'num-func':A('¿Determinante, núcleo o complemento?','Su función en el sintagma',['num.func'],8,3),
+'det-class':A('Clases de determinantes','Artículo, demostrativo, posesivo…',['det.class'],8,2),
+'def-num':A('Escríbelas de memoria: numerales e indefinidos','Definiciones con tus palabras',['def.write:num','def.write:card','def.write:ord','def.write:indef'],4,6),
+'mix3':A('Reto del día 3','Numerales, indefinidos y determinantes',['num.ord','num.ordcard','num.class','num.find','num.func','det.class'],10,5),
+'morf-ni':A('Analiza numerales e indefinidos','Como en el ejercicio 12 del libro',['morph.ni'],8,7),
+'morf':A('Análisis morfológico completo','Sustantivos, verbos, determinantes…',['morph.an'],8,8),
+'lit-type':A('¿Cuento, novela, leyenda o fábula?','Reconoce cada relato',['lit.type'],8,3),
+'lit-novel':A('Tipos de novela','Aventuras, policiaca, histórica…',['lit.novel'],5,2),
+'lit-tf':A('Verdadero o falso','Literatura',['lit.tf'],8,3),
+'def-lit':A('Escríbelas de memoria: literatura','Cuento, novela, leyenda y fábula',['def.write:cuento','def.write:novela','def.write:leyenda','def.write:fabula'],4,6),
+'puz-lit':A('Puzles de literatura','Ordena las definiciones',['def.puzzle:cuento','def.puzzle:popular','def.puzzle:novela','def.puzzle:leyenda','def.puzzle:fabula'],5,5),
+'def-all':A('Definiciones de memoria','Seis definiciones al azar',['def.write'],6,10),
+'puz-all':A('Puzles de definiciones','Seis puzles al azar',['def.puzzle'],6,5),
+'sim':{t:'Simulacro de examen',d:'20 preguntas como en la prueba',min:22,list:['def.write','def.write','def.write','suf.class','suf.make','suf.bydef','mono.gap','mono.gap','mono.hunt','mono.concept','num.ord','num.ordcard','num.func','det.class','num.find','morph.ni','morph.an','morph.an','lit.type','lit.tf']},
+'ref':{t:'Refuerzo de tus fallos',d:'Practica lo que más te ha costado',n:10,min:6,ref:1}};
+const DAYS=[
+{t:'Sufijos',d:'Cómo se forman sustantivos, adjetivos y verbos con sufijos.',s:['f-suf','puz-suf','suf-class','suf-which','suf-make','suf-def','def-suf','mix1']},
+{t:'Monosílabos',d:'Cuándo llevan tilde los monosílabos.',s:['f-mono','mono-gap','mono-con','mono-hunt','def-mono','mix2']},
+{t:'Numerales e indefinidos',d:'Cardinales, ordinales, indefinidos y su función.',s:['f-num','puz-num','num-ord','num-card','num-class','num-find','num-func','det-class','mix3']},
+{t:'Análisis y literatura',d:'Análisis morfológico y formas narrativas.',s:['f-morf','morf-ni','morf','f-lit','lit-type','lit-novel','lit-tf','def-lit']},
+{t:'Simulacro',d:'Ensayo general del examen y refuerzo de fallos.',s:['f-all','def-num','sim','ref']}];
+const FREE=[['Sufijos',['f-suf','suf-class','suf-which','suf-make','suf-def','puz-suf','def-suf']],['Monosílabos',['f-mono','mono-gap','mono-con','mono-hunt','def-mono']],['Numerales e indefinidos',['f-num','num-ord','num-card','num-class','num-find','num-func','det-class','puz-num','def-num']],['Análisis morfológico',['f-morf','morf-ni','morf']],['Literatura',['f-lit','lit-type','lit-novel','lit-tf','puz-lit','def-lit']],['Para el examen',['f-all','def-all','puz-all','sim','ref']]];
+const stars=n=>n?'★'.repeat(n)+'☆'.repeat(3-n):'';
+
+/* ===== vistas ===== */
+function renderPlan(){
+ $('#days').innerHTML=DAYS.map((d,i)=>{const dn=d.s.filter((_,j)=>st.done[`d${i}-${j}`]).length;return`<button class="day${i==st.day?' sel':''}" data-d="${i}"><small>Día ${i+1}</small><span>${d.t}</span><div class="pb"><i style="width:${dn/d.s.length*100}%"></i></div></button>`}).join('');
+ document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{st.day=+b.dataset.d;save();renderPlan()});
+ const d=DAYS[st.day],tot=d.s.reduce((a,k)=>a+ACT[k].min,0);
+ $('#mission').innerHTML=`<h2>Día ${st.day+1}: ${d.t}</h2><p class="meta">${d.d} Unos ${tot} minutos. Haz las tareas en orden.</p><ol class="steps">${d.s.map((k,j)=>{const a=ACT[k],sk=`d${st.day}-${j}`,dn=st.done[sk];return`<li><button class="step${dn?' done':''}" data-k="${k}" data-s="${sk}"><span class="num">${dn?'✓':j+1}</span><span><b>${a.t}</b><small>${a.d}</small></span><span class="r">${a.min} min<br><span class="stars">${stars(st.best[sk]||0)}</span></span></button></li>`}).join('')}</ol><p class="tip">Cuando termines la misión, sigue jugando en la <a href="#libre">Zona libre</a>.</p>`;
+ document.querySelectorAll('.step').forEach(b=>b.onclick=()=>openAct(b.dataset.k,b.dataset.s));
+}
+function renderFree(){$('#v-libre').innerHTML=FREE.map(([t,ks])=>`<h3>${t}</h3><div class="grid">${ks.map(k=>`<button class="act" data-k="${k}"><b>${ACT[k].t}</b><small>${ACT[k].d}</small> <span class="stars">${stars(st.best[k]||0)}</span></button>`).join('')}</div>`).join('');document.querySelectorAll('.act').forEach(b=>b.onclick=()=>openAct(b.dataset.k,b.dataset.k))}
+const views=['plan','libre'];
+function route(){let h=location.hash.slice(1);if(!views.includes(h))h='plan';views.forEach(v=>$('#v-'+v).hidden=v!=h);document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')=='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});h=='plan'?renderPlan():renderFree()}
+addEventListener('hashchange',()=>{closeRun(true);route()});
+
+/* ===== motor de actividades ===== */
+const RUN=$('#run');let cur=null;
+const YES=['¡Correcto!','¡Genial!','¡Perfecto!','¡Muy bien!','¡Exacto!','¡Lo has clavado!'],MID=['¡Bien!','¡Casi perfecto!','¡Válido!'],NO=['Esta vez no','¡Ups!','A repasar'];
+function showRun(on){$('#runWrap').hidden=!on;$('#main').hidden=on;$('#nav').hidden=on;scrollTo(0,0)}
+function closeRun(silent){if(!cur&&silent)return;cur=null;showRun(false);if(!silent)route()}
+function openAct(id,sk){const a=ACT[id];if(a.cards)return runCards(a,id,sk);
+ let keys;
+ if(a.list)keys=[...a.list];
+ else if(a.ref){const fk=Object.entries(st.fail).filter(e=>e[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,6).map(e=>e[0]);const pool=fk.length?fk:ALLK;keys=shuf(Array.from({length:a.n},(_,i)=>pool[i%pool.length]))}
+ else{keys=[];let pool=[];while(keys.length<a.n){if(!pool.length)pool=shuf(a.gens);keys.push(pool.pop())}}
+ const seen=new Set();const items=keys.map(k=>{let it;for(let t=0;t<10;t++){it=gen(k);if(!seen.has(it.q+(it.ix||'')))break}seen.add(it.q+(it.ix||''));return it});
+ cur={a,id,sk,items,i:0,sc:[]};showRun(true);renderItem()}
+function head(t,i,n){return`<div class="rhead"><button class="btn ghost" id="quit">← Salir</button><div class="rt"><b>${t}</b><span>${i} de ${n}</span></div></div><div class="bar"><i style="width:${(i-1)/n*100}%"></i></div>`}
+function renderItem(){const c=cur,it=c.items[c.i];
+ RUN.innerHTML=head(c.a.t,c.i+1,c.items.length)+`<div class="card"><p class="tag">${it.tag||''}</p><div class="q">${it.q}</div><div id="body"></div><div class="fb" id="fb" aria-live="polite"></div><div class="btns" id="nv"></div></div>`;
+ $('#quit').onclick=()=>closeRun();K[it.kind](it,$('#body'),fin)}
+function fin(score,html,extra){const c=cur,i=c.i,it=c.items[i];
+ const set=s=>{const old=c.sc[i]||0;c.sc[i]=s;st.pts+=Math.round(s*10)-Math.round(old*10)};
+ set(score);
+ if(score>=.75){st.streak++;if(st.fail[it.key])st.fail[it.key]--}else{st.streak=0;st.fail[it.key]=(st.fail[it.key]||0)+1}save();
+ const fb=$('#fb'),cls=score>=.99?'ok':score>=.5?'mid':'bad';
+ fb.className='fb '+cls;fb.innerHTML=`<h4>${pick(cls=='ok'?YES:cls=='mid'?MID:NO)}${score>0?` +${Math.round(score*10)} puntos`:''}</h4>${st.streak>1&&st.streak%5==0?`<p><b>¡Racha de ${st.streak} aciertos seguidos!</b></p>`:''}${html||''}`;
+ const nv=$('#nv');nv.innerHTML=`${extra?`<button class="btn sec" id="exb">${extra.label}</button>`:''}<button class="btn pri" id="nxb">${i+1<c.items.length?'Siguiente':'Ver resultado'}</button>`;
+ if(extra)$('#exb').onclick=()=>{set(extra.score);st.streak++;if(st.fail[it.key])st.fail[it.key]--;save();$('#exb').remove();fb.className='fb mid';fb.insertAdjacentHTML('beforeend',`<p><b>${extra.msg}</b></p>`)};
+ $('#nxb').onclick=()=>{c.i++;c.i<c.items.length?renderItem():endRun()};$('#nxb').focus({preventScroll:true})}
+function endRun(){const c=cur,avg=c.sc.reduce((a,b)=>a+b,0)/c.items.length,n=avg>=.9?3:avg>=.7?2:avg>=.5?1:0,k=c.sk||c.id;
+ st.best[k]=Math.max(st.best[k]||0,n);st.done[k]=1;save();
+ const nota=Math.round(avg*20)/2;
+ const msg=['Toca repasar un poco más. Vuelve a las fichas y repite: ¡tú puedes!','Vas por buen camino. Repite para subir a dos estrellas.','¡Muy bien! Repasa los fallos y ve a por las tres estrellas.','¡Excelente! Este contenido lo dominas.'][n];
+ RUN.innerHTML=`<div class="card end"><div class="big3">${stars(n)||'☆☆☆'}</div><h3>${c.id=='sim'?`Nota: ${String(nota).replace('.',',')}`:Math.round(avg*100)+' %'}</h3><p>${msg}</p><div class="btns" style="justify-content:center"><button class="btn sec" id="again">Repetir</button><button class="btn pri" id="back">Volver</button></div></div>`;
+ $('#again').onclick=()=>openAct(c.id,c.sk);$('#back').onclick=()=>closeRun()}
+function runCards(a,id,sk){let q=shuf(CARDS.filter(c=>a.cards=='all'||c.tp==a.cards)).map(c=>({...c,r:0}));const n=q.length;let k=0;cur={id,sk};showRun(true);
+ const draw=()=>{if(!q.length){st.done[sk]=1;st.best[sk]=Math.max(st.best[sk]||0,3);st.pts+=5;save();RUN.innerHTML=`<div class="card end"><div class="big3">★★★</div><h3>¡Fichas repasadas!</h3><p>+5 puntos. Ahora, a practicar.</p><div class="btns" style="justify-content:center"><button class="btn pri" id="back">Volver</button></div></div>`;$('#back').onclick=()=>closeRun();return}
+  const c=q[0];RUN.innerHTML=head(a.t,Math.min(k+1,n),n)+`<button class="flip" id="fl"><span><p class="tag">${c.name}</p><h3>${c.f}</h3><p class="hint">Piensa la respuesta y toca la ficha para comprobarla</p></span></button><div class="btns" id="cb"></div>`;
+  $('#quit').onclick=()=>closeRun();
+  $('#fl').onclick=()=>{$('#fl').innerHTML=`<span><p class="tag">${c.name}</p><h3>${c.f}</h3><p class="back">${c.b}</p></span>`;$('#fl').onclick=null;$('#cb').innerHTML='<button class="btn sec" id="cr">Tengo que repasarla</button><button class="btn pri" id="ck">¡Me la sé!</button>';
+   $('#ck').onclick=()=>{q.shift();k++;draw()};$('#cr').onclick=()=>{const x=q.shift();if(x.r<1){x.r++;q.push(x)}else k++;draw()}}};
+ draw()}
+
+/* ===== tipos de ejercicio ===== */
+const K={};
+K.mc=(it,b,fin)=>{b.innerHTML=`<div class="opts${it.two?' two':''}">${it.o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join('')}</div>`;
+ b.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{const k=+x.dataset.i;b.querySelectorAll('.opt').forEach((y,j)=>{y.disabled=true;if(j===it.a)y.classList.add('right');else if(j===k)y.classList.add('wrong')});fin(k===it.a?1:0,it.e)})};
+K.text=(it,b,fin)=>{let tries=0;b.innerHTML=`<div class="tin"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tu respuesta" placeholder="Escribe aquí"><button class="btn pri" id="tc">Comprobar</button></div><p class="hint" id="th"></p>`;
+ const inp=$('#ti');const chk=()=>{const v=inp.value.trim();if(!v){$('#th').textContent='Escribe tu respuesta.';return}
+  const nv=N(v).replace(/ /g,''),ok=it.acc.some(x=>N(x).replace(/ /g,'')===nv);
+  if(ok){const exact=it.acc.some(x=>x.toLowerCase()===v.toLowerCase().replace(/\s+/g,' '));inp.disabled=true;$('#tc').remove();$('#th').textContent='';fin(tries?.5:1,(exact?'':`<p>Ojo con las tildes: se escribe <b>${it.acc.find(x=>N(x).replace(/ /g,'')===nv)}</b>.</p>`)+(it.e||''))}
+  else if(!tries){tries++;$('#th').innerHTML='Todavía no. '+(it.h||'Revísalo e inténtalo otra vez.');inp.select()}
+  else{inp.disabled=true;$('#tc').remove();$('#th').textContent='';fin(0,`<p>La respuesta es <b>${it.acc.slice(0,2).join('</b> o <b>')}</b>.</p>${it.e||''}`)}};
+ $('#tc').onclick=chk;inp.onkeydown=e=>{if(e.key=='Enter')chk()}};
+K.hunt=(it,b,fin)=>{const C=[];let h='';
+ for(const t of it.s.split(new RegExp('(['+LET+']+)'))){if(t&&PAIR[N(t)]&&new RegExp('^['+LET+']+$').test(t)){const i=C.length;C.push({w:t,on:/[áéíóú]/i.test(t),cur:false,p:noAc(t)});h+=`<button class="tk" data-i="${i}">${noAc(t)}</button>`}else h+=esc(t)}
+ b.innerHTML=`<p class="hint">Toca una palabra para ponerle o quitarle la tilde.</p><p class="sent">${h}</p><button class="btn pri" id="hc">Comprobar</button>`;
+ b.querySelectorAll('.tk').forEach(x=>x.onclick=()=>{const c=C[+x.dataset.i];c.cur=!c.cur;x.textContent=c.cur?acOn(c.p):c.p;x.classList.toggle('on',c.cur)});
+ $('#hc').onclick=()=>{let good=0;const errs=[];b.querySelectorAll('.tk').forEach(x=>{const c=C[+x.dataset.i];x.disabled=true;x.classList.remove('on');if(c.cur===c.on){good++;if(c.on)x.classList.add('right')}else{x.classList.add('wrong');x.textContent=c.w;errs.push(c.w.toLowerCase())}});$('#hc').remove();
+  fin(errs.length?Math.max(0,good/C.length-.25):1,errs.length?`<p>Así queda bien escrita: <i>${esc(it.s)}</i></p><ul>${[...new Set(errs)].map(w=>`<li>${EXPL[w]||''}</li>`).join('')}</ul>`:'<p>Todos los monosílabos están perfectos.</p>')}};
+K.find=(it,b,fin)=>{b.innerHTML=`<p class="sent">${it.T.map((t,i)=>t.w?`<button class="tk" data-i="${i}">${t.w}</button>`:esc(t.t)).join('')}</p><button class="btn pri" id="fc">Comprobar</button>`;
+ const sel=new Set();b.querySelectorAll('.tk').forEach(x=>x.onclick=()=>{const i=+x.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);x.classList.toggle('on')});
+ $('#fc').onclick=()=>{const tg=it.T.map((t,i)=>it.isT(t)?i:-1).filter(i=>i>=0);let tp=0,fp=0;b.querySelectorAll('.tk').forEach(x=>{const i=+x.dataset.i,isT=tg.includes(i);x.disabled=true;x.classList.remove('on');if(isT&&sel.has(i)){tp++;x.classList.add('right')}else if(isT)x.classList.add('miss');else if(sel.has(i)){fp++;x.classList.add('wrong')}});$('#fc').remove();
+  fin(tp==tg.length&&!fp?1:Math.max(0,(tp-fp)/tg.length)*.6,`<ul>${tg.map(i=>`<li>${line(it.T[i].w,it.T[i].c)}</li>`).join('')}</ul>`)}};
+K.morph=(it,b,fin)=>{const S=steps(it.c);let k=0,good=0;const dn=[];const sent=it.T.map((t,i)=>t.w?(i===it.ix?`<mark>${t.w}</mark>`:t.w):esc(t.t)).join('');
+ const draw=()=>{b.innerHTML=`<p class="sent">${sent}</p><div class="chosen">${dn.map(d=>`<span class="pill ${d.ok?'ok':'no'}">${d.ok?'✓':'✗'} ${d.v}${d.ok?'':' → '+d.a}</span>`).join('')}</div>${k<S.length?`<p class="lab">${S[k].l}</p><div class="chips">${S[k].o.map(o=>`<button class="chip2">${o}</button>`).join('')}</div>`:''}`;
+  b.querySelectorAll('.chip2').forEach(x=>x.onclick=()=>{const v=x.textContent,ok=v===S[k].a;if(ok)good++;dn.push({v,ok,a:S[k].a});k++;draw();if(k>=S.length)fin(good/S.length,`<p class="model">${line(it.T[it.ix].w,it.c)}</p>`)})};
+ draw()};
+K.def=(it,b,fin)=>{const d=it.d;b.innerHTML=`<textarea id="dt" rows="4" aria-label="Tu definición" placeholder="Escríbelo con tus palabras"></textarea><button class="btn pri" id="dc">Comprobar</button><p class="hint" id="dh"></p>`;
+ $('#dc').onclick=()=>{const v=$('#dt').value;if(v.trim().length<6){$('#dh').textContent='Escribe un poco más.';return}const nv=' '+N(v)+' ';const res=d.ideas.map(([l,ks])=>[l,ks.some(k=>nv.includes(N(k)))]);const f=res.filter(r=>r[1]).length,tot=res.length;
+  $('#dt').disabled=true;$('#dc').remove();$('#dh').textContent='';
+  const sc=f==tot?1:f>=d.need?.75:f>0?.25:0;
+  fin(sc,`<ul class="ideas">${res.map(([l,o])=>`<li class="${o?'y':'n'}">${o?'✓':'✗'} ${l}</li>`).join('')}</ul>${sc==.75?'<p>Tu respuesta vale. Para que quede perfecta, añade lo marcado con ✗.</p>':''}<p class="model"><b>Definición del libro:</b> ${d.def}</p>`,sc<.75?{label:'Lo he dicho con otras palabras',score:.75,msg:'De acuerdo, cuenta como válida. Compárala con la del libro para recordarla mejor.'}:null)}};
+K.puz=(it,b,fin)=>{const P=it.d.parts;let pool=shuf(P.map((_,i)=>i));if(P.length>1&&pool.every((x,i)=>x===i))pool.reverse();const ans=[];let tries=0,marks=false;
+ const draw=()=>{b.innerHTML=`<div class="slot">${ans.length?ans.map((i,j)=>`<button class="pc${marks&&P[i]!==P[j]?' wrong':''}" data-j="${j}">${P[i]}</button>`).join(''):'<span class="hint">Toca los trozos en orden</span>'}</div><div class="pool">${pool.map((i,j)=>`<button class="pc" data-j="${j}">${P[i]}</button>`).join('')}</div>${pool.length?'':'<button class="btn pri" id="pcb">Comprobar</button>'}`;
+  b.querySelectorAll('.pool .pc').forEach(x=>x.onclick=()=>{marks=false;ans.push(pool.splice(+x.dataset.j,1)[0]);draw()});
+  b.querySelectorAll('.slot .pc').forEach(x=>x.onclick=()=>{marks=false;pool.push(ans.splice(+x.dataset.j,1)[0]);draw()});
+  const c=$('#pcb');if(c)c.onclick=()=>{const ok=ans.every((x,i)=>P[x]===P[i]);
+   if(ok){b.innerHTML=`<div class="slot">${P.map(t=>`<span class="pc right">${t}</span>`).join('')}</div>`;fin(tries?.5:1,'')}
+   else if(!tries){tries++;marks=true;draw();b.insertAdjacentHTML('beforeend','<p class="hint">Los trozos en rojo no están en su sitio. Tócalos para devolverlos y vuelve a intentarlo.</p>')}
+   else{b.innerHTML=`<div class="slot">${P.map(t=>`<span class="pc right">${t}</span>`).join('')}</div>`;fin(0,`<p class="model">${it.d.def}</p>`)}}};
+ draw()};
+
+const rs=$('#reset');rs.onclick=()=>{if(rs.dataset.c){Object.assign(st,{pts:0,streak:0,done:{},best:{},fail:{},day:0});save();delete rs.dataset.c;rs.textContent='Reiniciar progreso';route()}else{rs.dataset.c=1;rs.textContent='¿Seguro? Pulsa otra vez'}};
+if(!location.hash){const f=DAYS.findIndex((d,i)=>d.s.some((_,j)=>!st.done[`d${i}-${j}`]));if(f>=0)st.day=f}
+route();
+window.__T={G,gen,ordW,card,steps,line,SENT,DEF,ACT,DAYS};
+}
+</script>
+<a href="../../index.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f5f4a;color:#fff;font:800 15px Nunito,system-ui,sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">← Biblioteca</a>
+</body>
+</html>
