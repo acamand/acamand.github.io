@@ -43,7 +43,7 @@ Si la asignatura no existe, copia un bloque de asignatura completo con su `nombr
 Para que una actividad tenga el botón «← Biblioteca», pega esta línea justo antes de `</body>` en su archivo:
 
 ```html
-<a href="../../index.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f5f4a;color:#fff;font:800 15px Nunito,system-ui,sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">← Biblioteca</a>
+<a href="../../index.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#ffcd03;color:#1b1b1b;font:900 15px Nunito,system-ui,sans-serif;padding:10px 16px;border:3px solid #1b1b1b;border-radius:6px;text-decoration:none;box-shadow:0 4px 0 #1b1b1b,0 4px 12px rgba(0,0,0,.25)">← Biblioteca</a>
 ```
 
 ## Progreso
