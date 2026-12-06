@@ -15,7 +15,9 @@
    PICTURE: transportador interactivo que mide un ángulo y su complementario y suplementario
    COLOUR and TYPE: azul cobalto dominante, rosa y amarillo de los ángulos del libro; Baloo 2 + Nunito
    LAYOUT: cabecera con puntos, transportador, pestañas por apartado, "Recuerda" junto a ejercicios */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#12141c);--ink:light-dark(#15172b,#eef0fa);--mute:light-dark(#555a78,#a9afc8);--soft:light-dark(#f1f3ff,#1a1e2d);--line:light-dark(#d6dbf3,#2d3350);--blue:light-dark(#2f4ae0,#8394ff);--head:light-dark(#2f4ae0,#1f2a7a);--pink:light-dark(#e2468a,#ff86b9);--orange:light-dark(#e07a10,#ffab4a);--yel:#ffd23f;--ok:light-dark(#16804a,#53d08f);--bad:light-dark(#c62f37,#ff7f86);--card:light-dark(#fff,#191c28)}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15172b;--mute:#555a78;--soft:#f1f3ff;--line:#d6dbf3;--blue:#2f4ae0;--head:#2f4ae0;--pink:#e2468a;--orange:#e07a10;--yel:#ffd23f;--ok:#16804a;--bad:#c62f37;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12141c;--ink:#eef0fa;--mute:#a9afc8;--soft:#1a1e2d;--line:#2d3350;--blue:#8394ff;--head:#1f2a7a;--pink:#ff86b9;--orange:#ffab4a;--ok:#53d08f;--bad:#ff7f86;--card:#191c28}}
+:root[data-theme=dark]{--bg:#12141c;--ink:#eef0fa;--mute:#a9afc8;--soft:#1a1e2d;--line:#2d3350;--blue:#8394ff;--head:#1f2a7a;--pink:#ff86b9;--orange:#ffab4a;--ok:#53d08f;--bad:#ff7f86;--card:#191c28}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -87,8 +89,8 @@ h2{font-size:clamp(30px,5vw,42px)}
 .ans.opt{flex-direction:column}
 .opt{min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px Nunito,sans-serif;text-align:left;cursor:pointer}
 .opt:hover:not(:disabled){border-color:var(--blue)}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
-.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt.right{border-color:var(--ok);background:rgba(22,128,74,0.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(198,47,55,0.12)}
 .opt:disabled{cursor:default;color:var(--ink)}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{min-height:48px;padding:0 20px;border-radius:14px;border:0;font:800 17px Nunito,sans-serif;cursor:pointer}
@@ -96,9 +98,9 @@ h2{font-size:clamp(30px,5vw,42px)}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .fb{margin-top:14px;border-radius:14px}
 .fb.ok,.fb.bad,.fb.warn{padding:12px 16px}
-.fb.ok{background:color-mix(in srgb,var(--ok) 13%,transparent)}.fb.ok h4{color:var(--ok)}
-.fb.bad{background:color-mix(in srgb,var(--bad) 11%,transparent)}.fb.bad h4{color:var(--bad)}
-.fb.warn{background:color-mix(in srgb,var(--yel) 28%,transparent)}
+.fb.ok{background:rgba(22,128,74,0.13)}.fb.ok h4{color:var(--ok)}
+.fb.bad{background:rgba(198,47,55,0.11)}.fb.bad h4{color:var(--bad)}
+.fb.warn{background:rgba(255,210,63,0.28)}
 .fb h4{font-size:22px;margin-bottom:4px}.fb ol{margin:6px 0 0;padding-left:22px}.fb summary{cursor:pointer;font-weight:800;min-height:32px}
 .fb.ok h4{animation:pop .45s ease-out}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}

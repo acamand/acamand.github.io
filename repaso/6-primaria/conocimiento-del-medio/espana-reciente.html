@@ -16,9 +16,11 @@
    COLOUR and TYPE: blanco, rojo del titular del libro, un color por etapa; Archivo Black + Nunito.
    LAYOUT: línea del tiempo arriba, pestañas debajo, una columna tranquila. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#15161a);--ink:light-dark(#1c1c22,#f1f1f3);--soft:light-dark(#f4f2ee,#22242a);--line:light-dark(#dedad2,#363944);--muted:light-dark(#5d5d66,#a9abb5);
---red:light-dark(#c3261c,#ff6a5c);--ok:light-dark(#1d7a3a,#5fd28a);--bad:light-dark(#b3261e,#ff8a80);
+--bg:#ffffff;--ink:#1c1c22;--soft:#f4f2ee;--line:#dedad2;--muted:#5d5d66;
+--red:#c3261c;--ok:#1d7a3a;--bad:#b3261e;
 --e1:#c3261c;--e2:#d9822b;--e3:#5a5a60;--e4:#4a4a8c;--e5:#1f7a8c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15161a;--ink:#f1f1f3;--soft:#22242a;--line:#363944;--muted:#a9abb5;--red:#ff6a5c;--ok:#5fd28a;--bad:#ff8a80}}
+:root[data-theme=dark]{--bg:#15161a;--ink:#f1f1f3;--soft:#22242a;--line:#363944;--muted:#a9abb5;--red:#ff6a5c;--ok:#5fd28a;--bad:#ff8a80}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -54,8 +56,8 @@ section[hidden]{display:none}
 .count{color:var(--muted);font-weight:800;margin-left:auto}
 .q{font-size:21px;font-weight:800;margin:6px 0 14px}
 .opt{display:block;width:100%;text-align:left;font:600 17px Nunito,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;cursor:pointer;min-height:48px}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
-.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.opt.right{border-color:var(--ok);background:rgba(29,122,58,0.14)}
+.opt.wrong{border-color:var(--bad);background:rgba(179,38,30,0.14)}
 .fb{font-weight:600;margin:6px 0}
 .bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 16px}.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
 .score{font:400 clamp(40px,9vw,64px)/1 "Archivo Black",sans-serif;color:var(--red)}
