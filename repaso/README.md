@@ -6,6 +6,8 @@ Web familiar con actividades interactivas de repaso, ordenadas por curso y asign
 
 ```
 index.html          Portada (no hace falta tocarla)
+manifest.webmanifest  Datos para instalarla en la pantalla de inicio
+icons/              Logo de bloques (pantalla de inicio y pestaña)
 catalogo.js         Lista de actividades: es lo único que se edita
 6-primaria/
   matematicas/      angulos.html
@@ -46,6 +48,13 @@ Para que una actividad tenga el botón «← Biblioteca», pega esta línea just
 ```html
 <a href="../../index.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#000;color:#fff;font:800 15px Figtree,Helvetica Neue,Arial,sans-serif;padding:12px 18px;border-radius:4px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">← Biblioteca</a>
 ```
+
+## Icono en la pantalla de inicio
+
+- iPhone o iPad (Safari): botón Compartir → **Añadir a pantalla de inicio**.
+- Android (Chrome): menú ⋮ → **Añadir a pantalla de inicio** o **Instalar aplicación**.
+
+Aparece con el logo de los bloques y el nombre «Repaso».
 
 ## Progreso
 

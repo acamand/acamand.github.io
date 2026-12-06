@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Biblioteca de repaso</title>
+<link rel="icon" type="image/svg+xml" href="icons/icono.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffcf00">
+<meta name="apple-mobile-web-app-title" content="Repaso">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +31,7 @@ a{color:inherit}
 .top{background:var(--yellow);position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 .top .wrap{display:flex;align-items:center;gap:clamp(12px,3vw,32px);min-height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.logo svg{width:44px;height:44px;flex:none}
+.logo img{width:44px;height:44px;flex:none;border-radius:10px;box-shadow:0 0 0 2px #000}
 .logo span{font-weight:900;font-size:20px;line-height:1;letter-spacing:-.02em}
 .logo small{display:block;font-size:12px;font-weight:700;letter-spacing:0}
 .nav{display:flex;gap:4px;flex:1}
@@ -94,10 +102,10 @@ footer .legal{border-top:1px solid #333;margin-top:28px;padding-top:16px;color:#
 </style>
 </head>
 <body>
-<div class="util"><div class="wrap"><span>Biblioteca familiar de repaso</span><a href="#ayuda">Cómo añadir actividades</a></div></div>
+<div class="util"><div class="wrap"><span>Biblioteca familiar de repaso</span><a href="#aviso">Uso familiar y sin ánimo de lucro</a></div></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="./" aria-label="Biblioteca de repaso, inicio">
-    <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#000"/><rect x="9" y="25" width="26" height="10" rx="2" fill="#ffcf00"/><rect x="12" y="21" width="6" height="4" rx="1" fill="#ffcf00"/><rect x="26" y="21" width="6" height="4" rx="1" fill="#ffcf00"/><rect x="15" y="12" width="14" height="9" rx="2" fill="#fff"/><rect x="18" y="9" width="8" height="3" rx="1" fill="#fff"/></svg>
+    <img src="icons/icono.svg" alt="" width="44" height="44">
     <span>Repaso<small>Biblioteca</small></span>
   </a>
   <nav class="nav" id="cursos" aria-label="Cursos"></nav>
@@ -137,13 +145,13 @@ footer .legal{border-top:1px solid #333;margin-top:28px;padding-top:16px;color:#
 
   <div id="todas"></div>
 </main>
-<footer id="ayuda"><div class="wrap">
+<footer id="aviso"><div class="wrap">
   <div class="cols">
     <div><h4>Biblioteca de repaso</h4><p>Actividades interactivas para repasar en casa, de viaje o en vacaciones.</p></div>
-    <div><h4>Tu progreso</h4><p>Cada actividad guarda los puntos en el navegador del dispositivo en que se usa.</p></div>
-    <div><h4>Añadir actividades</h4><ul><li>Guarda el archivo en <code>repaso/curso/asignatura/</code>.</li><li>Añade su ficha en <code>catalogo.js</code>.</li></ul></div>
+    <div><h4>Tu progreso</h4><p>Cada actividad guarda los puntos solo en el navegador del dispositivo en que se usa.</p></div>
+    <div><h4>Uso familiar</h4><p>Web familiar, educativa y sin ánimo de lucro. No tiene publicidad, no vende nada y no recoge datos de nadie.</p></div>
   </div>
-  <p class="legal">Proyecto familiar sin relación con ninguna marca de juguetes. Diseño, textos e ilustraciones propios.</p>
+  <p class="legal">Textos, ejercicios e ilustraciones de elaboración propia, que resumen contenidos del currículo escolar con fines de estudio. No reproducen libros de texto ni pertenecen a ninguna editorial, centro educativo o marca de juguetes. Si alguien considera que algún contenido le afecta, lo retiraremos.</p>
 </div></footer>
 <script src="catalogo.js"></script>
 <script>
