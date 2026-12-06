@@ -49,6 +49,10 @@ Para que una actividad tenga el botón «← Biblioteca», pega esta línea just
 <a href="../../index.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#000;color:#fff;font:800 15px Figtree,Helvetica Neue,Arial,sans-serif;padding:12px 18px;border-radius:4px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">← Biblioteca</a>
 ```
 
+## Copia fija en la portada
+
+`index.html` lleva escrita una copia de la lista de 6.º de Primaria, para que la portada nunca salga vacía aunque falle el código del navegador. Al añadir actividades nuevas conviene regenerarla (Claude lo hace al actualizar la biblioteca). Si algo falla, aparece un aviso rojo arriba con el error.
+
 ## Icono en la pantalla de inicio
 
 - iPhone o iPad (Safari): botón Compartir → **Añadir a pantalla de inicio**.
