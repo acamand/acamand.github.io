@@ -78,6 +78,19 @@ window.CATALOGO = {
               fecha: "2026-12-04"
             }
           ]
+        },
+        {
+          nombre: "Historia",
+          color: "#a8321f",
+          actividades: [
+            {
+              titulo: "Al-Ándalus y los reinos cristianos",
+              tema: "Tema 3 · Al-Ándalus y los reinos cristianos peninsulares",
+              descripcion: "Teoría en píldoras, V/F con corrección, fechas, esquemas, definiciones, desarrollo, alemán, simulacro de examen y repaso de 5 minutos.",
+              archivo: "2-eso/historia/tema-3-al-andalus.html",
+              fecha: "2026-12-08"
+            }
+          ]
         }
       ]
     }
