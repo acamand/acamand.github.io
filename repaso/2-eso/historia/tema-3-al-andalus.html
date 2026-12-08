@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Al-Ándalus y los reinos cristianos · Historia T3</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/icono.svg">
+<link rel="apple-touch-icon" href="../../icons/icono-180.png">
+<meta name="theme-color" content="#7a1f17">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: compañero de estudio cercano, directo, sin rollo, para 2.º de ESO
+   IDEA: completar la arquería de la mezquita de Córdoba: cada acierto enciende dovelas rojas y blancas
+   COLOUR and TYPE: rojo almagra y crema de las dovelas, verde de azulejo, oro del mihrab; Fraunces + Nunito
+   LAYOUT: cabecera con el arco de progreso, pestañas fijas, una actividad por pestaña, simulacro tipo examen */
+:root{color-scheme:light dark;--bg:#fffaf1;--ink:#24170f;--mute:#6b5a4c;--soft:#f6ead5;--line:#e6d3b3;--card:#fff;--red:#a8321f;--redd:#7a1f17;--cream:#f4e2bd;--green:#1d6b57;--gold:#c98a12;--ok:#1d7a3a;--bad:#c0322b;--warn:#a86700;--blue:#2257a6}
+@media (prefers-color-scheme:dark){:root{--bg:#17110d;--ink:#f6ebdc;--mute:#c2ad98;--soft:#241a13;--line:#3b2c20;--card:#1e1610;--red:#e0664f;--cream:#5a4630;--green:#4fc4a4;--gold:#f0b445;--ok:#5ad37f;--bad:#ff7d73;--warn:#f0b445;--blue:#8fb4ff}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;padding-bottom:70px}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:var(--redd);color:#fff;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 22px,transparent 22px 44px)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-top:18px;padding-bottom:14px}
+header .kick{margin:0 0 4px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;opacity:.85}
+header h1{font-size:clamp(28px,5.4vw,46px)}
+header .sub{margin:6px 0 0;opacity:.92;max-width:34em}
+header .wrap>div:first-child{flex:1 1 420px}
+.archbox{display:flex;align-items:center;gap:14px}
+@media(max-width:560px){header .sub{display:none}.archbox svg{width:86px}header .wrap{padding-top:12px}}
+.archbox svg{width:132px;height:auto;flex:none}
+.stats{display:flex;flex-direction:column;gap:6px}
+.st{background:rgba(255,255,255,.14);border-radius:12px;padding:4px 12px;line-height:1.25;min-width:120px}
+.st b{font:800 20px Fraunces,Georgia,serif}.st small{display:block;font-size:12px;opacity:.9}
+nav{position:-webkit-sticky;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1100px;margin:0 auto;padding:7px max(4vw,14px);overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav a{flex:none;padding:0 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:800;font-size:15px;min-height:42px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+nav a.on{background:var(--red);color:#fff}
+nav a .n{background:var(--bad);color:#fff;border-radius:9px;font-size:11px;padding:0 6px;line-height:18px}
+main{padding:22px 0 30px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
+.sec-h h2{font-size:clamp(26px,4.4vw,36px)}
+.sec-h p{margin:4px 0 0;color:var(--mute);max-width:40em}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:800;cursor:pointer;text-decoration:none;touch-action:manipulation}
+.btn.alt{background:transparent;color:var(--red)}
+.btn.g{background:var(--green);border-color:var(--green)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:15px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--mute)}
+.pill.r{background:var(--red);color:#fff}.pill.g{background:var(--green);color:#fff}.pill.y{background:var(--gold);color:#24170f}
+.mute{color:var(--mute)}
+.fb{border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:600}
+.fb.ok{background:rgba(29,122,58,.12);border:2px solid var(--ok)}
+.fb.bad{background:rgba(192,50,43,.1);border:2px solid var(--bad)}
+.fb.warn{background:rgba(201,138,18,.13);border:2px solid var(--gold)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+textarea,input[type=text],input[type=number]{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+textarea:focus,input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.keys{list-style:none;margin:8px 0 0;padding:0}
+.keys li{margin:4px 0}
+.keys label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 8px;border-radius:10px;background:var(--soft)}
+.keys input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
+.model{background:var(--soft);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;margin-top:10px}
+/* teoría */
+.th{border-left:6px solid var(--red)}
+.th.star{border-left-color:var(--gold)}
+.th h3{font-size:21px;margin-bottom:6px}
+.th ul{margin:0;padding-left:20px}.th li{margin:6px 0}
+/* tarjetas */
+.flip{perspective:1200px;max-width:560px;margin:0 auto}
+.fc{position:relative;height:250px;transition:transform .5s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;cursor:pointer}
+.fc.on{transform:rotateY(180deg)}
+.fc>div{position:absolute;top:0;left:0;right:0;bottom:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;border:3px solid var(--line)}
+.fc .fr{background:var(--card);background-image:linear-gradient(135deg,var(--soft) 25%,transparent 25%,transparent 50%,var(--soft) 50%,var(--soft) 75%,transparent 75%);background-size:28px 28px}
+.fc .fr b{font:800 clamp(28px,6vw,40px)/1.1 Fraunces,Georgia,serif;background:var(--card);padding:6px 14px;border-radius:12px}
+.fc .bk{background:var(--card);transform:rotateY(180deg);font-size:19px;font-weight:600}
+.fc .bk i{display:block;margin-top:10px;color:var(--green);font-style:normal;font-weight:800}
+.meter{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:6px 0 12px}.meter i{display:block;height:100%;background:var(--green);transition:width .4s}
+/* V/F */
+.vf{font-size:19px;font-weight:600}
+.vf .w{display:inline;cursor:default;border-radius:6px;padding:0 1px}
+.vf.pick .w{cursor:pointer;background:var(--soft);box-shadow:0 0 0 1px var(--line);margin:0 1px;line-height:1.9}
+.vf .w.hit{background:var(--ok);color:#fff}
+.vf .w.miss{background:var(--bad);color:#fff}
+.vf .w.err{text-decoration:underline wavy var(--bad)}
+.vfb{display:flex;gap:8px;margin-top:10px}
+.vfb .btn{min-width:110px}
+/* drag */
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:10px;background:var(--cream);color:var(--ink);border:2px solid rgba(0,0,0,.12);font-weight:700;font-size:15px;line-height:1.25;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;margin:3px}
+.chip.sel{outline:3px solid var(--blue);outline-offset:2px}
+.chip.ok{background:var(--ok);color:#fff}
+.chip.bad{background:var(--bad);color:#fff}
+.chip.ghost{position:fixed;z-index:999;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.3);transform:rotate(-2deg)}
+.chip.dragging{opacity:.35}
+.pool{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:6px;margin-bottom:14px;background:var(--soft)}
+.llave{display:flex;align-items:stretch;gap:8px}
+.llave .root{flex:none;width:clamp(110px,22vw,200px);display:flex;align-items:center;font:800 18px/1.2 Fraunces,Georgia,serif;color:var(--red)}
+.llave .brace{flex:none;width:18px;border:4px solid var(--red);border-right:none;border-radius:18px 0 0 18px}
+.llave .brs{flex:1;display:flex;flex-direction:column;gap:8px}
+.br{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px;align-items:stretch}
+.br .lb{font-weight:800;display:flex;align-items:center;padding:6px 10px;background:var(--soft);border-radius:10px;font-size:15px}
+.zone{min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:3px;transition:background .2s}
+.zone.over{background:rgba(201,138,18,.18);border-color:var(--gold)}
+.zone.done{border-style:solid;border-color:var(--ok)}
+@media(max-width:640px){.llave{flex-direction:column}.llave .brace{display:none}.llave .root{width:auto}.br{grid-template-columns:minmax(0,1fr)}}
+/* esquema modelo */
+.tree{font-size:15px}
+.tree .t0{font:800 17px Fraunces,Georgia,serif;color:var(--red);margin-bottom:6px}
+.tree .t1{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 10px;padding:6px 0;border-top:1px solid var(--line)}
+.tree .t1 b{color:var(--green)}
+.tree ul{margin:0;padding-left:18px}
+@media(max-width:560px){.tree .t1{grid-template-columns:minmax(0,1fr)}}
+/* línea del tiempo */
+.tline{position:relative;margin:6px 0 0 8px;padding-left:22px;border-left:4px solid var(--line)}
+.tline .ev{position:relative;margin:0 0 10px;padding:6px 12px;border-radius:10px;background:var(--card);border:2px solid var(--line)}
+.tline .ev::before{content:"";position:absolute;left:-33px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--c,var(--red));border:3px solid var(--bg)}
+.tline .ev b{font:800 18px Fraunces,Georgia,serif;color:var(--c,var(--red));margin-right:8px}
+.tline .era{margin:14px 0 8px -26px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.ord{list-style:none;margin:0;padding:0}
+.ord li{display:grid;grid-template-columns:auto minmax(0,1fr) 92px auto;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 8px;margin-bottom:8px;touch-action:none}
+.ord li.drag{opacity:.4}
+.ord .hd{cursor:grab;font-size:22px;color:var(--mute);padding:0 4px;user-select:none;-webkit-user-select:none}
+.ord .ar{display:flex;flex-direction:column;gap:2px}
+.ord .ar button{border:none;background:var(--soft);border-radius:6px;width:34px;height:24px;cursor:pointer;font-weight:800}
+.ord li.ok{border-color:var(--ok)}.ord li.bad{border-color:var(--bad)}
+.ord input{padding:6px 8px;text-align:center}
+/* parejas */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.pairs .col{display:flex;flex-direction:column;gap:8px}
+.pb{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;min-height:48px;font-weight:700;cursor:pointer;text-align:left;font-size:15px;line-height:1.3}
+.pb.sel{border-color:var(--blue);background:rgba(34,87,166,.1)}
+.pb.done{border-color:var(--ok);background:rgba(29,122,58,.12);cursor:default;opacity:.75}
+.pb.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* quiz rápido */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:50px;font-weight:700;cursor:pointer;text-align:left}
+.opt.ok{border-color:var(--ok);background:rgba(29,122,58,.14)}.opt.bad{border-color:var(--bad);background:rgba(192,50,43,.12)}
+.timer{font:800 34px Fraunces,Georgia,serif;color:var(--red)}
+.big{font:800 clamp(40px,8vw,64px)/1 Fraunces,Georgia,serif;color:var(--red)}
+/* examen */
+.exam{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:22px clamp(14px,3vw,34px);box-shadow:0 2px 0 var(--line)}
+.exam h3{font-size:20px;margin:22px 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.exam h3 .pt{font:800 14px Nunito,sans-serif;color:var(--mute)}
+.exam .q{margin:10px 0}
+.exam .lbl{font-weight:800}
+.grade{position:-webkit-sticky;position:sticky;bottom:64px;z-index:10;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.grade b{font:800 28px Fraunces,Georgia,serif}
+.day{border-left:6px solid var(--line)}
+.day.today{border-left-color:var(--gold);background:var(--soft)}
+.day h3{font-size:19px}
+.day ol{margin:6px 0 0;padding-left:20px}
+.hint{font-size:14px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;font-weight:800;border-radius:999px;padding:8px 18px;opacity:0;transition:all .3s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{margin-top:24px;font-size:14px;color:var(--mute)}
+.de{font-style:italic}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px;background:#fee;font-weight:800">Esta actividad necesita JavaScript. Actívalo en el navegador para usarla.</p></noscript>
+<header><div class="wrap">
+ <div><p class="kick">Historia · 2.º ESO · Tema 3</p><h1>Al-Ándalus y los reinos cristianos</h1><p class="sub">Cada acierto pone una dovela en el arco. Complétalo antes del examen del viernes.</p></div>
+ <div class="archbox"><svg id="arch" viewBox="0 0 140 150" role="img" aria-label="Arco de progreso"></svg>
+  <div class="stats"><div class="st"><b id="sPts">0</b> puntos<small id="sLv"></small></div><div class="st"><b id="sWr">0</b> para repasar<small>preguntas falladas</small></div></div></div>
+</div></header>
+<nav><div class="scroll" id="nav"></div></nav>
+<main><div class="wrap" id="app"></div></main>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ================= DATOS DEL TEMA 3 ================= */
+var SECS=[
+ ["3.1","La conquista y la evolución de al-Ándalus"],
+ ["3.2","Organización política y economía"],
+ ["3.3","Sociedad y vida cotidiana"],
+ ["3.4","Cultura, educación y arte andalusí"],
+ ["3.5","Madinat Qurtuba, capital de al-Ándalus"],
+ ["3.6","Los núcleos de resistencia cristianos"],
+ ["3.7","Organización de los reinos cristianos"],
+ ["3.8","El arte prerrománico"],
+ ["3.9","El arte románico"]
+];
+
+/* Teoría en píldoras: [apartado, título, subrayado en los apuntes, puntos] */
+var TEORIA=[
+ ["3.1","La conquista musulmana (711)",1,[
+  "En <b>711</b> un pequeño ejército <b>omeya</b> cruzó el estrecho de Gibraltar al mando de <b>Tariq</b>, lugarteniente de <b>Musa</b>, el <i>amir</i> de <i>Ifriqiya</i> (norte de África).",
+  "Venían a saquear y marcharse, pero vencieron fácilmente al rey visigodo <b>Rodrigo</b> en la <b>batalla de Guadalete (711)</b> y siguieron avanzando.",
+  "<b>Conquista rápida, por tres causas:</b> 1) superioridad militar musulmana; 2) los visigodos estaban en <b>guerra civil</b>; 3) apoyo de grupos descontentos (comunidad <b>judía</b>, parte de la <b>nobleza visigoda</b>, que se rindió a cambio de conservar sus propiedades).",
+  "El avance se frenó en las <b>montañas del norte</b>: <b>Covadonga (722)</b>, con Pelayo y los astures, y al otro lado de los Pirineos, <b>Poitiers (732)</b>, donde los francos vencieron a los musulmanes.",
+  "🇩🇪 El territorio se llamó <b>al-Andalus</b>: una provincia del emirato de Ifriqiya gobernada por un <b>wali</b>, bajo la autoridad del califa omeya de <b>Damasco</b>. Capital: <b>Qurtuba (Córdoba)</b>."]],
+ ["3.1","El emirato (756-929)",1,[
+  "En <b>755</b> llegó <b>Abd ar-Rahman I al-Dahil</b>, príncipe omeya que huía de la matanza de su familia en Damasco. Venció al wali y se proclamó <b>amir en 756</b>.",
+  "Eso significa: <b>independencia política</b> del jalifa abasí de <b>Bagdad</b>, pero seguía bajo su <b>autoridad religiosa</b>.",
+  "Conflictos: los astures tomaron <b>Zamora</b>; los francos conquistaron <b>Girona y Barcelona</b> y crearon la <b>Marca Hispánica</b> (provincia fronteriza defensiva al sur de los Pirineos); y se sublevaron los <b>muladíes</b> (hispanos conversos al islam), discriminados por la minoría árabe."]],
+ ["3.1","El califato de Córdoba (929-1031) y las taifas",1,[
+  "En <b>929</b> <b>Abd ar-Rahman III al-Nasir</b> se proclamó <b>jalifa</b> o «Príncipe de los Creyentes»: máximo esplendor político y cultural.",
+  "Reorganizó el ejército, sofocó las sublevaciones y lanzó <b>razzias</b> (incursiones) contra los cristianos del norte, que tuvieron que pagar <b>tributos</b>. Córdoba fue la principal ciudad de occidente.",
+  "<b>Al-Hakam II</b> continuó el esplendor cultural. <b>Hisham II</b> delegó el gobierno en <b>al-Mansur</b>, jefe militar con razzias contra <b>Barcelona y Santiago</b>.",
+  "Tras la muerte de al-Mansur (<b>1002</b>) llegó una grave crisis. En <b>1031</b> los cordobeses destronaron al jalifa, los gobernadores se independizaron y el califato se dividió en <b>taifas</b>, pequeños reinos que duraron <b>hasta 1086</b>."]],
+ ["3.2","El gobierno y la administración",1,[
+  "<b>Emires y jalifas</b> concentraban todo el poder político: administración, política exterior, ejército y justicia. Los <b>jalifas</b>, además, tenían el <b>poder religioso</b>.",
+  "Funcionarios: el <b>hachib</b> (primer ministro: administración y finanzas) y los <b>wazirs</b>, que aconsejaban en un consejo llamado <b>maswar</b>.",
+  "Territorio dividido en <b>coras</b> (provincias: una capital y su territorio). En cada una, un <b>wali</b> (gobernador sin independencia política) y un <b>qada</b> (juez).",
+  "Ejército formado sobre todo por <b>mercenarios</b>. <b>Impuestos</b>: los musulmanes pagaban según su riqueza; los no musulmanes, una cantidad fija anual. Por eso los hispanos <b>pobres</b> se convirtieron al islam y muchos <b>ricos</b> siguieron siendo cristianos: así pagaban menos."]],
+ ["3.2","Las actividades agrarias",1,[
+  "La <b>agricultura</b> era la base de la economía. <b>Secano</b>: cereales, vid y olivo. <b>Regadío</b>: hortalizas y productos traídos de Asia: <b>caña de azúcar, arroz, cítricos, azafrán, algodón y morera</b>.",
+  "Ampliaron el regadío con <b>embalses, acequias, pozos y norias</b>. Usaron <b>abonos</b> y <b>redujeron el barbecho</b>: más producción y alimentación más variada.",
+  "<b>Ganadería</b>: corderos, caballos y gusanos de seda. <b>Pesca</b> en costas y ríos. <b>Minería</b>: hierro, cobre, plomo, oro, plata, mercurio y estaño; sal y arcilla para ladrillos."]],
+ ["3.2","Las actividades urbanas",1,[
+  "Gran desarrollo urbano. <b>Artesanía</b>: tejidos de algodón, lino, seda y brocados; cerámica, cristal, marfil, cuero y madera. Introdujeron en Europa la <b>fabricación de papel</b>.",
+  "🇩🇪 <b>Comercio</b>: monedas de oro (<b>dinar</b>) y de plata (<b>dirham</b>); se comerciaba en los <b>zocos</b>. Posición estratégica entre Europa y África. Vendían alimentos, materias primas y productos manufacturados; compraban lujo: especias de Oriente, oro, marfil y esclavos."]],
+ ["3.3","La diversidad social",0,[
+  "Convivían etnias (árabes, <i>amaziges</i>, hispanorromanos), religiones (islam, cristianismo, judaísmo) y niveles de riqueza.",
+  "<b>Jassa</b> (aristocracia): familia del jalifa y árabes conquistadores; altos cargos y grandes tierras. <b>Amma</b> (pueblo llano): campesinos, artesanos y comerciantes.",
+  "<b>Muladíes</b>: hispanorromanos convertidos al islam (la mayoría). <b>Mozárabes</b>: cristianos que mantuvieron su fe, leyes y costumbres, obligados a vivir en <b>arrabales</b> (barrios fuera de las murallas). <b>Judíos</b>: pocos pero influyentes por su poder económico. Minorías: <i>amaziges</i> y esclavos <i>mawali</i>.",
+  "Larga convivencia pacífica: los cristianos adoptaron la lengua, el vestido y costumbres árabes (circuncisión); los musulmanes adaptaron su vocabulario y bebían vino."]],
+ ["3.3","Las mujeres andalusíes",0,[
+  "La ley islámica las limitaba a hijas y esposas, pero la realidad no era uniforme.",
+  "Influían en la vida económica e intelectual; algunos <b>contratos matrimoniales</b> imponían condiciones al marido (prohibido tomar una segunda esposa).",
+  "En la corte fueron <b>consejeras, valedoras e incluso regentes</b>. El <b>sufismo</b> (misticismo islámico) les dio un espacio espiritual."]],
+ ["3.3","Ropa, fiestas y juegos",0,[
+  "🇩🇪 Los gobernantes trajeron la forma de vestir oriental y toda la sociedad la adoptó. Ropa de lana, algodón y lino; la <b>seda</b> solo para los más ricos.",
+  "🇩🇪 Fiestas: <b>Eid al-Fitr</b> (final del Ramadán) y <b>Eid al-Adha</b> (fiesta del sacrificio).",
+  "Juegos: <b>ajedrez y backgammon</b> (de Persia), carreras de caballos de raza, polo, regatas en el Guadalquivir, caza y cetrería, música y baile."]],
+ ["3.4","La cultura andalusí",0,[
+  "🇩🇪 Al-Andalus difundió en la Europa cristiana la <b>cultura clásica helenística</b>, llegada del este del imperio islámico. Máximo esplendor con <b>Abd ar-Rahman III y al-Hakam II</b>.",
+  "Córdoba en el siglo X: <b>700 mezquitas y 70 bibliotecas</b> (la mayor, más de medio millón de libros); 60.000 escritos al año.",
+  "Letras: <b>Ibn Hazm</b> (<i>El collar de la paloma</i>), el poeta <b>Ibn Zaydun</b>, el músico <b>Ziryab</b> (flequillo, mantel, espárragos). Mujeres: <b>Lubna de Córdoba</b> (poeta y matemática, biblioteca de Madinat al-Zahra), la princesa <b>Wallada</b> (salón literario), Aisha bin Ahmad y Radia.",
+  "Ciencias prácticas: navegación, astronomía (<b>Abulcasim Maslama</b>), medicina (<b>Abulcasis</b>, <i>Kitab al-Tasrif</i>). <b>Abbás ibn Firnás</b>: lupa de lectura y experimentos de vuelo."]],
+ ["3.4","La educación",0,[
+  "<b>Básica</b>: escuelas coránicas, para niños y niñas: leer, escribir, recitar el Corán, matemáticas y gramática. Aprendizaje oral.",
+  "<b>Superior</b>: en las <b>madrasas</b>, solo para una minoría privilegiada, en árabe: Corán, Historia y Filología, más Matemáticas, Astronomía, Medicina y Filosofía."]],
+ ["3.4","El arte del emirato y del califato",0,[
+  "Desde la llegada musulmana hasta las primeras taifas. Obras clave: <b>mezquita aljama de Córdoba</b> y <b>Madinat al-Zahra</b>. En Toledo: Puerta Antigua de Bisagra y mezquita de Bab al-Mardum (hoy Cristo de la Luz).",
+  "<b>Arcos de herradura</b> (herencia hispanorromana y visigoda) con <b>alfiz</b>; desde el s. X lobulados, cruzados y de herradura apuntados. Dovelas <b>blancas y rojas</b>.",
+  "<b>Capiteles reutilizados</b> hasta el s. X; luego corintios y de avispero. <b>Bóvedas</b> de todo tipo, pero <b>no cúpulas</b>; bóveda de crucería califal con <b>ocho nervios</b>."]],
+ ["3.5","Una ciudad nueva para el jalifa",1,[
+  "Al-Andalus se dividía en seis regiones. Al norte, tres <b>marcas</b> fronterizas: <b>inferior (Mérida), media (Toledo) y superior (Zaragoza)</b>. Al sur: <b>al-Gharb</b> (occidente), <b>al-Mawsat</b> (centro) y <b>al-Sharq</b> (oriente).",
+  "Las <b>coras</b> dieron nombre a ciudades de hoy: <i>Ishbiliya</i> (Sevilla), <i>al-Yazirat</i> (Algeciras), <i>Qurtuba</i> (Córdoba), <i>Istiyya</i> (Écija), <i>Yayyan</i> (Jaén), <i>Rayya</i> (Málaga), <i>Ilbira</i> (Granada), <i>Pechina</i> (Almería)…",
+  "Qurtuba superó los <b>200.000 habitantes</b> en el s. X. Tuvo <b>21 arrabales</b>, cada uno con muralla, baños, mezquita, horno y zoco. Alrededor, almunias, palacetes y cementerios (musulmanes, uno judío y uno cristiano)."]],
+ ["3.5","Las grandes obras: mezquita y ciudades palatinas",0,[
+  "<b>Mezquita aljama</b>: empezada en <b>785</b> por Abd ar-Rahman I. Ampliaciones hacia la <b>qibla</b> de <b>Abd ar-Rahman II (833)</b> y <b>al-Hakam II (961)</b>; ampliación lateral de <b>al-Mansur (987)</b>, que casi la duplicó.",
+  "Sala de oración con <b>naves</b> y <b>arquerías dobles</b> (abajo herradura, arriba semicircular) y <b>cubierta adintelada</b>. <b>Qibla</b> de doble muro, <b>macsura</b> (espacio del jalifa) con bóvedas de crucería califal y <b>mihrab</b> con mosaicos, <b>ataurique</b> (vegetal) y <b>epigrafía</b> (inscripciones). En el patio, el <b>alminar</b> y la <b>fuente</b> para las abluciones.",
+  "<b>Madinat al-Zahra</b> («ciudad resplandeciente»): mandada construir por Abd ar-Rahman III a 8 km al oeste de Córdoba como capital del califato. Muralla y <b>tres terrazas</b>: residencia del jalifa, zona administrativa y viviendas. Hoy se visita una décima parte.",
+  "🇩🇪 <b>Madinat al-Zahira</b> («ciudad floreciente»): nueva capital de <b>al-Mansur</b> al este de Córdoba, aún sin encontrar. Destruida en <b>1009</b>; Madinat al-Zahra fue destruida en la guerra civil de <b>1010-1013</b>."]],
+ ["3.6","Los núcleos de resistencia",0,[
+  "🇩🇪 Tras la conquista surgieron núcleos cristianos en la <b>cordillera Cantábrica</b> y en los <b>Pirineos</b>, que acabaron siendo estados independientes. Hubo épocas de lucha (la frontera se movía) y de convivencia pacífica."]],
+ ["3.6","El núcleo cantábrico",0,[
+  "<b>Reino de Asturias</b> (principios del s. VIII): en <b>Covadonga (722)</b> los astures de <b>Pelayo</b> se negaron a pagar impuestos. Capital en <b>Oviedo (808)</b>. Con <b>Alfonso III</b> (finales s. IX) iba de Galicia y la cabecera del Ebro hasta el <b>Duero</b>.",
+  "En <b>914</b> <b>Ordoño II</b> llevó la capital a <b>León</b>: nace el <b>reino de León</b>. El <b>condado de Castilla</b> buscó la independencia (929); pasó a Pamplona en 1030, y <b>Fernando I</b> lo hizo <b>reino de Castilla (1035)</b>. Venció a Bermudo III de León (<b>1037</b>): reino de <b>Castilla y León</b>."]],
+ ["3.6","Los núcleos pirenaicos",0,[
+  "Tres núcleos (Pamplona, Aragón y Cataluña) que luchaban contra los musulmanes al sur y los <b>francos</b> al norte.",
+  "<b>Reino de Pamplona</b> (Pirineo occidental): los vascones se liberaron tras <b>Roncesvalles (778)</b>. Esplendor con <b>Sancho III el Mayor</b> (s. XI): heredó Aragón e incorporó Castilla (1030), Sobrarbe y Ribagorza. Al morir (<b>1035</b>) lo repartió entre sus hijos: <b>Castilla, Navarra y Aragón</b>.",
+  "<b>Aragón</b> (Pirineo central): condado franco hasta <b>820</b>, luego bajo los reyes de Pamplona (925). En 1035 <b>Ramiro I</b> lo heredó como <b>reino de Aragón</b>.",
+  "<b>Condados catalanes</b> (Pirineo oriental): los francos crearon la <b>Marca Hispánica</b> (s. VIII), dividida en condados. <b>Guifredo el Velloso</b> fue su líder (<b>878</b>) y sus sucesores se independizaron de los francos en <b>988</b>."]],
+ ["3.7","Gobierno, repoblación y defensa",0,[
+  "Primero gobernaban <b>caudillos</b>; luego <b>condes y reyes</b> con cargo hereditario. Hasta el s. XI conquistaron poco: sobre todo la <b>cuenca del Duero</b>.",
+  "<b>Repoblación</b>: instalar población y cultivar la tierra conquistada. Sistema más usado: la <b>presura o aprisión</b>, ocupación libre de la tierra por campesinos, monasterios y nobles, que se hacían propietarios. Otras veces, el rey o el conde daba <b>cartas pueblas</b>: normas, reparto de tierras y privilegios para los nuevos pobladores.",
+  "<b>Administración y defensa</b>: distritos en torno a <b>castillos</b>, gobernados por delegados del rey o del conde, que los defendían junto con sus habitantes. En cada distrito podía haber varios feudos."]],
+ ["3.7","Economía y sociedad cristianas",0,[
+  "Base <b>agraria</b>: ganadería en la montaña y cereal con <b>barbecho</b> en el llano. Artesanía y comercio <b>escasos</b>; ciudades pequeñas, centros religiosos (obispo) con mercado que atrajo artesanos.",
+  "Principios del s. XI: <b>Santiago</b> (peregrinaciones), <b>León</b> (sede episcopal y corte) y <b>Barcelona</b> (palacio condal).",
+  "Sociedad: muchos <b>campesinos libres</b> y propietarios, en aldeas, que se reunían en <b>concejos abiertos</b>. 🇩🇪 Un pequeño grupo poderoso: la <b>nobleza</b> (repobló grandes zonas y recibió de los reyes la administración y defensa) y los <b>abades</b> de los grandes monasterios."]],
+ ["3.8","Prerrománico asturiano y mozárabe",0,[
+  "🇩🇪 <b>Asturiano</b> (finales s. VIII-principios s. X, reino de Asturias): encargado por el rey; materiales sencillos, <b>arcos de medio punto</b> y <b>bóvedas de cañón</b>; frescos y esculturas sencillas. Iglesias: San Julián de los Prados, San Miguel de Lillo, San Salvador de Valdediós. Civil: <b>Santa María del Naranco</b> (dos pisos, bóveda de cañón, arcos fajones, columnas de fuste sogueado). Orfebrería: <b>cruces de los Ángeles y de la Victoria</b>.",
+  "<b>Mozárabe</b> (reino de León, s. X), hecho por cristianos venidos de al-Andalus: influencias andalusíes, visigodas y bizantinas. Materiales pobres, <b>arcos de herradura</b>, cubiertas de madera o bóveda de cañón. <b>San Miguel de Escalada</b> (León), San Baudelio de Berlanga (Soria), San Cipriano de San Cebrián de Mazote (Valladolid). <b>Beatos</b>: libros sobre el Apocalipsis con miniaturas."]],
+ ["3.8","El Camino de Santiago, un bulo medieval",0,[
+  "Finales del s. VI: un libro escrito en Roma decía que Santiago predicó en Hispania. No era cierto según la Biblia, pero daba <b>legitimidad a Roma</b> para evangelizar Europa occidental. Lo difundieron los monjes benedictinos; los visigodos lo veían como mentira y sacrilegio.",
+  "Tras 711 llegaron a Asturias refugiados con <b>reliquias</b>. Hacia <b>826</b> unos monjes de <b>Mérida</b> fundaron un monasterio en un cementerio antiguo y escondieron sus reliquias (supuestos huesos de María y Santiago). Un monje extranjero «descubrió» la tumba y la noticia corrió por Europa: llegan peregrinos por el <b>Camino Francés</b>; peregrinó el rey <b>Alfonso II</b>.",
+  "Consecuencias: artesanía y comercio, crecimiento de ciudades, <b>puentes, hospederías, hospitales, monasterios e iglesias</b> e intercambios culturales con Europa."]],
+ ["3.9","El arte románico",0,[
+  "Llegó del otro lado de los Pirineos: s. XI y XII (algo del XIII). Dos escuelas.",
+  "<b>Catalana</b> (finales s. XI-principios s. XII): arquitectura <b>lombarda</b>, de canteros itinerantes del norte de Italia, con <b>arquillos ciegos</b> en cornisas y torres; patrocinio del <b>abad Oliva</b> desde <b>Ripoll</b>. San Clemente y Santa María de <b>Taüll</b> (Lleida), San Pedro de Roda (Girona).",
+  "<b>Castellano-aragonesa</b>: románico francés, orden de <b>Cluny</b> y Camino de Santiago. Piedras regulares, bóvedas sobre <b>arcos fajones</b>, escultura y pintura plenamente integradas. Catedral de <b>Jaca</b>, Sangüesa, Santo Domingo de Soria, <b>San Martín de Frómista</b>, <b>San Isidoro de León</b>, colegiata de Toro. Sobre todo, la <b>catedral de Santiago</b> (iniciada en <b>1075</b>), la mayor iglesia de peregrinación. Civil: castillo de <b>Loarre</b>.",
+  "<b>Escultura</b> en capiteles y portadas: <b>maestro Esteban</b> (puerta de las Platerías) y <b>maestro Mateo</b> (Pórtico de la Gloria). 🇩🇪 <b>Pintura al fresco</b>: ábsides de Taüll y panteón real de San Isidoro de León. Códices con <b>miniaturas</b>."]]
+];
+
+/* Vocabulario: término, definición, alemán, ideas clave para autocorregir, apartado */
+var VOC=[
+ ["Al-Ándalus","Territorio de la península ibérica bajo dominio musulmán.","das al-Andalus",["península ibérica","dominio musulmán"],"3.1"],
+ ["Emirato","Territorio gobernado por un emir, políticamente independiente pero bajo la autoridad religiosa de un califa.","das Emirat",["gobernado por un emir","independiente políticamente","autoridad religiosa del califa"],"3.1"],
+ ["Califato","Territorio gobernado por un califa, con poder político y religioso.","das Kalifat",["gobernado por un califa","poder político","poder religioso"],"3.1"],
+ ["Califa o jalifa","Máximo gobernante musulmán, con poder político y religioso («Príncipe de los Creyentes»).","der Kalif",["máximo gobernante musulmán","poder político y religioso","Príncipe de los Creyentes"],"3.1"],
+ ["Amir o emir","Gobernador musulmán con poder político, sin poder religioso independiente.","der Amir",["gobernador musulmán","poder político","sin poder religioso propio"],"3.1"],
+ ["Wali o valí","Gobernador de una provincia (cora), sin independencia política.","der Wali",["gobernador de una provincia o cora","sin independencia política"],"3.2"],
+ ["Cora","Provincia del territorio de al-Ándalus (una capital y su territorio).","die Cora",["provincia","de al-Ándalus"],"3.2"],
+ ["Taifas","Pequeños reinos independientes surgidos tras la desintegración del califato de Córdoba (1031).","die Taifas",["pequeños reinos independientes","tras el fin del califato","1031"],"3.1"],
+ ["Hachib","Primer ministro del emir o califa; controlaba la administración y las finanzas.","der Hachib",["primer ministro","administración y finanzas"],"3.2"],
+ ["Visir o wazir","Consejero que asesoraba al emir o califa en el consejo (maswar).","der Wesir",["consejero","del emir o califa","en el maswar"],"3.2"],
+ ["Maswar","Consejo de gobierno del emir o califa.","der Maswar",["consejo de gobierno","del emir o califa"],"3.2"],
+ ["Qada","Juez de cada cora o provincia.","der Qada",["juez","de cada cora"],"3.2"],
+ ["Muladíes","Hispanos convertidos al islam.","die Muladíes",["hispanos","convertidos al islam"],"3.3"],
+ ["Mozárabes","Cristianos que vivían en al-Ándalus manteniendo su religión y costumbres.","die Mozaraben",["cristianos","vivían en al-Ándalus","mantenían religión y costumbres"],"3.3"],
+ ["Jassa","Nobleza andalusí: familia del califa y conquistadores árabes.","die Jassa",["nobleza o aristocracia","familia del califa","árabes conquistadores"],"3.3"],
+ ["Amma","Pueblo llano de al-Ándalus: campesinos, artesanos y comerciantes.","die Amma",["pueblo llano","campesinos, artesanos y comerciantes"],"3.3"],
+ ["Arrabal","Barrio situado fuera de las murallas de la ciudad.","das Arrabal",["barrio","fuera de las murallas"],"3.3"],
+ ["Zoco o souk","Mercado musulmán.","der Souk",["mercado","musulmán"],"3.2"],
+ ["Dinar","Moneda de oro andalusí.","der Dinar",["moneda","de oro"],"3.2"],
+ ["Dirham","Moneda de plata andalusí.","der Dirham",["moneda","de plata"],"3.2"],
+ ["Razzia","Incursión militar musulmana contra los territorios cristianos del norte.","die Razzia",["incursión o ataque","contra los cristianos del norte"],"3.1"],
+ ["Marca","Provincia o región fronteriza defensiva (como la Marca Hispánica o las marcas de al-Ándalus).","die Mark",["provincia o región","fronteriza","defensiva"],"3.5"],
+ ["Madrasa","Escuela superior islámica (universidad).","die Madrasa",["escuela superior","islámica","universidad"],"3.4"],
+ ["Mihrab","Nicho de la mezquita que indica la dirección de La Meca.","der Mihrab",["nicho","de la mezquita","dirección de La Meca"],"3.5"],
+ ["Minarete o alminar","Torre de la mezquita desde donde se llama a la oración.","das Minarett",["torre","de la mezquita","llamar a la oración"],"3.5"],
+ ["Macsura","Espacio de la mezquita reservado al califa.","die Machsura",["espacio de la mezquita","reservado al califa"],"3.5"],
+ ["Qibla","Dirección de La Meca, hacia donde se orienta la oración (y muro que la marca).","die Qibla",["dirección de La Meca","hacia donde se reza"],"3.5"],
+ ["Ataurique","Decoración islámica de motivos vegetales.","das Ataurique",["decoración islámica","motivos vegetales"],"3.5"],
+ ["Epigrafía","Decoración a base de inscripciones.","die Epigraphik",["decoración","con inscripciones"],"3.5"],
+ ["Abluciones","Limpieza ritual del cuerpo antes de la oración.","die Waschung",["limpieza ritual","antes de la oración"],"3.5"],
+ ["Repoblación","Proceso de asentar nueva población y cultivar la tierra conquistada.","die Wiederbesiedlung",["asentar nueva población","cultivar la tierra conquistada"],"3.7"],
+ ["Presura o aprisión","Sistema de repoblación: ocupación libre de tierras por campesinos, monasterios y nobles.","die Presura",["sistema de repoblación","ocupación libre de tierras","campesinos, monasterios y nobles"],"3.7"],
+ ["Cartas pueblas","Documentos que organizaban la repoblación, con normas y privilegios para los nuevos pobladores.","die Cartas Pueblas",["documentos","organizaban la repoblación","normas y privilegios"],"3.7"],
+ ["Concejo abierto","Reunión de los vecinos de una aldea para tratar los asuntos importantes.","die Dorfversammlung",["reunión de vecinos","asuntos importantes"],"3.7"],
+ ["Prerrománico","Arte anterior a la llegada del románico a la península.","die Vorromanik",["arte","anterior al románico"],"3.8"],
+ ["Románico","Estilo artístico medieval con arcos de medio punto y bóvedas de cañón, llegado de Europa.","die Romanik",["estilo medieval","arcos de medio punto y bóvedas de cañón","llegado de Europa"],"3.9"],
+ ["Arco de herradura","Arco con forma de herradura, típico del arte hispanorromano, visigodo y andalusí.","der Hufeisenbogen",["forma de herradura","hispanorromano, visigodo y andalusí"],"3.4"],
+ ["Beato","Libro medieval con comentarios al Apocalipsis, ilustrado con miniaturas.","der Beatus",["libro","comentarios al Apocalipsis","miniaturas"],"3.8"],
+ ["Camino de Santiago","Ruta de peregrinación medieval hacia Santiago de Compostela.","der Jakobsweg",["ruta de peregrinación","hacia Santiago de Compostela"],"3.8"],
+ ["Peregrinación","Viaje a un lugar sagrado por motivos religiosos.","die Pilgerfahrt",["viaje","lugar sagrado","motivos religiosos"],"3.8"],
+ ["Fresco","Pintura mural realizada sobre yeso fresco.","das Fresko",["pintura mural","sobre yeso fresco"],"3.9"]
+];
+
+/* Línea del tiempo: año (número para ordenar), etiqueta del año, hecho */
+var TL=[
+ [711,"711","Batalla de Guadalete: comienza la conquista musulmana"],
+ [722,"722","Escaramuza de Covadonga (Pelayo)"],
+ [732,"732","Batalla de Poitiers: los francos frenan a los musulmanes"],
+ [756,"756","Abd ar-Rahman I se proclama amir: empieza el emirato independiente"],
+ [778,"778","Batalla de Roncesvalles: los vascones se liberan"],
+ [785,"785","Empieza la construcción de la mezquita de Córdoba"],
+ [808,"808","Oviedo, capital del reino de Asturias"],
+ [826,"826","Monjes de Mérida esconden reliquias en Galicia (origen del Camino)"],
+ [878,"878","Guifredo el Velloso, líder de los condados catalanes"],
+ [914,"914","Ordoño II traslada la capital a León: reino de León"],
+ [929,"929","Abd ar-Rahman III se proclama jalifa: califato de Córdoba"],
+ [961,"961","Ampliación de la mezquita de al-Hakam II"],
+ [987,"987","Ampliación lateral de la mezquita de al-Mansur"],
+ [988,"988","Los condados catalanes se independizan de los francos"],
+ [1002,"1002","Muere al-Mansur: crisis del califato"],
+ [1009,"1009","Los cordobeses destruyen Madinat al-Zahira"],
+ [1031,"1031","Fin del califato de Córdoba: primeras taifas"],
+ [1035,"1035","Muere Sancho III: nacen los reinos de Castilla, Navarra y Aragón"],
+ [1037,"1037","Fernando I vence a Bermudo III: Castilla y León"],
+ [1075,"1075","Empieza la catedral románica de Santiago"],
+ [1086,"1086","Fin de las primeras taifas"]
+];
+
+/* Verdadero o falso: [frase, correcta?, corrección]. En las falsas, el trozo erróneo va entre [corchetes]. */
+var VF=[
+ ["En 711 un ejército omeya cruzó el estrecho de Gibraltar al mando de Tariq.",1],
+ ["Tariq era el lugarteniente de [Pelayo], gobernador de Ifriqiya.",0,"Tariq era el lugarteniente de Musa, el amir de Ifriqiya."],
+ ["En la batalla de Guadalete (711) el rey visigodo Rodrigo [venció a los musulmanes].",0,"En Guadalete el rey Rodrigo fue derrotado por los musulmanes."],
+ ["Una causa de la rápida conquista fue que los visigodos estaban en guerra civil.",1],
+ ["En la batalla de Poitiers (732) [los musulmanes vencieron a los francos].",0,"En Poitiers los francos vencieron a los musulmanes."],
+ ["Al principio, al-Andalus fue una provincia del emirato de Ifriqiya gobernada por un wali.",1],
+ ["Abd ar-Rahman I se proclamó amir en 756 y se independizó [religiosamente] de Bagdad.",0,"Se independizó políticamente; seguía bajo la autoridad religiosa del jalifa de Bagdad."],
+ ["Los muladíes eran hispanos conversos al islam que se sublevaron porque se sentían discriminados.",1],
+ ["En 929 [Abd ar-Rahman I] se proclamó jalifa o «Príncipe de los Creyentes».",0,"Fue Abd ar-Rahman III al-Nasir."],
+ ["Las razzias eran incursiones contra los cristianos del norte, que tenían que pagar tributos.",1],
+ ["Al-Mansur fue [un jalifa] que lanzó razzias contra Barcelona y Santiago.",0,"Al-Mansur era un jefe militar en quien Hisham II delegó el gobierno."],
+ ["En 1031 la población de Córdoba destronó al jalifa y al-Andalus se dividió en taifas.",1],
+ ["Las primeras taifas duraron hasta el año [1031].",0,"Duraron hasta 1086."],
+ ["El hachib era una especie de primer ministro que controlaba la administración y las finanzas.",1],
+ ["Los wazirs aconsejaban al jalifa en un consejo llamado [cora].",0,"El consejo se llamaba maswar. La cora era una provincia."],
+ ["Cada cora estaba gobernada por un wali [con total independencia política].",0,"El wali gobernaba sin independencia política."],
+ ["El qada era el juez de cada cora o provincia.",1],
+ ["Los musulmanes pagaban [una cantidad fija anual] de impuestos.",0,"Los musulmanes pagaban según su riqueza; los no musulmanes, una cantidad fija anual."],
+ ["Muchos hispanos pobres se convirtieron al islam para pagar menos impuestos.",1],
+ ["En los regadíos se cultivaban sobre todo [cereales, vid y olivo].",0,"Eso era el secano. En el regadío había hortalizas y productos de Asia: arroz, cítricos, caña de azúcar…"],
+ ["Los musulmanes introdujeron en la península el arroz, los cítricos, el azafrán y el algodón.",1],
+ ["Para aprovechar mejor la tierra, los musulmanes [aumentaron] el barbecho.",0,"Redujeron el barbecho y usaron abonos."],
+ ["La ganadería andalusí se centró en corderos, caballos y gusanos de seda.",1],
+ ["Los musulmanes introdujeron en Europa la fabricación del [pergamino].",0,"Introdujeron la fabricación de papel, que complementó al pergamino y al papiro."],
+ ["El dinar era una moneda de oro y el dirham, una moneda de plata.",1],
+ ["La jassa estaba formada por [campesinos, artesanos y comerciantes].",0,"Esa era la amma. La jassa era la familia del jalifa y los árabes conquistadores."],
+ ["Los mozárabes eran cristianos que vivían en al-Andalus y mantenían su religión.",1],
+ ["Los mozárabes tenían que vivir [dentro de las murallas, junto a la mezquita].",0,"Vivían en arrabales, barrios fuera de las murallas."],
+ ["Los judíos eran pocos, pero muy influyentes por su poder económico.",1],
+ ["En al-Andalus [ninguna mujer] participó en la vida política.",0,"Las mujeres de la corte fueron consejeras, valedoras e incluso regentes."],
+ ["El ajedrez y el backgammon llegaron a al-Andalus procedentes de Persia.",1],
+ ["Ziryab fue un [médico] que introdujo el mantel y el flequillo.",0,"Ziryab era músico."],
+ ["Abulcasis escribió el Kitab al-Tasrif, un tratado médico usado en Europa durante siglos.",1],
+ ["Ibn Hazm es el autor del [Kitab al-Tasrif].",0,"Ibn Hazm escribió «El collar de la paloma»."],
+ ["En las escuelas coránicas aprendían tanto niños como niñas.",1],
+ ["Las madrasas eran escuelas [básicas abiertas a todo el mundo].",0,"Eran escuelas superiores (universidades) solo para una minoría privilegiada."],
+ ["El arte andalusí del califato usó [muchas cúpulas].",0,"Usó bóvedas de todo tipo, pero no cúpulas."],
+ ["Los arcos andalusíes alternan dovelas blancas y rojas, o lisas y decoradas.",1],
+ ["La mezquita de Córdoba empezó a construirse en 785 por orden de [Abd ar-Rahman III].",0,"La empezó Abd ar-Rahman I al-Dahil."],
+ ["La ampliación lateral de al-Mansur (987) casi duplicó la mezquita de Córdoba.",1],
+ ["[El mihrab] era la torre desde la que se llamaba a la oración.",0,"Esa torre es el alminar o minarete. El mihrab es el nicho que indica la dirección de La Meca."],
+ ["Madinat al-Zahra tenía tres terrazas; en la más alta vivía el jalifa.",1],
+ ["Madinat al-Zahra fue mandada construir por [al-Mansur].",0,"La mandó construir Abd ar-Rahman III al-Nasir. Al-Mansur construyó Madinat al-Zahira."],
+ ["Las tres marcas fronterizas eran la inferior (Mérida), la media (Toledo) y la superior (Zaragoza).",1],
+ ["Ishbiliya es el nombre árabe de [Granada].",0,"Ishbiliya es Sevilla. Granada era Ilbira."],
+ ["En 914 Ordoño II trasladó la capital del reino a [Oviedo].",0,"La trasladó a León."],
+ ["Al morir en 1035, Sancho III el Mayor repartió su reino en Castilla, Navarra y Aragón.",1],
+ ["Los condados catalanes se independizaron de los francos en [878].",0,"Fue en 988. En 878 Guifredo el Velloso se convirtió en su líder."],
+ ["La presura o aprisión era la ocupación libre de la tierra por campesinos, monasterios y nobles.",1],
+ ["Las cartas pueblas las concedía [el jalifa] para repoblar.",0,"Las concedía el rey o el conde."],
+ ["A principios del siglo XI, las ciudades cristianas más importantes eran Santiago, León y Barcelona.",1],
+ ["El prerrománico asturiano usaba arcos de [herradura] y bóvedas de cañón.",0,"Usaba arcos de medio punto."],
+ ["Santa María del Naranco es un palacete del prerrománico asturiano.",1],
+ ["San Miguel de Escalada es una iglesia del [prerrománico asturiano].",0,"Es arte mozárabe (reino de León, s. X)."],
+ ["Los beatos eran libros con comentarios al Apocalipsis ilustrados con miniaturas.",1],
+ ["La escuela románica catalana estuvo vinculada a [la orden de Cluny].",0,"Estuvo vinculada a la arquitectura lombarda. Cluny va con la escuela castellano-aragonesa."],
+ ["La catedral de Santiago, iniciada en 1075, es el mayor templo románico de la península.",1],
+ ["El Pórtico de la Gloria es obra del [maestro Esteban].",0,"Es del maestro Mateo. El maestro Esteban hizo la puerta de las Platerías."],
+ ["La peregrinación a Santiago impulsó el comercio, las ciudades y los intercambios con Europa.",1],
+ ["Los visigodos hispanos [creyeron] que Santiago había predicado en Hispania.",0,"Lo consideraban una mentira y un sacrilegio."]
+];
+
+/* Esquemas para completar: título, ramas [nombre, [piezas]] */
+var ESQ=[
+ ["Etapas políticas de al-Ándalus",[
+  ["Conquista y dependencia (711-756)",["Tariq y Musa","Batalla de Guadalete","Un wali bajo el califa de Damasco"]],
+  ["Emirato (756-929)",["Abd ar-Rahman I se proclama amir","Independencia política de Bagdad","Sublevaciones de los muladíes"]],
+  ["Califato (929-1031)",["Abd ar-Rahman III, «Príncipe de los Creyentes»","Razzias y tributos de los cristianos","Al-Mansur gobierna por Hisham II"]],
+  ["Taifas (1031-1086)",["Córdoba destrona al jalifa","Los gobernadores se independizan","Pequeños reinos independientes"]]]],
+ ["Gobierno y administración de al-Ándalus",[
+  ["Gobernantes",["Emir: poder político","Jalifa: poder político y religioso"]],
+  ["Funcionarios",["Hachib: primer ministro","Wazirs: consejeros","Maswar: consejo"]],
+  ["Territorio",["Coras o provincias","Wali: gobernador","Qada: juez"]],
+  ["Ejército e impuestos",["Mercenarios","Musulmanes: según su riqueza","No musulmanes: cantidad fija"]]]],
+ ["La economía andalusí",[
+  ["Agricultura de secano",["Cereales","Vid","Olivo"]],
+  ["Agricultura de regadío",["Arroz y cítricos","Caña de azúcar y azafrán","Acequias, norias y embalses"]],
+  ["Ganadería y minería",["Gusanos de seda","Caballos y corderos","Oro, plata y mercurio"]],
+  ["Ciudad: artesanía y comercio",["Fabricación de papel","Dinar y dirham","Zocos"]]]],
+ ["La sociedad andalusí",[
+  ["Jassa",["Familia del jalifa","Árabes conquistadores","Altos cargos y grandes tierras"]],
+  ["Amma",["Campesinos","Artesanos","Comerciantes urbanos"]],
+  ["Según la religión",["Muladíes: conversos al islam","Mozárabes: cristianos","Judíos: pocos e influyentes"]]]],
+ ["Los núcleos cristianos",[
+  ["Núcleo cantábrico",["Covadonga (722)","Oviedo (808) y León (914)","Castilla y León (1037)"]],
+  ["Reino de Pamplona",["Roncesvalles (778)","Sancho III el Mayor","Reparto en 1035"]],
+  ["Aragón",["Condado franco hasta 820","Bajo Pamplona (925)","Ramiro I, rey (1035)"]],
+  ["Condados catalanes",["Marca Hispánica","Guifredo el Velloso (878)","Independencia de los francos (988)"]]]],
+ ["Los reinos cristianos por dentro",[
+  ["Repoblación",["Presura o aprisión","Cartas pueblas","Cuenca del Duero"]],
+  ["Administración y defensa",["Distritos con castillos","Delegados del rey o del conde","Varios feudos por distrito"]],
+  ["Economía",["Ganadería en la montaña","Cereal con barbecho","Poca artesanía y comercio"]],
+  ["Sociedad",["Campesinos libres","Concejos abiertos","Nobles y abades"]]]],
+ ["La mezquita aljama de Córdoba",[
+  ["Fases",["Abd ar-Rahman I (785)","Abd ar-Rahman II (833) y al-Hakam II (961)","Al-Mansur (987)"]],
+  ["Sala de oración",["Naves","Arquerías dobles","Cubierta adintelada"]],
+  ["Muro de la qibla",["Macsura","Mihrab","Ataurique y epigrafía"]],
+  ["Patio",["Alminar","Fuente para las abluciones"]]]],
+ ["El arte de los reinos cristianos",[
+  ["Prerrománico asturiano",["Santa María del Naranco","San Julián de los Prados","Cruz de la Victoria"]],
+  ["Mozárabe",["San Miguel de Escalada","San Baudelio de Berlanga","Beatos"]],
+  ["Románico catalán",["Santa María de Taüll","Arquillos ciegos lombardos","Abad Oliva (Ripoll)"]],
+  ["Románico castellano-aragonés",["Catedral de Santiago","San Martín de Frómista","Castillo de Loarre"]]]]
+];
+
+/* Desarrollo: id, tipo, pregunta, respuesta modelo, ideas clave, esquema modelo */
+var DES=[
+ ["d1","Responde","¿Por qué la conquista musulmana de la península fue tan rápida?",
+  "En 711 Tariq, lugarteniente de Musa, cruzó el estrecho de Gibraltar solo para saquear, pero la fácil victoria sobre el rey Rodrigo en Guadalete les animó a seguir. La conquista fue rápida por tres causas: los musulmanes eran superiores militarmente, los visigodos estaban enfrentados en una guerra civil y recibieron el apoyo de grupos descontentos, como los judíos o parte de la nobleza visigoda, que se rindió a cambio de conservar sus tierras. Solo se detuvieron en las montañas del norte.",
+  ["711, Tariq y Musa","Victoria en Guadalete sobre Rodrigo","Superioridad militar","Guerra civil visigoda","Apoyo de judíos y nobles a cambio de sus propiedades"],
+  ["Conquista rápida (711)",["Inicio",["Tariq cruza el estrecho","Guadalete: derrota de Rodrigo"]],["Causas",["Superioridad militar","Guerra civil visigoda","Apoyo de judíos y nobles"]],["Freno",["Montañas del norte: Covadonga (722)","Poitiers (732)"]]]],
+ ["d2","Desarrolla","Explica la evolución política de al-Ándalus desde 711 hasta 1031.",
+  "Tras la conquista de 711, al-Andalus fue una provincia gobernada por un wali que dependía del califa omeya de Damasco. En 756 Abd ar-Rahman I se proclamó amir: el emirato era independiente políticamente de Bagdad, aunque no en lo religioso, y sufrió conflictos con astures, francos y muladíes. En 929 Abd ar-Rahman III se proclamó jalifa y comenzó el califato, la etapa de mayor esplendor, con razzias y tributos de los cristianos. Tras la muerte de al-Mansur (1002) hubo una crisis y en 1031 el califato se dividió en reinos de taifas.",
+  ["Provincia dependiente de Damasco (wali)","Emirato en 756 con Abd ar-Rahman I","Independencia política pero no religiosa","Califato en 929 con Abd ar-Rahman III","Esplendor, razzias y tributos","Crisis tras al-Mansur y taifas en 1031"],
+  ["Al-Ándalus 711-1031",["Dependencia (711-756)",["Provincia con un wali","Bajo el califa de Damasco"]],["Emirato (756-929)",["Abd ar-Rahman I","Independiente en política, no en religión","Conflictos: astures, francos, muladíes"]],["Califato (929-1031)",["Abd ar-Rahman III, jalifa","Esplendor y razzias","Al-Mansur; crisis desde 1002"]],["Taifas (1031)",["Reinos independientes hasta 1086"]]]],
+ ["d3","Desarrolla","¿Cómo se gobernaba y administraba al-Ándalus?",
+  "El poder estaba en manos de emires y jalifas, que dirigían la administración, la política exterior, el ejército y la justicia; los jalifas tenían además el poder religioso. Les ayudaban funcionarios como el hachib, una especie de primer ministro que controlaba la administración y las finanzas, y los wazirs, que les aconsejaban en el maswar. El territorio se dividía en coras, cada una con un wali (gobernador sin independencia política) y un qada (juez). El control se completaba con un ejército de mercenarios y con impuestos distintos para musulmanes (según su riqueza) y no musulmanes (cantidad fija).",
+  ["Emires y jalifas con todo el poder","Jalifas: también poder religioso","Hachib y wazirs en el maswar","Coras con wali y qada","Ejército de mercenarios","Impuestos distintos según la religión"],
+  ["Gobierno de al-Ándalus",["Gobernantes",["Emir: poder político","Jalifa: político y religioso"]],["Funcionarios",["Hachib: administración y finanzas","Wazirs en el maswar"]],["Territorio",["Coras","Wali (gobernador)","Qada (juez)"]],["Control",["Ejército de mercenarios","Impuestos según religión"]]]],
+ ["d4","Responde","¿Qué novedades introdujeron los musulmanes en la agricultura?",
+  "La agricultura era la base de la economía. En el secano se mantuvieron los cultivos mediterráneos (cereales, vid y olivo), pero en los regadíos se cultivaron hortalizas y productos traídos de Asia, como la caña de azúcar, el arroz, los cítricos, el azafrán, el algodón y la morera. Además ampliaron la superficie regada con embalses, acequias, pozos y norias, y aprovecharon mejor la tierra con abonos y reduciendo el barbecho. Así aumentó la producción y la alimentación fue más variada.",
+  ["Secano: cereales, vid, olivo","Nuevos cultivos de Asia","Embalses, acequias, pozos y norias","Abonos y menos barbecho","Más producción y dieta variada"],
+  ["Agricultura andalusí",["Cultivos",["Secano: cereal, vid, olivo","Regadío: hortalizas","De Asia: arroz, cítricos, azúcar, azafrán…"]],["Técnicas",["Embalses y acequias","Pozos y norias","Abonos y menos barbecho"]],["Resultado",["Más producción","Alimentación variada"]]]],
+ ["d5","Desarrolla","Describe la sociedad andalusí.",
+  "En al-Andalus convivían varios grupos étnicos (árabes, amaziges e hispanorromanos), tres religiones (islam, cristianismo y judaísmo) y distintos niveles de riqueza. Según su poder había dos grupos: la jassa o aristocracia, formada por la familia del jalifa y los árabes conquistadores, y la amma o pueblo llano, con campesinos, artesanos y comerciantes. La mayoría de los hispanorromanos se hicieron musulmanes (muladíes); una minoría siguió siendo cristiana (mozárabes) y vivía en arrabales. Los judíos eran pocos pero influyentes. La convivencia fue pacífica durante mucho tiempo y hubo muchas influencias mutuas.",
+  ["Diversidad: etnias, religiones y riqueza","Jassa: familia del jalifa y árabes","Amma: campesinos, artesanos y comerciantes","Muladíes y mozárabes (arrabales)","Judíos pocos e influyentes","Convivencia e influencias mutuas"],
+  ["Sociedad andalusí",["Por poder",["Jassa: familia del jalifa, árabes","Amma: campesinos, artesanos, comerciantes"]],["Por religión",["Muladíes (conversos)","Mozárabes (cristianos, arrabales)","Judíos (influyentes)"]],["Convivencia",["Lengua y ropa árabe entre cristianos","Vocabulario y vino entre musulmanes"]]]],
+ ["d6","Razona","¿Era la vida de las mujeres en al-Ándalus tan limitada como dice la ley islámica? Razona tu respuesta.",
+  "No del todo. La ley islámica priorizaba su papel como hijas y esposas y limitaba su vida pública y religiosa, pero la realidad era más compleja. Muchas mujeres influyeron en la economía y en la cultura (como Lubna de Córdoba o la princesa Wallada), algunos contratos matrimoniales les permitían poner condiciones al marido, como prohibirle una segunda esposa, en la corte fueron consejeras e incluso regentes, y el sufismo les dio un espacio para su espiritualidad.",
+  ["La ley las limitaba a hijas y esposas","La realidad no era uniforme","Contratos matrimoniales con condiciones","Consejeras y regentes en la corte","Ejemplos: Lubna, Wallada","Sufismo"],
+  ["Mujeres en al-Ándalus",["Ley islámica",["Hijas y esposas","Poca vida pública"]],["Realidad",["Economía y cultura: Lubna, Wallada","Contratos matrimoniales","Corte: consejeras, regentes","Sufismo"]]]],
+ ["d7","Desarrolla","Describe la mezquita aljama de Córdoba.",
+  "Abd ar-Rahman I empezó a construirla en 785 y se amplió al crecer la población: Abd ar-Rahman II (833) y al-Hakam II (961) la alargaron hacia la qibla, y al-Mansur (987) hizo una ampliación lateral que casi la duplicó. La sala de oración tiene varias naves separadas por arquerías dobles (un arco de herradura abajo y otro semicircular arriba) y una cubierta adintelada. Tiene una qibla de doble muro, una macsura reservada al jalifa con bóvedas de crucería califal y un mihrab con mosaicos, mármol, ataurique y epigrafía. En el patio están el alminar y la fuente para las abluciones.",
+  ["785, Abd ar-Rahman I","Ampliaciones de 833, 961 y 987","Naves y arquerías dobles","Herradura abajo, semicircular arriba","Qibla, macsura y mihrab","Patio: alminar y fuente"],
+  ["Mezquita de Córdoba",["Fases",["785 Abd ar-Rahman I","833 Abd ar-Rahman II","961 al-Hakam II","987 al-Mansur"]],["Sala de oración",["Naves","Arquerías dobles","Cubierta adintelada"]],["Qibla",["Macsura","Mihrab: ataurique y epigrafía"]],["Patio",["Alminar","Fuente (abluciones)"]]]],
+ ["d8","Responde","¿Qué fue Madinat al-Zahra y cómo estaba organizada?",
+  "Fue la ciudad palatina que Abd ar-Rahman III al-Nasir mandó construir en la sierra, a unos ocho kilómetros al oeste de Córdoba, para ser la capital del nuevo califato. Su nombre significa «ciudad resplandeciente». Estaba rodeada por una muralla y organizada en tres terrazas: en la más alta vivía el jalifa, en la segunda estaba la zona administrativa y en la tercera las viviendas de artesanos y comerciantes. Fue destruida en la guerra civil de 1010-1013 y hoy solo se visita una décima parte.",
+  ["Abd ar-Rahman III","Capital del califato, 8 km al oeste","Ciudad resplandeciente","Muralla y tres terrazas","Jalifa, administración y viviendas","Destruida en 1010-1013"],
+  ["Madinat al-Zahra",["Origen",["Abd ar-Rahman III","Capital del califato"]],["Organización",["Muralla","Terraza alta: jalifa","Media: administración","Baja: viviendas"]],["Final",["Destruida 1010-1013","Hoy: 1/10 visitable"]]]],
+ ["d9","Desarrolla","Explica cómo se formaron los núcleos de resistencia cristianos.",
+  "Tras la conquista surgieron núcleos cristianos en la cordillera Cantábrica y en los Pirineos. En el norte, el reino de Asturias nació tras Covadonga (722); su capital pasó a Oviedo (808) y, con Ordoño II, a León (914). De él se separó el condado de Castilla, que Fernando I convirtió en reino (1035) y unió a León (1037). En los Pirineos, los vascones formaron el reino de Pamplona tras Roncesvalles (778), que con Sancho III el Mayor fue el más poderoso y en 1035 se dividió en Castilla, Navarra y Aragón. Aragón fue antes un condado franco, y los condados catalanes nacieron de la Marca Hispánica: Guifredo el Velloso los lideró (878) y se independizaron de los francos en 988.",
+  ["Cantábrico y Pirineos","Asturias: Covadonga, Oviedo, León","Castilla: reino en 1035, con León en 1037","Pamplona: Roncesvalles y Sancho III","Aragón: de condado franco a reino","Condados catalanes: Marca Hispánica, 878 y 988"],
+  ["Núcleos cristianos",["Cantábrico",["Asturias: Covadonga 722","Oviedo 808 → León 914","Castilla reino 1035; Castilla y León 1037"]],["Pirineos",["Pamplona: Roncesvalles 778, Sancho III","Aragón: franco hasta 820, reino 1035","Cataluña: Marca Hispánica, 878, 988"]]]],
+ ["d10","Responde","¿Qué era la repoblación y cómo se llevó a cabo?",
+  "La repoblación consistía en instalar nueva población y poner en cultivo las tierras conquistadas a los musulmanes, sobre todo la cuenca del Duero. El sistema más utilizado fue la presura o aprisión: campesinos, monasterios y nobles ocupaban libremente la tierra y se convertían en sus propietarios. Otras veces el rey o el conde organizaba la repoblación con cartas pueblas, documentos con las normas, el reparto de tierras y los privilegios de los nuevos pobladores. Así surgió una sociedad con muchos campesinos libres que se reunían en concejos abiertos.",
+  ["Instalar población y cultivar tierras conquistadas","Cuenca del Duero","Presura o aprisión","Campesinos, monasterios y nobles propietarios","Cartas pueblas del rey o conde","Campesinos libres y concejos abiertos"],
+  ["Repoblación",["Qué es",["Poblar y cultivar lo conquistado","Cuenca del Duero"]],["Sistemas",["Presura: ocupación libre","Cartas pueblas: normas y privilegios"]],["Resultado",["Campesinos libres","Concejos abiertos"]]]],
+ ["d11","Compara","Compara el arte prerrománico asturiano y el mozárabe.",
+  "Los dos son prerrománicos, anteriores a la llegada del románico. El asturiano se desarrolló en el reino de Asturias entre finales del siglo VIII y principios del X, por encargo del rey; usa materiales sencillos, arcos de medio punto y bóvedas de cañón, con frescos y esculturas sencillas. Ejemplos: San Julián de los Prados, San Miguel de Lillo y Santa María del Naranco, y las cruces de los Ángeles y de la Victoria. El mozárabe se hizo en el reino de León en el siglo X por cristianos llegados de al-Andalus; mezcla influencias andalusíes, visigodas y bizantinas, usa arcos de herradura y cubiertas de madera o de cañón, como San Miguel de Escalada. También se ilustraron beatos.",
+  ["Asturiano: Asturias, s. VIII-X, encargo del rey","Medio punto y bóveda de cañón","Ejemplos asturianos (Naranco…)","Mozárabe: León, s. X, cristianos de al-Ándalus","Arco de herradura, influencias andalusíes","Ejemplos mozárabes (Escalada) y beatos"],
+  ["Prerrománico",["Asturiano",["Reino de Asturias, s. VIII-X","Medio punto y bóveda de cañón","Santa María del Naranco","Cruces de los Ángeles y la Victoria"]],["Mozárabe",["Reino de León, s. X","Herradura; madera o cañón","San Miguel de Escalada","Beatos"]]]],
+ ["d12","Desarrolla","Explica las dos escuelas del románico peninsular.",
+  "El románico llegó desde el otro lado de los Pirineos y se desarrolló en los siglos XI y XII. La escuela catalana es la más antigua: está ligada a la arquitectura lombarda de canteros itinerantes del norte de Italia, con arquillos ciegos en cornisas y torres, y al abad Oliva de Ripoll; ejemplos, San Clemente y Santa María de Taüll. La escuela castellano-aragonesa está ligada al románico francés, a Cluny y al Camino de Santiago; usa piedras regulares, bóvedas sobre arcos fajones y mucha escultura y pintura. Destacan Jaca, Frómista, San Isidoro de León y, sobre todo, la catedral de Santiago, iniciada en 1075. La escultura se concentró en capiteles y portadas (maestro Mateo, Pórtico de la Gloria) y la pintura al fresco decoró los ábsides.",
+  ["Llega de Europa, s. XI-XII","Catalana: lombarda, arquillos ciegos, abad Oliva","Taüll","Castellano-aragonesa: Cluny y Camino","Arcos fajones, escultura y pintura","Catedral de Santiago (1075), maestro Mateo"],
+  ["Románico peninsular",["Escuela catalana",["Lombarda: arquillos ciegos","Abad Oliva, Ripoll","Taüll, San Pedro de Roda"]],["Escuela castellano-aragonesa",["Cluny y Camino de Santiago","Arcos fajones; escultura y pintura","Jaca, Frómista, San Isidoro","Catedral de Santiago (1075)"]],["Escultura y pintura",["Capiteles y portadas: Mateo, Esteban","Frescos de Taüll y San Isidoro"]]]],
+ ["d13","Razona","¿Por qué se dice que el Camino de Santiago fue «un bulo medieval»? ¿Qué consecuencias tuvo?",
+  "Porque se basa en una historia falsa. A finales del siglo VI un libro escrito en Roma decía que Santiago había predicado en Hispania, algo que no dice la Biblia, pero que daba legitimidad a Roma para evangelizar Europa occidental. Hacia 826 unos monjes de Mérida escondieron unas reliquias en un antiguo cementerio y luego se «descubrió» allí la supuesta tumba de Santiago. La noticia se difundió por Europa y llegaron peregrinos por el Camino Francés. Aunque el origen fuera falso, la peregrinación tuvo consecuencias reales: impulsó la artesanía, el comercio y las ciudades, se construyeron puentes, hospederías, hospitales, monasterios e iglesias, y aumentaron los intercambios culturales con Europa.",
+  ["Historia falsa: Santiago no predicó en Hispania","Libro de Roma, legitimidad para evangelizar","Monjes de Mérida y reliquias (826)","Supuesta tumba y peregrinos por el Camino Francés","Comercio, ciudades y construcciones","Intercambios culturales con Europa"],
+  ["Camino de Santiago",["Origen falso",["Libro de Roma (s. VI)","Reliquias de Mérida (826)","Supuesta tumba"]],["Peregrinos",["Camino Francés","Alfonso II"]],["Consecuencias",["Comercio y ciudades","Puentes, hospitales, iglesias","Intercambio con Europa"]]]],
+ ["d14","Razona","¿Por qué muchos hispanos pobres se convirtieron al islam y muchos ricos siguieron siendo cristianos?",
+  "Por los impuestos. En al-Andalus los musulmanes pagaban según su riqueza, mientras que los no musulmanes pagaban una cantidad fija cada año. Para un pobre, convertirse al islam significaba pagar menos, porque tenía poco; en cambio, a un rico le salía más barato seguir siendo cristiano y pagar la cantidad fija que pagar en proporción a toda su riqueza.",
+  ["Impuestos distintos según la religión","Musulmanes: según su riqueza","No musulmanes: cantidad fija","Al pobre le convenía convertirse","Al rico le convenía la cantidad fija"],
+  ["Conversiones e impuestos",["Musulmanes",["Pagan según su riqueza","Al pobre le compensa"]],["No musulmanes",["Pagan una cantidad fija","Al rico le compensa"]]]],
+ ["d15","Razona","Compara las ciudades de al-Ándalus con las de los reinos cristianos hacia el año 1000.",
+  "Las ciudades andalusíes eran mucho más grandes y ricas. Córdoba superaba los 200.000 habitantes, tenía 21 arrabales con baños, mezquitas, hornos y zocos, y en ellas florecían la artesanía (tejidos, cerámica, papel) y el comercio con monedas de oro y plata. En los reinos cristianos la economía era sobre todo agraria, la artesanía y el comercio eran escasos y las pocas ciudades eran pequeñas, centros religiosos con un obispo y un mercado. Las más importantes eran Santiago, León y Barcelona.",
+  ["Al-Ándalus: gran desarrollo urbano","Córdoba: 200.000 habitantes, arrabales","Artesanía y comercio, dinar y dirham","Cristianos: economía agraria","Ciudades pequeñas, obispo y mercado","Santiago, León y Barcelona"],
+  ["Ciudades hacia el año 1000",["Al-Ándalus",["Grandes: Córdoba 200.000","Artesanía y comercio","Zocos, dinar, dirham"]],["Reinos cristianos",["Pequeñas, centros religiosos","Mercado local","Santiago, León, Barcelona"]]]]
+];
+
+/* Redacta: temas para un párrafo con 3 conceptos del vocabulario */
+var RED=[
+ "Un día en la Córdoba del siglo X",
+ "La vida de un mozárabe en al-Ándalus",
+ "Cómo se repobló la cuenca del Duero",
+ "Visita guiada a la mezquita aljama de Córdoba",
+ "Del emirato al califato y a las taifas"
+];
+
+/* Lee y responde (alemán): texto, preguntas [pregunta, respuesta modelo, palabras que la validan] */
+var DE=[
+ ["Al-Andalus","Das eroberte Gebiet bekam einen neuen Namen: al-Andalus. Al-Andalus wurde eine Provinz des Emirats Ifriqiya. Ein Wali regierte die Provinz. Der Wali stand unter der politischen und religiösen Autorität des umayyadischen Kalifen von Damaskus. Die Hauptstadt von al-Andalus war Qurtuba (Córdoba).",[
+  ["Wie hieß das eroberte Gebiet?","Es hieß al-Andalus.",["andalus"]],
+  ["Wer regierte die Provinz?","Ein Wali regierte die Provinz.",["wali"]],
+  ["Unter wessen Autorität stand der Wali?","Unter der Autorität des Kalifen von Damaskus.",["damaskus","kalif"]],
+  ["Wie hieß die Hauptstadt?","Qurtuba (Córdoba).",["qurtuba","cordoba","córdoba"]]]],
+ ["Der Handel","Der Handel war auch wichtig: Man prägte Goldmünzen (Dinar) und Silbermünzen (Dirham). Der Handel fand in Souks (Märkten) statt. Al-Andalus lag strategisch zwischen Europa und Afrika, das förderte den Außenhandel. Die andalusischen Kaufleute verkauften Lebensmittel, Rohstoffe und Fertigprodukte im ganzen Mittelmeerraum. Sie kauften Luxusgüter: Gewürze aus dem Orient, Gold, Elfenbein und Sklaven.",[
+  ["Wie hießen die Gold- und Silbermünzen?","Dinar (Gold) und Dirham (Silber).",["dinar","dirham"]],
+  ["Wo fand der Handel statt?","In den Souks (Märkten).",["souk","markt","märkt"]],
+  ["Warum war die Lage von al-Andalus wichtig?","Es lag zwischen Europa und Afrika; das förderte den Außenhandel.",["europa","afrika"]],
+  ["Was kauften die Kaufleute?","Luxusgüter: Gewürze, Gold, Elfenbein und Sklaven.",["gewürz","gold","elfenbein","luxus"]]]],
+ ["Kleidung und Feste","Die muslimischen Herrscher brachten orientalische Kleidungsbräuche nach al-Andalus. Bald übernahm die ganze Gesellschaft diese Bräuche, auch die Nichtmuslime. Man trug Kleidung aus Wolle, Baumwolle und Leinen. Die luxuriöse Seide war nur für die Reichsten. Die wichtigsten Feste waren das Eid al-Fitr (am Ende des Ramadan) und das Eid al-Adha (Opferfest).",[
+  ["Wer brachte die orientalische Kleidung?","Die muslimischen Herrscher.",["herrscher"]],
+  ["Woraus war die Kleidung?","Aus Wolle, Baumwolle und Leinen.",["wolle","baumwolle","leinen"]],
+  ["Für wen war die Seide?","Nur für die Reichsten.",["reich"]],
+  ["Wann feierte man das Eid al-Fitr?","Am Ende des Ramadan.",["ramadan"]]]],
+ ["Die Kultur","Al-Andalus verbreitete die klassische hellenistische Kultur im christlichen Europa. Diese Kultur kam aus dem östlichen Teil des muslimischen Reiches. Während des Kalifats war al-Andalus ein wichtiges kulturelles Zentrum. Die größte Blütezeit war unter Abd ar-Rahman III. al-Nasir und al-Hakam II.",[
+  ["Welche Kultur verbreitete al-Andalus?","Die klassische hellenistische Kultur.",["hellenist"]],
+  ["Woher kam diese Kultur?","Aus dem östlichen Teil des muslimischen Reiches.",["ost","östlich"]],
+  ["Wann war al-Andalus ein kulturelles Zentrum?","Während des Kalifats.",["kalifat"]],
+  ["Unter welchen Herrschern war die größte Blütezeit?","Unter Abd ar-Rahman III. und al-Hakam II.",["rahman","hakam"]]]],
+ ["Madinat al-Zahira","Ende des 10. Jahrhunderts verließ al-Mansur Madinat al-Zahra und zog in seine neue Hauptstadt östlich von Córdoba: Madinat al-Zahira. Die Überreste dieser Stadt hat man noch nicht gefunden. Die Einwohner von Córdoba eroberten und zerstörten Madinat al-Zahira im Jahr 1009. Madinat al-Zahra zerstörten sie während des Bürgerkriegs von 1010-1013.",[
+  ["Wer gründete Madinat al-Zahira?","Al-Mansur.",["mansur"]],
+  ["Wo lag Madinat al-Zahira?","Östlich von Córdoba.",["östlich","osten","ost"]],
+  ["Wann wurde Madinat al-Zahira zerstört?","Im Jahr 1009.",["1009"]],
+  ["Wann wurde Madinat al-Zahra zerstört?","Während des Bürgerkriegs von 1010-1013.",["1010","1013","bürgerkrieg"]]]],
+ ["Die Widerstandsnester","Direkt nach der muslimischen Eroberung bildeten sich christliche Widerstandsnester in den Bergregionen der Kantabrischen Gebirgskette und der Pyrenäen. Mit der Zeit wurden diese Zellen zu unabhängigen Staaten. Es gab Zeiten des Kampfes (die Grenze bewegte sich nach Süden oder nach Norden) und Zeiten des friedlichen Zusammenlebens mit den Muslimen von al-Andalus.",[
+  ["Wo bildeten sich die Widerstandsnester?","In der Kantabrischen Gebirgskette und in den Pyrenäen.",["kantabr","pyren"]],
+  ["Was wurden diese Zellen mit der Zeit?","Unabhängige Staaten.",["unabhängig","staat"]],
+  ["Was passierte mit der Grenze in Zeiten des Kampfes?","Sie bewegte sich nach Süden oder nach Norden.",["süden","norden"]],
+  ["Gab es auch friedliche Zeiten?","Ja, Zeiten des friedlichen Zusammenlebens mit den Muslimen.",["ja","friedlich","zusammenleben"]]]],
+ ["Die asturische Kunst","Diese Kunst entwickelte sich zwischen dem Ende des 8. Jahrhunderts und dem Anfang des 10. Jahrhunderts im Königreich Asturien. Der König gab den Auftrag für die Gebäude. Die Gebäude hatten einfache Materialien, Halbkreisbögen und Tonnengewölbe; diese Elemente kommen vor der Romanik. Im Inneren gab es Fresken und einfache Skulpturen.",[
+  ["Wann entwickelte sich diese Kunst?","Zwischen dem Ende des 8. und dem Anfang des 10. Jahrhunderts.",["8","10"]],
+  ["Wer gab den Auftrag für die Gebäude?","Der König.",["könig"]],
+  ["Welche Bögen und Gewölbe hatten die Gebäude?","Halbkreisbögen und Tonnengewölbe.",["halbkreis","tonnen"]],
+  ["Was gab es im Inneren?","Fresken und einfache Skulpturen.",["fresk","skulptur"]]]],
+ ["Adel und Äbte","Es gab auch eine kleine Gruppe von mächtigen Menschen: den Adel (er besiedelte große Gebiete neu und bekam von den Königen die Verwaltung und Verteidigung des Territoriums) und die Äbte der großen Klöster (sie spielten auch eine wichtige Rolle bei der Wiederbesiedlung).",[
+  ["Welche zwei mächtigen Gruppen gab es?","Den Adel und die Äbte der großen Klöster.",["adel","äbte","abt"]],
+  ["Was besiedelte der Adel neu?","Große Gebiete.",["gebiet"]],
+  ["Was bekam der Adel von den Königen?","Die Verwaltung und Verteidigung des Territoriums.",["verwaltung","verteidigung"]],
+  ["Bei welchem Prozess spielten die Äbte eine wichtige Rolle?","Bei der Wiederbesiedlung.",["wiederbesiedlung"]]]]
+];
+
+/* Parejas para unir */
+var PAR=[
+ ["Nombres árabes y ciudades de hoy",[["Qurtuba","Córdoba"],["Ishbiliya","Sevilla"],["Ilbira","Granada"],["Rayya","Málaga"],["Yayyan","Jaén"],["Istiyya","Écija"],["al-Yazirat","Algeciras"],["Pechina","Almería"]]],
+ ["Marcas y regiones de al-Ándalus",[["Marca inferior","Mérida"],["Marca media","Toledo"],["Marca superior","Zaragoza"],["al-Gharb","Occidente"],["al-Mawsat","Centro"],["al-Sharq","Oriente"]]],
+ ["Personajes de al-Ándalus",[["Tariq","Cruza el estrecho en 711"],["Abd ar-Rahman I","Primer emir independiente (756)"],["Abd ar-Rahman III","Primer jalifa (929)"],["Al-Hakam II","Esplendor cultural y ampliación de 961"],["Al-Mansur","Jefe militar de razzias contra Santiago"],["Ziryab","Músico: flequillo, mantel, espárragos"],["Ibn Hazm","«El collar de la paloma»"],["Abulcasis","Medicina: Kitab al-Tasrif"],["Lubna de Córdoba","Poeta, matemática, biblioteca de al-Zahra"],["Abbás ibn Firnás","Lupa y experimentos de vuelo"]]],
+ ["Personajes cristianos",[["Pelayo","Covadonga (722)"],["Alfonso III","Reino de Asturias hasta el Duero"],["Ordoño II","Capital a León (914)"],["Fernando I","Reino de Castilla y León"],["Sancho III el Mayor","Reparte su reino en 1035"],["Ramiro I","Primer rey de Aragón"],["Guifredo el Velloso","Líder de los condados catalanes"],["Abad Oliva","Románico catalán desde Ripoll"],["Maestro Mateo","Pórtico de la Gloria"],["Maestro Esteban","Puerta de las Platerías"]]],
+ ["Wortschatz: español y alemán",[["Repoblación","die Wiederbesiedlung"],["Peregrinación","die Pilgerfahrt"],["Arco de herradura","der Hufeisenbogen"],["Camino de Santiago","der Jakobsweg"],["Prerrománico","die Vorromanik"],["Califato","das Kalifat"],["Minarete","das Minarett"],["Fresco","das Fresko"],["Arco de medio punto","der Halbkreisbogen"],["Bóveda de cañón","das Tonnengewölbe"]]],
+ ["Edificios y estilos",[["Santa María del Naranco","Prerrománico asturiano"],["San Miguel de Escalada","Mozárabe"],["Santa María de Taüll","Románico catalán"],["San Martín de Frómista","Románico castellano-aragonés"],["Bab al-Mardum (Toledo)","Arte andalusí"],["Castillo de Loarre","Románico civil"],["Madinat al-Zahra","Arte califal"]]]
+];
+/* ================= APLICACIÓN ================= */
+var KEY="repaso-2eso-historia-t3";
+var S={pts:0,wr:{},cards:{},des:{},def:{},done:{},sim:[]};
+try{var _l=JSON.parse(localStorage.getItem(KEY));if(_l)for(var _k in _l)S[_k]=_l[_k]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}hud()}
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function h(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k])}if(html!=null)e.innerHTML=html;return e}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss")}
+function strip(s){return String(s).replace(/<[^>]+>/g,"")}
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},1600)}
+function award(n){S.pts+=n;save()}
+function miss(id){S.wr[id]=(S.wr[id]||0)+1;save()}
+function hit(id){if(S.wr[id]){S.wr[id]--;if(S.wr[id]<=0)delete S.wr[id]}save()}
+function nWrong(){return Object.keys(S.wr).length}
+
+/* ---------- arco de progreso ---------- */
+var NDOV=15,PER=30;
+function drawArch(){
+ var lit=Math.min(NDOV,Math.floor(S.pts/PER));
+ var cx=70,cy=78,r1=40,r2=62,a0=-28,a1=208,svg="";
+ svg+='<rect x="2" y="6" width="136" height="142" rx="3" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>';
+ for(var i=0;i<NDOV;i++){
+  var t0=(a1-(a1-a0)*i/NDOV)*Math.PI/180,t1=(a1-(a1-a0)*(i+1)/NDOV)*Math.PI/180;
+  var p=function(r,t){return (cx+r*Math.cos(t)).toFixed(1)+" "+(cy-r*Math.sin(t)).toFixed(1)};
+  var d="M"+p(r1,t0)+" L"+p(r2,t0)+" A"+r2+" "+r2+" 0 0 1 "+p(r2,t1)+" L"+p(r1,t1)+" A"+r1+" "+r1+" 0 0 0 "+p(r1,t0)+"Z";
+  var on=i<lit;var fill=on?(i%2?"#f6e6c4":"#c2412c"):"rgba(255,255,255,.12)";
+  svg+='<path d="'+d+'" fill="'+fill+'" stroke="'+(on?"#3b140d":"rgba(255,255,255,.35)")+'" stroke-width="1.2"/>';
+ }
+ svg+='<rect x="'+(cx-r1*Math.cos(28*Math.PI/180)).toFixed(1)+'" y="'+(cy+r1*Math.sin(28*Math.PI/180)).toFixed(1)+'" width="'+(2*r1*Math.cos(28*Math.PI/180)).toFixed(1)+'" height="'+(148-cy-r1*Math.sin(28*Math.PI/180)).toFixed(1)+'" fill="rgba(0,0,0,.18)"/>';
+ svg+='<text x="70" y="86" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="20" fill="#fff">'+lit+'/'+NDOV+'</text>';
+ $("#arch").innerHTML=svg;
+ $("#sLv").textContent=lit>=NDOV?"¡Arco completo!":"siguiente dovela en "+(PER-S.pts%PER);
+}
+function hud(){$("#sPts").textContent=S.pts;$("#sWr").textContent=nWrong();drawArch();var b=$("#nav .n");if(b){var n=nWrong();b.textContent=n;b.style.display=n?"":"none"}}
+
+/* ---------- arrastrar y soltar (ratón, dedo o toque-toque) ---------- */
+var selChip=null;
+function clearSel(){if(selChip){selChip.classList.remove("sel");selChip=null}}
+function dragify(chip,onDrop){
+ chip.addEventListener("pointerdown",function(ev){
+  if(chip.classList.contains("lock"))return;
+  if(ev.button!==undefined&&ev.button>0)return;
+  var sx=ev.clientX,sy=ev.clientY,ghost=null,over=null,moved=false;
+  try{chip.setPointerCapture(ev.pointerId)}catch(e){}
+  function mv(e){
+   if(!moved&&Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)<8)return;
+   if(!moved){moved=true;ghost=chip.cloneNode(true);ghost.classList.add("ghost");ghost.classList.remove("sel");document.body.appendChild(ghost);chip.classList.add("dragging");clearSel()}
+   ghost.style.left=(e.clientX-20)+"px";ghost.style.top=(e.clientY-20)+"px";
+   var el=document.elementFromPoint(e.clientX,e.clientY);var z=el&&el.closest?el.closest("[data-zone]"):null;
+   if(z!==over){if(over)over.classList.remove("over");over=z;if(z)z.classList.add("over")}
+   e.preventDefault();
+  }
+  function up(){
+   chip.removeEventListener("pointermove",mv);chip.removeEventListener("pointerup",up);chip.removeEventListener("pointercancel",up);
+   if(moved){ghost.remove();chip.classList.remove("dragging");if(over){over.classList.remove("over");onDrop(chip,over)}}
+   else{if(selChip===chip)clearSel();else{clearSel();selChip=chip;chip.classList.add("sel")}}
+  }
+  chip.addEventListener("pointermove",mv);chip.addEventListener("pointerup",up);chip.addEventListener("pointercancel",up);
+ });
+}
+function zonify(z,onDrop){z.setAttribute("data-zone","1");z.addEventListener("click",function(e){if(selChip&&!e.target.closest(".chip")){var c=selChip;clearSel();onDrop(c,z)}})}
+
+/* ---------- navegación ---------- */
+var VIEWS=[
+ ["inicio","🏠 Inicio"],["teoria","📖 Teoría"],["tarjetas","🃏 Tarjetas"],["vf","✔︎✘ V/F"],["fechas","⏳ Fechas"],["esquemas","🧩 Esquemas"],["parejas","🔗 Parejas"],["definir","✍️ Definir"],["desarrollo","📝 Desarrollo"],["aleman","🇩🇪 Alemán"],["simulacro","🎓 Simulacro"],["rapido","⚡ 5 minutos"]];
+function buildNav(){var n=$("#nav");n.innerHTML="";VIEWS.forEach(function(v){var a=h("a",{href:"#"+v[0]},v[1]+(v[0]==="rapido"?' <span class="n"></span>':""));n.appendChild(a)})}
+function route(){
+ var id=(location.hash||"#inicio").slice(1);if(!R[id])id="inicio";
+ $$("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+id)});
+ var cur=$("#nav a.on");if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}
+ clearInterval(route.tm);clearSel();
+ var app=$("#app");app.innerHTML="";R[id](app);hud();
+ window.scrollTo(0,0);
+}
+function head(app,t,p,extra){var d=h("div",{class:"sec-h"},"<div><h2>"+t+"</h2>"+(p?"<p>"+p+"</p>":"")+"</div>");if(extra)d.appendChild(extra);app.appendChild(d);return d}
+var R={};
+
+/* ---------- INICIO ---------- */
+R.inicio=function(app){
+ head(app,"Plan hasta el examen","El examen es el <b>viernes 11 de diciembre</b>. Sigue el plan del día y usa el modo de 5 minutos cuando estés cansada.");
+ var plan=[
+  ["2026-12-08","Martes 8 · Al-Ándalus: historia y gobierno",["Lee la teoría 3.1 y 3.2 (lo subrayado, con ⭐)","Esquemas: «Etapas políticas» y «Gobierno y administración»","Tarjetas de conceptos (10 minutos)","Una ronda de V/F"]],
+  ["2026-12-09","Miércoles 9 · Sociedad, cultura, Córdoba y reinos cristianos",["Teoría 3.3 a 3.6","Fechas: estudia la línea y haz dos rondas de «ordena y escribe la fecha»","Parejas: ciudades y personajes","Un desarrollo en texto y otro en esquema"]],
+  ["2026-12-10","Jueves 10 · Reinos cristianos, arte y simulacro",["Teoría 3.7 a 3.9","Esquemas: «Arte de los reinos cristianos» y «Los reinos por dentro»","Alemán: dos textos de «Lee y responde»","Simulacro de examen completo"]],
+  ["2026-12-11","Viernes 11 · Día del examen",["Repaso de 5 minutos con tus falladas","Mira las tarjetas de fechas una vez","¡Respira! Lo llevas trabajado"]]];
+ var today=new Date();var ts=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+ var g=h("div",{class:"grid"});
+ plan.forEach(function(p){g.appendChild(h("div",{class:"card day"+(p[0]===ts?" today":"")},"<h3>"+(p[0]===ts?"👉 Hoy · ":"")+p[1]+"</h3><ol>"+p[2].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ol>"))});
+ app.appendChild(g);
+ var n=nWrong();
+ var c=h("div",{class:"card"},"<h3>¿Cansada de estudiar?</h3><p>El modo <b>5 minutos</b> mezcla verdadero o falso, fechas, conceptos y personajes. Las preguntas que falles vuelven a salir hasta que las aciertes. Ahora tienes <b>"+n+"</b> para repasar.</p>");
+ var r=h("div",{class:"row"});var b=h("a",{class:"btn",href:"#rapido"},"⚡ Repaso de 5 minutos");r.appendChild(b);r.appendChild(h("a",{class:"btn alt",href:"#simulacro"},"🎓 Simulacro de examen"));c.appendChild(r);app.appendChild(c);
+ app.appendChild(h("div",{class:"card"},"<h3>Cómo suele ser el examen</h3><ul><li><b>Define</b> varios conceptos → pestaña <a href='#definir'>Definir</a> y <a href='#tarjetas'>Tarjetas</a>.</li><li><b>Ordena acontecimientos y escribe su fecha</b> → <a href='#fechas'>Fechas</a>.</li><li><b>Verdadero o falso, corrige las falsas</b> (4 frases) → <a href='#vf'>V/F</a>.</li><li><b>Responde / Razona</b> y desarrollo de un punto del tema, a veces <b>en forma de esquema</b> → <a href='#desarrollo'>Desarrollo</a> y <a href='#esquemas'>Esquemas</a>.</li><li><b>Lee y responde</b> un texto en alemán → <a href='#aleman'>Alemán</a>.</li><li><b>Redacta un párrafo</b> usando al menos tres conceptos del vocabulario → <a href='#desarrollo'>Desarrollo</a>.</li></ul>"));
+ if(S.sim.length){app.appendChild(h("div",{class:"card"},"<h3>Tus simulacros</h3><p>"+S.sim.slice(-6).map(function(s){return"<span class='pill "+(s.n>=5?"g":"r")+"'>"+s.d+" · "+s.n.toFixed(1)+"</span>"}).join(" ")+"</p>"))}
+ var rs=h("button",{class:"btn alt sm"},"Borrar mi progreso");rs.onclick=function(){if(rs.dataset.c){localStorage.removeItem(KEY);location.reload()}else{rs.dataset.c=1;rs.textContent="¿Seguro? Pulsa otra vez"}};
+ var f=h("div",{class:"foot"},"Tu progreso se guarda solo en este dispositivo. ");f.appendChild(rs);app.appendChild(f);
+};
+
+/* ---------- TEORÍA ---------- */
+R.teoria=function(app){
+ head(app,"Teoría en píldoras","Resumen de tus apuntes. ⭐ = lo que viene subrayado en ellos. 🇩🇪 = esa parte está en alemán en los apuntes.");
+ var tabs=h("div",{class:"tabs"}),box=h("div");var cur=S.lastSec||"3.1";
+ SECS.forEach(function(s){var b=h("button",null,s[0]+(S.done["t"+s[0]]?" ✓":""));b.onclick=function(){cur=s[0];S.lastSec=cur;save();show()};b.dataset.s=s[0];tabs.appendChild(b)});
+ app.appendChild(tabs);app.appendChild(box);
+ function show(){
+  $$("button",tabs).forEach(function(b){b.classList.toggle("on",b.dataset.s===cur)});
+  var sec=SECS.filter(function(s){return s[0]===cur})[0];
+  box.innerHTML="<h3 style='font-size:24px;margin:0 0 10px'>"+sec[0]+". "+sec[1]+"</h3>";
+  TEORIA.filter(function(t){return t[0]===cur}).forEach(function(t){box.appendChild(h("div",{class:"card th"+(t[2]?" star":"")},"<h3>"+(t[2]?"⭐ ":"")+t[1]+"</h3><ul>"+t[3].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"))});
+  var r=h("div",{class:"row"});var b=h("button",{class:"btn g"},S.done["t"+cur]?"✓ Leído":"Ya lo he leído");
+  b.onclick=function(){if(!S.done["t"+cur]){S.done["t"+cur]=1;award(3);toast("+3 puntos")}var i=SECS.map(function(s){return s[0]}).indexOf(cur);if(i<SECS.length-1){cur=SECS[i+1][0];S.lastSec=cur;save()}show();$$("button",tabs).forEach(function(x){var s=x.dataset.s;x.textContent=s+(S.done["t"+s]?" ✓":"")});x();window.scrollTo(0,0)};
+  function x(){$$("button",tabs).forEach(function(b){b.classList.toggle("on",b.dataset.s===cur)})}
+  r.appendChild(b);box.appendChild(r);
+ }
+ show();
+};
+
+/* ---------- TARJETAS ---------- */
+R.tarjetas=function(app){
+ head(app,"Tarjetas de memoria","Piensa la respuesta, toca la tarjeta para darle la vuelta y di la verdad: las que no sabes vuelven antes.");
+ var tabs=h("div",{class:"tabs"});var mode=S.cardMode||"c";
+ [["c","Conceptos"],["f","Fechas"],["d","Alemán"]].forEach(function(m){var b=h("button",null,m[1]);b.dataset.m=m[0];b.onclick=function(){mode=m[0];S.cardMode=mode;save();deal()};tabs.appendChild(b)});
+ app.appendChild(tabs);var box=h("div");app.appendChild(box);
+ function deck(){
+  if(mode==="c")return VOC.map(function(v,i){return{id:"c"+i,f:v[0],b:v[1],x:"🇩🇪 "+v[2]}});
+  if(mode==="f")return TL.map(function(t,i){return{id:"f"+i,f:t[2],b:"<span class='big'>"+t[1]+"</span>",x:""}});
+  return VOC.map(function(v,i){return{id:"d"+i,f:v[2],b:v[0],x:v[1]}});
+ }
+ function deal(){
+  $$("button",tabs).forEach(function(b){b.classList.toggle("on",b.dataset.m===mode)});
+  var d=deck();var known=d.filter(function(c){return (S.cards[c.id]||0)>=2}).length;
+  var pending=shuf(d).sort(function(a,b){return (S.cards[a.id]||0)-(S.cards[b.id]||0)});
+  var c=pending[0];
+  box.innerHTML="<div class='row' style='justify-content:space-between'><b>Dominadas: "+known+" de "+d.length+"</b><span class='hint'>Una tarjeta está dominada cuando la aciertas dos veces seguidas.</span></div><div class='meter'><i style='width:"+(100*known/d.length)+"%'></i></div>";
+  var fl=h("div",{class:"flip"});var fc=h("div",{class:"fc",tabindex:"0",role:"button","aria-label":"Dar la vuelta"});
+  fc.innerHTML="<div class='fr'><b>"+c.f+"</b><span class='hint' style='margin-top:14px;background:var(--card);padding:2px 8px;border-radius:8px'>"+(mode==="f"?"¿En qué año?":mode==="d"?"¿Cómo se dice en español?":"¿Qué significa?")+" Toca para ver</span></div><div class='bk'><div>"+c.b+"</div>"+(c.x?"<i>"+c.x+"</i>":"")+"</div>";
+  fc.onclick=function(){fc.classList.toggle("on")};fc.onkeydown=function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();fc.classList.toggle("on")}};
+  fl.appendChild(fc);box.appendChild(fl);
+  var r=h("div",{class:"row",style:"justify-content:center;margin-top:14px"});
+  var no=h("button",{class:"btn alt"},"😕 No lo sabía"),si=h("button",{class:"btn g"},"😎 Lo sabía");
+  no.onclick=function(){S.cards[c.id]=0;miss("card:"+c.id);deal()};
+  si.onclick=function(){var was=S.cards[c.id]||0;S.cards[c.id]=was+1;hit("card:"+c.id);if(was===1){award(2);toast("¡Dominada! +2")}else award(1);deal()};
+  r.appendChild(no);r.appendChild(si);box.appendChild(r);
+ }
+ deal();
+};
+
+/* ---------- V/F ---------- */
+function vfWords(s){
+ /* devuelve html con palabras clicables; el trozo [..] lleva data-e */
+ var out="",inE=false;s.split(/(\[|\])/).forEach(function(part){if(part==="["){inE=true;return}if(part==="]"){inE=false;return}
+  part.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){out+=w;return}out+="<span class='w'"+(inE?" data-e='1'":"")+">"+esc(w)+"</span>"})});
+ return out;
+}
+function vfItem(idx,done){
+ /* done(puntosV/F, puntosCorrección) */
+ var it=VF[idx],isT=!!it[1];
+ var el=h("div",{class:"card"});el.dataset.i=idx;var p=h("div",{class:"vf"},vfWords(it[0]));el.appendChild(p);
+ var bb=h("div",{class:"vfb"});var bv=h("button",{class:"btn alt"},"Verdadero"),bf=h("button",{class:"btn alt"},"Falso");bb.appendChild(bv);bb.appendChild(bf);el.appendChild(bb);
+ var fb=h("div");el.appendChild(fb);
+ function answer(saysT){
+  bv.disabled=bf.disabled=true;(saysT?bv:bf).classList.remove("alt");
+  if(saysT===isT){
+   if(isT){fb.innerHTML="<div class='fb ok'>✔ Correcto: es verdadera.</div>";hit("vf:"+idx);done(1,1)}
+   else{
+    fb.innerHTML="<div class='fb warn'>✔ Bien, es falsa. Ahora <b>toca la palabra que está mal</b> (como si la tacharas en el examen).</div>";p.classList.add("pick");
+    $$(".w",p).forEach(function(w){w.onclick=function(){if(!p.classList.contains("pick"))return;p.classList.remove("pick");var good=!!w.dataset.e;
+     $$(".w[data-e]",p).forEach(function(x){x.classList.add(good?"hit":"err")});if(!good)w.classList.add("miss");
+     fb.innerHTML="<div class='fb "+(good?"ok":"bad")+"'>"+(good?"✔ ¡Exacto! ":"✘ El error estaba en lo subrayado. ")+"<br><b>Corrección:</b> "+esc(it[2])+"</div>";
+     if(good)hit("vf:"+idx);else miss("vf:"+idx);done(1,good?1:0)}})
+   }
+  }else{
+   miss("vf:"+idx);$$(".w[data-e]",p).forEach(function(x){x.classList.add("err")});
+   fb.innerHTML="<div class='fb bad'>✘ "+(isT?"Era verdadera.":"Era falsa. <b>Corrección:</b> "+esc(it[2]))+"</div>";done(0,0)
+  }
+ }
+ bv.onclick=function(){answer(true)};bf.onclick=function(){answer(false)};
+ return el;
+}
+R.vf=function(app){
+ head(app,"Verdadero o falso","Rondas de 4 frases, como en el examen. En las falsas tienes que encontrar el error y ver cómo se corrige.");
+ var box=h("div");app.appendChild(box);
+ function round(){
+  box.innerHTML="";var w=Object.keys(S.wr).filter(function(k){return k.indexOf("vf:")===0}).map(function(k){return +k.slice(3)});
+  var pick=shuf(w).slice(0,2);shuf(VF.map(function(_,i){return i})).forEach(function(i){if(pick.length<4&&pick.indexOf(i)<0)pick.push(i)});pick=shuf(pick);
+  var got=0,n=0;
+  pick.forEach(function(i,k){var c=vfItem(i,function(a,b){got+=a+b;n++;award(a+b);if(n===4)fin()});c.insertBefore(h("span",{class:"pill"},"Frase "+(k+1)+" de 4"+(S.wr["vf:"+i]?" · la fallaste antes":"")),c.firstChild);box.appendChild(c)});
+  function fin(){var e=h("div",{class:"card",style:"text-align:center"},"<p class='big'>"+got+"/8</p><p>1 punto por acertar V/F y 1 por encontrar el error (en las verdaderas te lo damos).</p>");var b=h("button",{class:"btn"},"Otra ronda →");b.onclick=function(){round();window.scrollTo(0,0)};e.appendChild(b);box.appendChild(e)}
+ }
+ round();
+};
+
+/* ---------- FECHAS ---------- */
+function era(y){return y<756?["Conquista","#a8321f"]:y<929?["Emirato","#1d6b57"]:y<1031?["Califato","#c98a12"]:["Taifas y reinos cristianos","#2257a6"]}
+function ordGame(box,n,onEnd){
+ var evs=shuf(TL.map(function(t,i){return i})).slice(0,n);
+ var ol=h("ol",{class:"ord"});
+ evs.forEach(function(i){var li=h("li",null,"<span class='hd' aria-hidden='true'>☰</span><span>"+esc(TL[i][2])+"</span><input type='number' inputmode='numeric' placeholder='año' aria-label='Año'><span class='ar'><button type='button' aria-label='Subir'>▲</button><button type='button' aria-label='Bajar'>▼</button></span>");li.dataset.i=i;
+  var bs=$$(".ar button",li);bs[0].onclick=function(){if(li.previousElementSibling)ol.insertBefore(li,li.previousElementSibling)};bs[1].onclick=function(){if(li.nextElementSibling)ol.insertBefore(li.nextElementSibling,li)};
+  var hd=$(".hd",li);hd.style.touchAction="none";
+  hd.addEventListener("pointerdown",function(ev){ev.preventDefault();li.classList.add("drag");try{hd.setPointerCapture(ev.pointerId)}catch(e){}
+   function mv(e){var y=e.clientY;var sib=$$("li",ol).filter(function(x){return x!==li});var before=null;for(var k=0;k<sib.length;k++){var r=sib[k].getBoundingClientRect();if(y<r.top+r.height/2){before=sib[k];break}}if(before)ol.insertBefore(li,before);else ol.appendChild(li)}
+   function up(){li.classList.remove("drag");hd.removeEventListener("pointermove",mv);hd.removeEventListener("pointerup",up);hd.removeEventListener("pointercancel",up)}
+   hd.addEventListener("pointermove",mv);hd.addEventListener("pointerup",up);hd.addEventListener("pointercancel",up)});
+  ol.appendChild(li)});
+ box.appendChild(ol);
+ return function check(){
+  var lis=$$("li",ol);var sorted=lis.map(function(l){return +l.dataset.i}).sort(function(a,b){return TL[a][0]-TL[b][0]});var ok=0,oy=0;
+  lis.forEach(function(l,k){var i=+l.dataset.i;var inp=$("input",l);var yr=parseInt(inp.value,10);var po=TL[i][0]===TL[sorted[k]][0];var yo=yr===TL[i][0];if(po)ok++;if(yo)oy++;
+   l.classList.add(po&&yo?"ok":"bad");inp.disabled=true;$$("button",l).forEach(function(b){b.disabled=true});
+   if(!yo){inp.value="";inp.placeholder=TL[i][1];inp.style.borderColor="var(--bad)"}else inp.style.borderColor="var(--ok)";
+   if(po&&yo)hit("tl:"+i);else miss("tl:"+i)});
+  var right=h("div",{class:"model"},"<b>Orden correcto:</b><br>"+sorted.map(function(i){return"<b>"+TL[i][1]+"</b> · "+esc(TL[i][2])}).join("<br>"));box.appendChild(right);
+  return{ord:ok,yr:oy,n:lis.length};
+ };
+}
+R.fechas=function(app){
+ head(app,"Fechas y línea del tiempo","Primero mira la línea; luego juega a «ordena y escribe la fecha», que es lo que pide el examen.");
+ var tabs=h("div",{class:"tabs"}),box=h("div");var mode="juego";
+ [["juego","🎯 Ordena y escribe la fecha"],["linea","📜 Ver la línea del tiempo"]].forEach(function(m){var b=h("button",null,m[1]);b.dataset.m=m[0];b.onclick=function(){mode=m[0];go()};tabs.appendChild(b)});
+ app.appendChild(tabs);app.appendChild(box);
+ function go(){
+  $$("button",tabs).forEach(function(b){b.classList.toggle("on",b.dataset.m===mode)});box.innerHTML="";
+  if(mode==="linea"){
+   var tl=h("div",{class:"tline"});var last="";
+   TL.forEach(function(t){var e=era(t[0]);if(e[0]!==last){tl.appendChild(h("div",{class:"era"},e[0]));last=e[0]}var ev=h("div",{class:"ev"},"<b>"+t[1]+"</b>"+esc(t[2]));ev.style.setProperty("--c",e[1]);tl.appendChild(ev)});
+   box.appendChild(h("p",{class:"hint"},"Truco: 711 → 756 → 929 → 1031 son las cuatro «puertas» de al-Ándalus: conquista, emirato, califato y taifas."));
+   box.appendChild(tl);return;
+  }
+  box.appendChild(h("p",null,"Ordena de <b>más antiguo a más reciente</b> (arrastra ☰ o usa las flechas) y escribe el año de cada uno."));
+  var check=ordGame(box,5);
+  var b=h("button",{class:"btn"},"Corregir");b.onclick=function(){b.remove();var r=check();var pts=r.ord+r.yr;award(pts);
+   box.appendChild(h("div",{class:"fb "+(pts>=8?"ok":pts>=5?"warn":"bad")},"Orden: "+r.ord+"/5 · Años: "+r.yr+"/5. "+(pts===10?"¡Perfecto!":"Las que falles volverán en el repaso de 5 minutos.")));
+   var n=h("button",{class:"btn",style:"margin-top:10px"},"Otra ronda →");n.onclick=go;box.appendChild(n)};
+  box.appendChild(b);
+ }
+ go();
+};
+
+/* ---------- ESQUEMAS ---------- */
+function esqGame(box,k,onDone){
+ var E=ESQ[k];var pool=h("div",{class:"pool"});var all=[];
+ E[1].forEach(function(br,bi){br[1].forEach(function(t){all.push([t,bi])})});
+ var ll=h("div",{class:"llave"},"<div class='root'>"+E[0]+"</div><div class='brace'></div>");var brs=h("div",{class:"brs"});ll.appendChild(brs);
+ var zones=E[1].map(function(br,bi){var row=h("div",{class:"br"},"<div class='lb'>"+br[0]+"</div>");var z=h("div",{class:"zone"});z.dataset.b=bi;row.appendChild(z);brs.appendChild(row);zonify(z,put);return z});
+ zonify(pool,put);
+ function put(c,z){z.appendChild(c);c.classList.remove("bad")}
+ shuf(all).forEach(function(a){var c=h("span",{class:"chip"},esc(a[0]));c.dataset.b=a[1];dragify(c,put);pool.appendChild(c)});
+ box.appendChild(h("p",{class:"hint"},"Arrastra cada pieza a su rama. También puedes tocar una pieza y luego tocar la rama."));
+ box.appendChild(pool);box.appendChild(ll);
+ var b=h("button",{class:"btn",style:"margin-top:14px"},"Comprobar");box.appendChild(b);var fb=h("div");box.appendChild(fb);
+ var tries=0;
+ b.onclick=function(){tries++;var bad=0,left=$$(".chip",pool).length;
+  zones.forEach(function(z){$$(".chip",z).forEach(function(c){if(c.dataset.b===z.dataset.b){c.classList.add("ok","lock")}else{bad++;c.classList.add("bad");pool.appendChild(c)}})});
+  if(!bad&&!left){fb.innerHTML="<div class='fb ok'>✔ ¡Esquema completo"+(tries===1?" a la primera! +6":"! +3")+"</div>";award(tries===1?6:3);hit("esq:"+k);b.disabled=true;if(onDone)onDone(tries)}
+  else{if(bad)miss("esq:"+k);fb.innerHTML="<div class='fb warn'>"+(bad?bad+" pieza"+(bad>1?"s":"")+" estaba"+(bad>1?"n":"")+" en otra rama y ha"+(bad>1?"n":"")+" vuelto arriba. ":"")+(left?"Te quedan piezas por colocar.":"")+"</div>"}
+ };
+}
+R.esquemas=function(app){
+ head(app,"Esquemas para completar","Así se practica la pregunta de «haz un esquema». Cuando lo completes, intenta dibujarlo tú en papel sin mirar.");
+ var tabs=h("div",{class:"tabs"}),box=h("div");var k=0;
+ ESQ.forEach(function(e,i){var b=h("button",null,e[0]+(S.wr["esq:"+i]?" •":""));b.dataset.k=i;b.onclick=function(){k=i;go()};tabs.appendChild(b)});
+ app.appendChild(tabs);app.appendChild(box);
+ function go(){$$("button",tabs).forEach(function(b){b.classList.toggle("on",+b.dataset.k===k)});box.innerHTML="";esqGame(box,k,function(){var n=h("button",{class:"btn alt",style:"margin-top:10px"},"Siguiente esquema →");n.onclick=function(){k=(k+1)%ESQ.length;go()};box.appendChild(n)})}
+ go();
+};
+
+/* ---------- PAREJAS ---------- */
+R.parejas=function(app){
+ head(app,"Parejas","Toca un elemento de la izquierda y luego su pareja de la derecha.");
+ var tabs=h("div",{class:"tabs"}),box=h("div");var k=0;
+ PAR.forEach(function(p,i){var b=h("button",null,p[0]);b.dataset.k=i;b.onclick=function(){k=i;go()};tabs.appendChild(b)});
+ app.appendChild(tabs);app.appendChild(box);
+ function go(){
+  $$("button",tabs).forEach(function(b){b.classList.toggle("on",+b.dataset.k===k)});box.innerHTML="";
+  var P=PAR[k][1];var err=0,ok=0,sel=null;var st=h("p",{class:"hint"},"Errores: 0");box.appendChild(st);
+  var g=h("div",{class:"pairs"}),L=h("div",{class:"col"}),Rr=h("div",{class:"col"});g.appendChild(L);g.appendChild(Rr);box.appendChild(g);
+  shuf(P.map(function(_,i){return i})).forEach(function(i){var b=h("button",{class:"pb"},esc(P[i][0]));b.dataset.i=i;b.onclick=function(){if(b.classList.contains("done"))return;if(sel)sel.classList.remove("sel");sel=b;b.classList.add("sel")};L.appendChild(b)});
+  shuf(P.map(function(_,i){return i})).forEach(function(i){var b=h("button",{class:"pb"},esc(P[i][1]));b.dataset.i=i;b.onclick=function(){if(b.classList.contains("done")||!sel)return;
+   if(sel.dataset.i===b.dataset.i){sel.classList.remove("sel");sel.classList.add("done");b.classList.add("done");hit("par:"+k+":"+i);ok++;sel=null;if(ok===P.length)fin()}
+   else{err++;miss("par:"+k+":"+sel.dataset.i);st.textContent="Errores: "+err;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},400)}};Rr.appendChild(b)});
+  function fin(){var pts=Math.max(2,P.length-err);award(pts);var e=h("div",{class:"fb "+(err?"warn":"ok")},(err?"Completado con "+err+" error"+(err>1?"es":"")+".":"¡Sin errores!")+" +"+pts+" puntos");box.appendChild(e);var n=h("button",{class:"btn",style:"margin-top:10px"},"Otra vez");n.onclick=go;box.appendChild(n)}
+ }
+ go();
+};
+
+/* ---------- DEFINIR ---------- */
+function defItem(vi,onScore){
+ var v=VOC[vi];var el=h("div",{class:"card"},"<p class='lbl' style='font-size:20px;margin:0 0 8px'><b>"+v[0]+"</b> <span class='pill'>"+v[4]+"</span></p>");
+ var ta=h("textarea",{placeholder:"Escribe la definición con tus palabras…",rows:"3",style:"min-height:80px"});ta.value=(S.def[vi]&&S.def[vi].t)||"";ta.oninput=function(){S.def[vi]=S.def[vi]||{};S.def[vi].t=ta.value;save()};el.appendChild(ta);
+ var b=h("button",{class:"btn sm",style:"margin-top:8px"},"Ver definición y corregirme");el.appendChild(b);var fb=h("div");el.appendChild(fb);
+ b.onclick=function(){b.remove();fb.innerHTML="<div class='model'><b>Definición de los apuntes:</b> "+v[1]+"<br><span class='hint'>🇩🇪 "+v[2]+"</span></div><p class='hint' style='margin:8px 0 0'>Marca las ideas que has puesto (con tus palabras también vale):</p>";
+  var ul=h("ul",{class:"keys"});v[3].forEach(function(k){ul.innerHTML+="<li><label><input type='checkbox'> <span>"+k+"</span></label></li>"});fb.appendChild(ul);
+  var res=h("div");fb.appendChild(res);var given=false;
+  function sc(){var n=$$("input:checked",ul).length,t=v[3].length;res.innerHTML="<div class='fb "+(n===t?"ok":n?"warn":"bad")+"'>"+n+" de "+t+" ideas. "+(n===t?"¡Definición completa!":"Repásala: volverá a salir.")+"</div>";if(onScore)onScore(n/t)}
+  $$("input",ul).forEach(function(c){c.onchange=function(){sc();var n=$$("input:checked",ul).length;if(n===v[3].length){hit("voc:"+vi);if(!given){given=true;award(2)}}}});
+  sc();if(!onScore)miss("voc:"+vi);
+ };
+ return el;
+}
+R.definir=function(app){
+ head(app,"Define","Cuatro conceptos por ronda, como en el examen. Escríbelos de memoria y luego compáralos con la definición de los apuntes.");
+ var box=h("div");app.appendChild(box);
+ function round(){box.innerHTML="";var w=Object.keys(S.wr).filter(function(k){return k.indexOf("voc:")===0}).map(function(k){return +k.slice(4)});
+  var pick=shuf(w).slice(0,2);shuf(VOC.map(function(_,i){return i})).forEach(function(i){if(pick.length<4&&pick.indexOf(i)<0)pick.push(i)});
+  box.appendChild(h("p",{class:"lbl"},"<b>Define:</b> "+pick.map(function(i){return VOC[i][0]}).join("; ")+"."));
+  pick.forEach(function(i){box.appendChild(defItem(i))});
+  var n=h("button",{class:"btn"},"Otros cuatro →");n.onclick=function(){round();window.scrollTo(0,0)};box.appendChild(n)}
+ round();
+};
+
+/* ---------- DESARROLLO ---------- */
+function treeHtml(t){return "<div class='tree'><div class='t0'>"+t[0]+"</div>"+t.slice(1).map(function(b){return"<div class='t1'><b>"+b[0]+"</b><ul>"+b[1].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></div>"}).join("")+"</div>"}
+function vocUsed(txt){var n=" "+norm(txt).replace(/[^a-z0-9ñ ]/g," ")+" ";var found=[];
+ VOC.forEach(function(v){var forms=v[0].split(/ o /);if(v[0]==="Califa o jalifa")forms=["califa","jalifa"];
+  for(var i=0;i<forms.length;i++){var f=norm(forms[i]).replace(/[^a-z0-9ñ ]/g," ").trim();var stem=f.length>5?f.replace(/(es|s)$/,""):f;if(n.indexOf(" "+stem)>=0){found.push(v[0]);break}}});
+ return found}
+function desItem(d,opts){
+ opts=opts||{};var id=d[0];var st=S.des[id]||(S.des[id]={});
+ var el=h("div",{class:"card"},"<p style='margin:0 0 8px'><span class='pill r'>"+d[1]+"</span> <b style='font-size:19px'>"+d[2]+"</b></p>");
+ var mode=opts.mode||st.m||"t";var tabs=h("div",{class:"tabs"});
+ if(!opts.mode){[["t","✍️ Responder con texto"],["e","🧩 Responder con esquema"]].forEach(function(m){var b=h("button",null,m[1]);b.dataset.m=m[0];b.onclick=function(){mode=m[0];st.m=mode;save();draw()};tabs.appendChild(b)});el.appendChild(tabs)}
+ var body=h("div");el.appendChild(body);
+ function draw(){
+  $$("button",tabs).forEach(function(b){b.classList.toggle("on",b.dataset.m===mode)});body.innerHTML="";
+  var key=mode==="e"?"e":"t";
+  var ta=h("textarea",{placeholder:mode==="e"?"Haz tu esquema: una idea por línea. Usa guiones para las ramas:\n"+d[2].replace(/[¿?]/g,"")+"\n- Rama 1\n  - idea\n- Rama 2":"Escribe tu respuesta. Intenta poner fechas, nombres y conceptos del tema."});
+  ta.value=st[key]||"";ta.oninput=function(){st[key]=ta.value;save()};body.appendChild(ta);
+  var b=h("button",{class:"btn sm",style:"margin-top:8px"},"Comparar con el modelo");body.appendChild(b);var fb=h("div");body.appendChild(fb);
+  b.onclick=function(){b.remove();
+   fb.innerHTML=mode==="e"?"<div class='model'><b>Esquema modelo</b>"+treeHtml(d[5])+"</div>":"<div class='model'><b>Respuesta modelo:</b><br>"+d[3]+"</div>";
+   fb.appendChild(h("p",{class:"hint",style:"margin:8px 0 0"},"Marca las ideas clave que aparecen en tu respuesta:"));
+   var ul=h("ul",{class:"keys"});d[4].forEach(function(k){ul.innerHTML+="<li><label><input type='checkbox'> <span>"+k+"</span></label></li>"});fb.appendChild(ul);
+   var res=h("div");fb.appendChild(res);var c0=st["c"+key]||[];$$("input",ul).forEach(function(c,i){c.checked=!!c0[i]});
+   function sc(){var a=$$("input",ul).map(function(c){return c.checked});st["c"+key]=a;var n=a.filter(Boolean).length,t=a.length;var r=n/t;
+    res.innerHTML="<div class='fb "+(r>=.8?"ok":r>=.5?"warn":"bad")+"'><b>"+n+" de "+t+" ideas clave.</b> "+(r===1?"¡Respuesta de 10!":r>=.8?"Muy buena: añade lo que falta.":r>=.5?"Vas bien, pero faltan ideas importantes.":"Reescríbela mirando el modelo y vuelve a intentarlo mañana.")+"</div>";
+    if(r>=.8){hit("des:"+id);if(!st["g"+key]){st["g"+key]=1;award(5);toast("+5 puntos")}}save();if(opts.onScore)opts.onScore(r)}
+   $$("input",ul).forEach(function(c){c.onchange=sc});sc();if(!opts.onScore&&(st["c"+key]||[]).filter(Boolean).length/d[4].length<.8)miss("des:"+id);
+  };
+ }
+ draw();return el;
+}
+function redItem(topic,opts){
+ opts=opts||{};var el=h("div",{class:"card"},"<p style='margin:0 0 8px'><span class='pill r'>Redacta</span> <b style='font-size:19px'>Escribe un párrafo de 4 a 6 líneas sobre «"+topic+"». Usa al menos tres conceptos del vocabulario.</b></p>");
+ var ta=h("textarea",{placeholder:"Tu párrafo…"});var k="red:"+topic;ta.value=S.des[k]||"";el.appendChild(ta);var info=h("div",{class:"fb warn"},"Conceptos detectados: ninguno todavía.");el.appendChild(info);
+ function upd(){S.des[k]=ta.value;save();var f=vocUsed(ta.value);var words=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
+  info.className="fb "+(f.length>=3&&words>=45?"ok":"warn");info.innerHTML="Conceptos del vocabulario: <b>"+(f.length?f.join(", "):"ninguno todavía")+"</b> ("+f.length+"/3) · "+words+" palabras "+(words<45?"(4-6 líneas son unas 50-80)":"✓");
+  if(f.length>=3&&words>=45&&!S.done[k]){S.done[k]=1;award(4);toast("+4 puntos")}if(opts.onScore)opts.onScore(Math.min(1,f.length/3)*(words>=45?1:.6))}
+ ta.oninput=upd;upd();return el;
+}
+R.desarrollo=function(app){
+ head(app,"Desarrollo y esquemas","Elige una pregunta. Puedes responderla con texto o con un esquema, como a veces pide tu profesor. Después te autocorriges con el modelo.");
+ var tabs=h("div",{class:"tabs"}),box=h("div");var k=S.lastDes||0;
+ DES.forEach(function(d,i){var b=h("button",null,(i+1)+". "+d[1]+(S.des[d[0]]&&(S.des[d[0]].gt||S.des[d[0]].ge)?" ✓":""));b.dataset.k=i;b.title=d[2];b.onclick=function(){k=i;S.lastDes=k;save();go()};tabs.appendChild(b)});
+ var rb=h("button",null,"✍️ Redacta un párrafo");rb.dataset.k="r";rb.onclick=function(){k="r";go()};tabs.appendChild(rb);
+ app.appendChild(tabs);app.appendChild(box);
+ function go(){$$("button",tabs).forEach(function(b){b.classList.toggle("on",b.dataset.k===String(k))});box.innerHTML="";
+  if(k==="r"){RED.forEach(function(t){box.appendChild(redItem(t))});return}
+  box.appendChild(desItem(DES[k]));var n=h("button",{class:"btn alt"},"Siguiente pregunta →");n.onclick=function(){k=(k+1)%DES.length;S.lastDes=k;save();go();window.scrollTo(0,0)};box.appendChild(n)}
+ go();
+};
+
+/* ---------- ALEMÁN ---------- */
+function deItem(ti,opts){
+ opts=opts||{};var T=DE[ti];var el=h("div",{class:"card"},"<p style='margin:0 0 6px'><span class='pill y'>Lee y responde</span> <b>"+T[0]+"</b></p><p class='de' lang='de'>"+esc(T[1])+"</p>");
+ var ins=[];T[2].forEach(function(q,i){var w=h("div",{class:"q"},"<label class='lbl' lang='de'>"+(i+1)+". "+esc(q[0])+"</label>");var inp=h("input",{type:"text",lang:"de",autocomplete:"off",autocapitalize:"sentences"});w.appendChild(inp);var f=h("div");w.appendChild(f);el.appendChild(w);ins.push([inp,f,q])});
+ var b=h("button",{class:"btn sm",style:"margin-top:8px"},"Corregir");el.appendChild(b);var res=h("div");el.appendChild(res);
+ function check(){var ok=0;ins.forEach(function(x,i){var v=norm(x[0].value);var good=v.length>0&&x[2][2].some(function(k){return v.indexOf(norm(k))>=0});if(good)ok++;
+   x[1].innerHTML="<div class='fb "+(good?"ok":"bad")+"' style='margin-top:6px;padding:6px 10px'>"+(good?"✔ ":"✘ ")+"<span lang='de'>"+esc(x[2][1])+"</span></div>";x[0].disabled=true;if(good)hit("de:"+ti+":"+i);else miss("de:"+ti+":"+i)});
+  return ok}
+ if(opts.exam){el.check=check;b.remove()}
+ else b.onclick=function(){b.remove();var ok=check();award(ok);res.innerHTML="<div class='fb "+(ok>=3?"ok":"warn")+"'>"+ok+" de 4. Responde con frases cortas en alemán, copiando palabras del texto.</div>"};
+ return el;
+}
+R.aleman=function(app){
+ head(app,"Lee y responde (alemán)","Los trozos de tus apuntes que están en alemán, con preguntas como las del examen. Responde con frases cortas; la corrección busca las palabras clave.");
+ var tabs=h("div",{class:"tabs"}),box=h("div");var k=0;
+ DE.forEach(function(d,i){var b=h("button",null,d[0]);b.dataset.k=i;b.onclick=function(){k=i;go()};tabs.appendChild(b)});
+ app.appendChild(tabs);app.appendChild(box);
+ function go(){$$("button",tabs).forEach(function(b){b.classList.toggle("on",+b.dataset.k===k)});box.innerHTML="";box.appendChild(deItem(k));var n=h("button",{class:"btn alt"},"Siguiente texto →");n.onclick=function(){k=(k+1)%DE.length;go()};box.appendChild(n)}
+ go();
+};
+
+/* ---------- SIMULACRO ---------- */
+R.simulacro=function(app){
+ head(app,"Simulacro de examen","Un examen nuevo cada vez, con el formato de tu profesor. Hazlo sin mirar los apuntes. Al entregar, lo automático se corrige solo y el resto te lo corriges con el modelo.");
+ var ex=h("div",{class:"exam"});app.appendChild(ex);
+ var t0=Date.now();var tm=h("p",{class:"hint",style:"text-align:right;margin:0"},"⏱ 0:00");ex.appendChild(tm);
+ route.tm=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);tm.textContent="⏱ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},1000);
+ var part={};function sec(t,p){ex.appendChild(h("h3",null,t+"<span class='pt'>"+p+" puntos</span>"))}
+ /* 1 definiciones */
+ sec("1. Define",2);var dv=shuf(VOC.map(function(_,i){return i})).slice(0,4);ex.appendChild(h("p",{class:"lbl"},dv.map(function(i){return VOC[i][0]}).join("; ")+"."));
+ var dvs=[0,0,0,0];var dEl=dv.map(function(i,k){var c=h("div",{class:"q"},"<span class='lbl'>"+VOC[i][0]+":</span>");var ta=h("textarea",{style:"min-height:60px"});c.appendChild(ta);c.fb=h("div");c.appendChild(c.fb);ex.appendChild(c);return c});
+ /* 2 fechas */
+ sec("2. Ordena estos acontecimientos y escribe su fecha",1.5);var obox=h("div");ex.appendChild(obox);var ocheck=ordGame(obox,5);
+ /* 3 V/F */
+ sec("3. ¿Verdadero o falso? Corrige las falsas",2);var vfi=shuf(VF.map(function(_,i){return i}));var fs=vfi.filter(function(i){return !VF[i][1]}).slice(0,2),ts=vfi.filter(function(i){return VF[i][1]}).slice(0,2);var vsel=shuf(fs.concat(ts));
+ var vfBox=h("div");ex.appendChild(vfBox);
+ /* 4 responde */
+ sec("4. Responde",2);var dq=shuf(DES.map(function(_,i){return i})).slice(0,3);var dsc=[0,0];var dBox=[];
+ dq.slice(0,2).forEach(function(i,k){var c=h("div",{class:"q"},"<span class='lbl'>"+DES[i][2]+"</span>");var ta=h("textarea");c.appendChild(ta);c.fb=h("div");c.appendChild(c.fb);ex.appendChild(c);dBox.push(c)});
+ /* 5 alemán */
+ sec("5. Lee y responde",1);var dei=Math.floor(Math.random()*DE.length);var deEl=deItem(dei,{exam:true});deEl.style.border="none";deEl.style.padding="0";ex.appendChild(deEl);
+ /* 6 escoge */
+ sec("6. Escoge uno de estos",1.5);var topic=RED[Math.floor(Math.random()*RED.length)];var eq=DES[dq[2]];
+ var ch=h("div",null,"<label style='display:block;margin:6px 0'><input type='radio' name='esc' value='a' checked> <b>a)</b> Redacta un párrafo de 4 a 6 líneas sobre «"+topic+"» usando al menos tres conceptos del vocabulario.</label><label style='display:block;margin:6px 0'><input type='radio' name='esc' value='b'> <b>b)</b> Haz un esquema sobre: "+eq[2]+"</label>");ex.appendChild(ch);
+ var escTa=h("textarea",{placeholder:"Escribe aquí tu opción elegida…"});ex.appendChild(escTa);var escFb=h("div");ex.appendChild(escFb);
+ var send=h("button",{class:"btn",style:"margin-top:18px"},"Entregar el examen");ex.appendChild(send);
+ var grade=h("div",{class:"grade",style:"display:none"},"<span>Tu nota (se actualiza al autocorregirte)</span><b>0</b>");app.appendChild(grade);
+ var auto=0,sDef=[0,0,0,0],sDes=[0,0],sEsc=0,vfCount=0;
+ function total(){var t=auto+sDef.reduce(function(a,b){return a+b},0)*0.5+sDes.reduce(function(a,b){return a+b},0)*1+sEsc*1.5;$("b",grade).textContent=t.toFixed(1).replace(".",",");return t}
+ function keys(box,list,cb){var ul=h("ul",{class:"keys"});list.forEach(function(k){ul.innerHTML+="<li><label><input type='checkbox'> <span>"+k+"</span></label></li>"});box.appendChild(ul);$$("input",ul).forEach(function(c){c.onchange=function(){cb($$("input:checked",ul).length/list.length)}})}
+ /* V/F del examen: se responden antes de entregar */
+ var vfDone=[];vsel.forEach(function(i,k){var c=vfItem(i,function(a,b){vfDone[k]=(a+b)*0.25;vfCount++});c.style.border="none";c.style.padding="4px 0";c.style.marginBottom="4px";vfBox.appendChild(c)});
+ vfBox.appendChild(h("p",{class:"hint"},"En este simulacro las V/F se corrigen al momento, para que practiques encontrar el error."));
+ send.onclick=function(){
+  clearInterval(route.tm);send.remove();grade.style.display="";$$("textarea",ex).forEach(function(t){t.readOnly=true});
+  var o=ocheck();auto+=o.ord*0.15+o.yr*0.15;
+  $$(".card",vfBox).forEach(function(c){var bs=$$(".vfb button",c);if(bs.length&&!bs[0].disabled){bs.forEach(function(x){x.disabled=true});var it=VF[+c.dataset.i];miss("vf:"+c.dataset.i);c.appendChild(h("div",{class:"fb bad"},"Sin responder. "+(it[1]?"Era verdadera.":"Era falsa. <b>Corrección:</b> "+esc(it[2]))))}});
+  auto+=vfDone.reduce(function(a,b){return a+(b||0)},0);
+  var ok=deEl.check();auto+=ok*0.25;
+  dEl.forEach(function(c,k){var v=VOC[dv[k]];c.fb.innerHTML="<div class='model'>"+v[1]+"</div>";keys(c.fb,v[3],function(r){sDef[k]=r;if(r<1)miss("voc:"+dv[k]);else hit("voc:"+dv[k]);total()})});
+  dBox.forEach(function(c,k){var d=DES[dq[k]];c.fb.innerHTML="<div class='model'>"+d[3]+"</div>";keys(c.fb,d[4],function(r){sDes[k]=r;total()})});
+  var opt=$("input[name=esc]:checked",ch).value;
+  if(opt==="a"){var f=vocUsed(escTa.value);var w=escTa.value.trim()?escTa.value.trim().split(/\s+/).length:0;sEsc=Math.min(1,f.length/3)*(w>=45?1:.6);escFb.innerHTML="<div class='fb "+(sEsc===1?"ok":"warn")+"'>Conceptos: <b>"+(f.join(", ")||"ninguno")+"</b> ("+f.length+"/3) · "+w+" palabras.</div>"}
+  else{escFb.innerHTML="<div class='model'>"+treeHtml(eq[5])+"</div>";keys(escFb,eq[4],function(r){sEsc=r;total()})}
+  var t=total();
+  var fin=h("div",{class:"card",style:"margin-top:16px"},"<p>Marca las ideas de cada pregunta para completar la nota. Lo automático ya está puntuado: fechas "+(o.ord*0.15+o.yr*0.15).toFixed(2)+"/1,5 · V/F "+vfDone.reduce(function(a,b){return a+(b||0)},0).toFixed(2)+"/2 · alemán "+(ok*0.25).toFixed(2)+"/1.</p>");
+  var sv=h("button",{class:"btn g"},"Guardar mi nota");sv.onclick=function(){var n=total();var d=new Date();S.sim.push({d:d.getDate()+"/"+(d.getMonth()+1),n:n});award(Math.round(n*2));sv.disabled=true;sv.textContent="Guardada: "+n.toFixed(1).replace(".",",");toast("+"+Math.round(n*2)+" puntos")};
+  fin.appendChild(sv);var again=h("button",{class:"btn alt",style:"margin-left:8px"},"Otro simulacro");again.onclick=function(){route()};fin.appendChild(again);ex.appendChild(fin);
+ };
+};
+
+/* ---------- 5 MINUTOS ---------- */
+function mkQuestions(){
+ var Q=[];
+ VF.forEach(function(v,i){Q.push({id:"vf:"+i,k:"vf",i:i})});
+ TL.forEach(function(t,i){Q.push({id:"tl:"+i,k:"tl",i:i})});
+ VOC.forEach(function(v,i){Q.push({id:"voc:"+i,k:"voc",i:i})});
+ PAR.forEach(function(p,k){if(k===4)return;p[1].forEach(function(_,i){Q.push({id:"par:"+k+":"+i,k:"par",p:k,i:i})})});
+ return Q;
+}
+function renderQ(q,box,cb){
+ var opts,ans,txt,tag;
+ if(q.k==="vf"){var v=VF[q.i];tag="Verdadero o falso";txt=v[0].replace(/[\[\]]/g,"");opts=["Verdadero","Falso"];ans=v[1]?0:1}
+ else if(q.k==="tl"){var t=TL[q.i];tag="¿En qué año?";txt=t[2];var ys=shuf(TL.filter(function(x){return x[0]!==t[0]}).map(function(x){return x[1]})).slice(0,3);opts=shuf(ys.concat([t[1]]));ans=opts.indexOf(t[1])}
+ else if(q.k==="voc"){var v2=VOC[q.i];tag="¿Qué concepto es?";txt=v2[1];var ot=shuf(VOC.filter(function(x,j){return j!==q.i}).map(function(x){return x[0]})).slice(0,3);opts=shuf(ot.concat([v2[0]]));ans=opts.indexOf(v2[0])}
+ else{var P=PAR[q.p];var pr=P[1][q.i];tag=P[0];txt=pr[0]+" → ?";var o2=shuf(P[1].filter(function(x,j){return j!==q.i}).map(function(x){return x[1]})).slice(0,3);opts=shuf(o2.concat([pr[1]]));ans=opts.indexOf(pr[1])}
+ box.innerHTML="";var c=h("div",{class:"card"},"<span class='pill'>"+tag+(S.wr[q.id]?" · la fallaste antes":"")+"</span><p style='font-size:20px;font-weight:700;margin:8px 0 0'>"+esc(txt)+"</p>");
+ var g=h("div",{class:"opts"});opts.forEach(function(o,j){var b=h("button",{class:"opt"},esc(o));b.onclick=function(){if(g.dataset.d)return;g.dataset.d=1;var good=j===ans;b.classList.add(good?"ok":"bad");$$(".opt",g)[ans].classList.add("ok");
+   if(good)hit(q.id);else miss(q.id);var extra=(!good&&q.k==="vf"&&VF[q.i][2])?"<div class='fb bad'>"+esc(VF[q.i][2])+"</div>":"";if(extra)c.appendChild(h("div",null,extra));setTimeout(function(){cb(good)},good?650:(extra?2600:1500))};g.appendChild(b)});
+ c.appendChild(g);box.appendChild(c);
+}
+R.rapido=function(app){
+ head(app,"Repaso de 5 minutos","Preguntas rápidas de todo el tema. Primero salen las que has fallado alguna vez. ¡A por la racha!");
+ var box=h("div");app.appendChild(box);
+ var n=nWrong();var start=h("div",{class:"card",style:"text-align:center"},"<p class='big'>5:00</p><p>Tienes <b>"+n+"</b> pregunta"+(n===1?"":"s")+" para repasar. Cada acierto suma un punto; cada racha de 5, un extra.</p>");
+ var b=h("button",{class:"btn"},"⚡ Empezar");start.appendChild(b);box.appendChild(start);
+ b.onclick=function(){
+  var Q=mkQuestions();var w=shuf(Q.filter(function(q){return S.wr[q.id]})),rest=shuf(Q.filter(function(q){return !S.wr[q.id]}));var list=w.concat(rest);
+  var end=Date.now()+5*60*1000,ok=0,tot=0,streak=0,best=0,fails=[],idx=0;
+  box.innerHTML="";var bar=h("div",{class:"row",style:"justify-content:space-between;margin-bottom:8px"},"<span class='timer'>5:00</span><span><b class='ok'>0</b> aciertos · racha <b class='sk'>0</b></span>");box.appendChild(bar);var qb=h("div");box.appendChild(qb);
+  route.tm=setInterval(function(){var s=Math.max(0,Math.ceil((end-Date.now())/1000));$(".timer",bar).textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(s<=0){clearInterval(route.tm);finish()}},250);
+  var over=false;
+  function next(){if(over)return;if(idx>=list.length){list=shuf(Q);idx=0}renderQ(list[idx++],qb,function(good){tot++;if(good){ok++;streak++;best=Math.max(best,streak);award(1);if(streak%5===0){award(2);toast("¡Racha de "+streak+"! +2")}}else{streak=0;fails.push(list[idx-1])}$(".ok",bar).textContent=ok;$(".sk",bar).textContent=streak;next()})}
+  function finish(){over=true;qb.innerHTML="";var e=h("div",{class:"card",style:"text-align:center"},"<p class='big'>"+ok+"/"+tot+"</p><p>Mejor racha: <b>"+best+"</b>. Te quedan <b>"+nWrong()+"</b> para repasar.</p>");
+   if(fails.length){e.innerHTML+="<div style='text-align:left'><b>Repasa estas:</b><ul>"+fails.map(function(q){return"<li>"+esc(q.k==="vf"?VF[q.i][0].replace(/[\[\]]/g,"")+(VF[q.i][2]?" → "+VF[q.i][2]:" (verdadera)"):q.k==="tl"?TL[q.i][1]+": "+TL[q.i][2]:q.k==="voc"?VOC[q.i][0]+": "+VOC[q.i][1]:PAR[q.p][1][q.i][0]+" → "+PAR[q.p][1][q.i][1])+"</li>"}).join("")+"</ul></div>"}
+   var a=h("button",{class:"btn"},"Otros 5 minutos");a.onclick=function(){route()};e.appendChild(a);box.appendChild(e)}
+  next();
+ };
+};
+
+/* ---------- arranque ---------- */
+buildNav();window.addEventListener("hashchange",route);route();
+document.addEventListener("click",function(e){if(selChip&&!e.target.closest(".chip")&&!e.target.closest("[data-zone]"))clearSel()});
+</script>
+<a href="../../index.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#000;color:#fff;font:800 15px Figtree,Helvetica Neue,Arial,sans-serif;padding:12px 18px;border-radius:4px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)">← Biblioteca</a>
+</body>
+</html>

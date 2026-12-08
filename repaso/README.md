@@ -17,6 +17,7 @@ catalogo.js         Lista de actividades: es lo único que se edita
                     espana-reciente.html
 2-eso/
   tecnologia/       tema-3-materiales.html
+  historia/         tema-3-al-andalus.html
 ```
 
 ## Dónde está publicada
