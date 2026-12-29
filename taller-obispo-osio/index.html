@@ -147,7 +147,8 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 .hero { background: #12152F; min-height: 92vh; }
 .hero img { left: auto; right: 0; width: min(56vw, 92vh); height: 100%; object-fit: cover; object-position: 50% 50%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%); mask-image: linear-gradient(to right, transparent 0, #000 38%); }
 .hero::after { background: linear-gradient(0deg, rgba(18,21,47,0.75) 0%, rgba(18,21,47,0) 35%); }
-.hero h1 { max-width: 520px; font-size: clamp(40px, 5.6vw, 80px); }
+.hero h1 { max-width: 620px; font-size: clamp(40px, 5vw, 72px); }
+@media (min-width: 641px) { .hero .wrap { padding-top: 110px; padding-bottom: 64px; } .hero { min-height: min(92vh, 860px); } }
 .hero .actions { max-width: 460px; }
 .hero p { max-width: 460px; }
 .step { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 112px; }
