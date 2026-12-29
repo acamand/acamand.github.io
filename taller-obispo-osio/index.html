@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Osio FM · Taller de Radio Escolar</title>
-<meta name="claude:search" content="Web del taller de radio del CEIP Obispo Osio de Córdoba. Reúne en cuatro pasos el material para empezar una radio escolar: guion, logo y sintonía, sonido y protección de datos, más el primer programa y el primer paso. Portada azul noche con el logotipo de Osio FM; resto en blanco, negro y rojo.">
+<title>Taller de Radio Escolar · CEIP Obispo Osio</title>
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -143,14 +142,10 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
   .app .wrap { padding-top: 72px; padding-bottom: 72px; }
 }
 
-/* Osio FM */
-.hero { background: #12152F; min-height: 92vh; }
-.hero img { left: auto; right: 0; width: min(56vw, 92vh); height: 100%; object-fit: cover; object-position: 50% 50%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%); mask-image: linear-gradient(to right, transparent 0, #000 38%); }
-.hero::after { background: linear-gradient(0deg, rgba(18,21,47,0.75) 0%, rgba(18,21,47,0) 35%); }
-.hero h1 { max-width: 620px; font-size: clamp(40px, 5vw, 72px); }
-@media (min-width: 641px) { .hero .wrap { padding-top: 110px; padding-bottom: 64px; } .hero { min-height: min(92vh, 860px); } }
-.hero .actions { max-width: 460px; }
+/* Propio de esta web */
+.hero h1 { max-width: 760px; font-size: clamp(42px, 6.4vw, 88px); }
 .hero p { max-width: 460px; }
+@media (min-width: 641px) { .hero { min-height: min(92vh, 860px); } .hero .wrap { padding-top: 120px; padding-bottom: 72px; } }
 .step { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 112px; }
 .step .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; padding-top: 96px; padding-bottom: 96px; align-items: start; }
 .step h2 { font-size: clamp(40px, 6vw, 72px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 16px 0 20px; }
@@ -165,10 +160,6 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 .app { margin-top: 0; }
 @media (max-width: 920px) { .step .wrap, .soon { grid-template-columns: 1fr; gap: 28px; } }
 @media (max-width: 640px) {
-  .hero { min-height: 0; flex-direction: column; align-items: stretch; }
-  .hero img { position: relative; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 22%); mask-image: linear-gradient(to top, transparent 0, #000 22%); }
-  .hero::after { display: none; }
-  .hero .wrap { padding-top: 0; margin-top: -16px; }
   .step { margin-top: 72px; } .step .wrap { padding-top: 64px; padding-bottom: 64px; }
 }
 </style>
@@ -177,7 +168,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#inicio"><i class="dot"></i><span>Osio FM</span></a>
+    <a class="brand" href="#inicio"><i class="dot"></i><span>Radio Escolar</span></a>
     <nav class="nav" aria-label="Secciones">
       <a class="hide-s" href="#material">Material</a>
       <a class="hide-s" href="#al-aire">Al aire</a>
@@ -189,7 +180,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 
 <main id="inicio">
   <section class="hero">
-    <img src="img/osio-fm.jpg" alt="Logotipo de Osio FM: un micrófono clásico cromado sobre un disco dorado con arcos rojos y una banda azul con el nombre">
+    <img src="img/estudio.jpg" alt="Estudio de radio en penumbra con un micrófono en primer plano y el piloto rojo encendido al fondo">
     <div class="wrap">
       <div class="eyebrow"><i class="dot"></i>CEIP Obispo Osio · Córdoba</div>
       <h1>Vuestra radio empieza aquí.</h1>
@@ -214,7 +205,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
         <p>El porqué de una radio y las herramientas para empezar, para repasarlas cuando queráis.</p>
       </div>
       <div class="list">
-        <a class="res" href="presentaciones/osio-fm.html" target="_blank" rel="noopener"><span><span class="k">Presentación</span><span class="t">Todo el taller de un vistazo</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="res" href="presentaciones/taller.html" target="_blank" rel="noopener"><span><span class="k">Presentación</span><span class="t">Todo el taller de un vistazo</span></span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </article>
     <article class="row">
@@ -237,7 +228,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
         <p>Un logo y una sintonía propios. El secreto está en el prompt: copiadlo y cambiad lo que queráis.</p>
       </div>
       <div class="list">
-        <a class="res" href="https://docs.google.com/document/d/1AuMrFlFt38L7JiSvEqf6aXXFJYBW9F-m0fLfp4bW4IQ/edit?usp=sharing" target="_blank" rel="noopener"><span><span class="k">Documento</span><span class="t">El prompt del logo de Osio FM</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="res" href="https://docs.google.com/document/d/1AuMrFlFt38L7JiSvEqf6aXXFJYBW9F-m0fLfp4bW4IQ/edit?usp=sharing" target="_blank" rel="noopener"><span><span class="k">Documento</span><span class="t">El prompt del logo</span></span><span class="arrow" aria-hidden="true">→</span></a>
         <a class="res" href="https://gemini.google.com/app" target="_blank" rel="noopener"><span><span class="k">Herramienta · Logo</span><span class="t">Gemini</span></span><span class="arrow" aria-hidden="true">→</span></a>
         <a class="res" href="https://suno.com" target="_blank" rel="noopener"><span><span class="k">Herramienta · Sintonía</span><span class="t">Suno</span></span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
@@ -247,12 +238,11 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
       <div>
         <div class="when">El sonido</div>
         <h3>Con un móvil o con la mesa</h3>
-        <p>Se puede empezar con un móvil y limpiar la voz después. Y si usáis la mesa de mezclas, aquí la tenéis explicada sin tecnicismos.</p>
+        <p>Se puede empezar con un móvil y limpiar la voz después. Y vuestra mesa de mezclas, explicada sin tecnicismos.</p>
       </div>
       <div class="list">
         <a class="res" href="https://podcast.adobe.com" target="_blank" rel="noopener"><span><span class="k">Herramienta · Voz</span><span class="t">Adobe Podcast: limpia el sonido</span></span><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="res" href="presentaciones/complementos-y-mesa-efx8.html" target="_blank" rel="noopener"><span><span class="k">Presentación</span><span class="t">La mesa Soundcraft EFX8</span></span><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="res" href="presentaciones/complementos-y-mesa-pa8.html" target="_blank" rel="noopener"><span><span class="k">Presentación</span><span class="t">La mesa Depusheng PA-8</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="res" href="presentaciones/complementos-y-mesa.html" target="_blank" rel="noopener"><span><span class="k">Presentación</span><span class="t">Vuestra mesa: conexiones y botones</span></span><span class="arrow" aria-hidden="true">→</span></a>
         <a class="res" href="juego/monta-el-estudio.html" target="_blank" rel="noopener"><span><span class="k">Juego</span><span class="t">Monta el estudio</span></span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </article>
@@ -272,7 +262,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 
   <section class="onair wrap" id="al-aire">
     <div class="section-head">
-      <div class="eyebrow">Osio FM</div>
+      <div class="eyebrow">Vuestro programa</div>
       <h2>Al aire</h2>
     </div>
     <!-- Cuando esté el programa: sustituir este bloque por el reproductor
@@ -296,7 +286,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
       <div>
         <div class="eyebrow">El primer paso</div>
         <h2>12 de febrero.</h2>
-        <p>Es viernes, la víspera del Día Mundial de la Radio. Una buena excusa para estrenar Osio FM con algo pequeño.</p>
+        <p>Es viernes, la víspera del Día Mundial de la Radio. Una buena excusa para estrenar vuestra radio con algo pequeño.</p>
       </div>
       <ol>
         <li>¿Quién lo lleva?</li>
