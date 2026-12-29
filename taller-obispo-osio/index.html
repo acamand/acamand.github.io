@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Osio FM · Taller de Radio Escolar</title>
+<meta name="claude:search" content="Web del taller de radio del CEIP Obispo Osio de Córdoba. Reúne en cuatro pasos el material para empezar una radio escolar: guion, logo y sintonía, sonido y protección de datos, más el primer programa y el primer paso. Portada azul noche con el logotipo de Osio FM; resto en blanco, negro y rojo.">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#141414">
+<meta name="description" content="Material del taller de radio del CEIP Obispo Osio de Córdoba: guion, logo, sintonía, sonido y protección de datos.">
+<style>
+@font-face { font-family: 'Montserrat'; font-weight: 400; font-display: swap; src: url('fuentes/montserrat-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 500; font-display: swap; src: url('fuentes/montserrat-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 600; font-display: swap; src: url('fuentes/montserrat-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-display: swap; src: url('fuentes/montserrat-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 800; font-display: swap; src: url('fuentes/montserrat-latin-800-normal.woff2') format('woff2'); }
+
+:root {
+  --ink: #141414;
+  --paper: #F3F3F1;
+  --white: #FBFBFA;
+  --grey: #5F5F5F;
+  --grey-2: #8A8A87;
+  --line: #D9D9D5;
+  --line-dark: #333331;
+  --red: #E1352C;
+  --red-dark: #C42A22;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 'Montserrat', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grey); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); flex: none; }
+
+/* barra superior */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background 0.25s ease, border-color 0.25s ease; border-bottom: 1px solid transparent; }
+.top.solid { background: rgba(20,20,20,0.94); backdrop-filter: blur(10px); border-bottom-color: var(--line-dark); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 800; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; }
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav a { color: #CFCFCB; font-size: 14px; font-weight: 600; transition: color 0.15s ease; }
+.nav a:hover { color: var(--white); }
+.nav a.cta { color: var(--white); border: 1px solid rgba(251,251,250,0.45); padding: 9px 16px; border-radius: 6px; display: inline-flex; align-items: center; gap: 8px; }
+.nav a.cta:hover { border-color: var(--red); background: var(--red); }
+
+/* portada */
+.hero { position: relative; min-height: 88vh; display: flex; align-items: flex-end; background: var(--ink); color: var(--white); overflow: hidden; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,20,20,0.92) 0%, rgba(20,20,20,0.6) 45%, rgba(20,20,20,0.1) 80%), linear-gradient(0deg, rgba(20,20,20,0.85) 0%, rgba(20,20,20,0) 40%); }
+.hero .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 88px; padding-top: 140px; }
+.hero .eyebrow { color: #BDBDBD; display: flex; align-items: center; gap: 12px; }
+.hero h1 { font-size: clamp(44px, 7.4vw, 96px); font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; margin: 22px 0 24px; max-width: 900px; }
+.hero p { font-size: clamp(18px, 2vw, 21px); color: #CFCFCB; max-width: 560px; margin: 0 0 40px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; padding: 16px 24px; border-radius: 6px; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.btn.light { background: var(--white); color: var(--ink); }
+.btn.light:hover { background: #E6E6E2; }
+.btn.red { background: var(--red); color: var(--white); }
+.btn.red:hover { background: var(--red-dark); }
+.btn.ghost { border: 1px solid rgba(251,251,250,0.45); color: var(--white); }
+.btn.ghost:hover { border-color: var(--white); }
+
+.facts { border-bottom: 1px solid var(--line); background: var(--white); }
+.facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.fact { padding: 26px 0; }
+.fact + .fact { padding-left: 28px; border-left: 1px solid var(--line); }
+.fact b { display: block; font-size: 15px; font-weight: 700; }
+.fact span { font-size: 14px; color: var(--grey); }
+
+/* índice de sesiones */
+.index { padding-top: 112px; padding-bottom: 0; }
+.section-head { margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 12px 0 0; }
+
+.row { display: grid; grid-template-columns: 140px 1fr 1.15fr; gap: 40px; padding: 48px 0; border-top: 1px solid var(--ink); }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.num { font-size: 88px; font-weight: 800; line-height: 0.82; letter-spacing: -0.05em; }
+.num.r { color: var(--red); }
+.when { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; font-weight: 600; color: var(--grey); letter-spacing: 0.02em; }
+.badge { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); background: var(--red); padding: 4px 9px; border-radius: 4px; }
+.row h3 { font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 10px 0 12px; }
+.row p { margin: 0; color: var(--grey); font-size: 16px; }
+
+.list { display: flex; flex-direction: column; }
+.res { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); transition: padding 0.2s ease; }
+.res:first-child { border-top: 1px solid var(--line); }
+.res .k { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--grey-2); margin-bottom: 4px; }
+.res .t { display: block; font-size: 18px; font-weight: 700; line-height: 1.3; transition: color 0.2s ease; }
+.res .arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 17px; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.res:hover { padding-left: 8px; }
+.res:hover .arrow { background: var(--red); border-color: var(--red); color: var(--white); }
+.res:hover .t { color: var(--red-dark); }
+
+/* app */
+.onair { padding-top: 64px; }
+.onair .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.prog { border-top: 1px solid var(--ink); padding-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+.prog .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); }
+.prog .tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.prog h3 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+.prog audio { width: 100%; }
+.prog a { font-size: 14px; font-weight: 600; color: var(--grey); }
+@media (max-width: 860px) { .onair .grid { grid-template-columns: 1fr; } .onair { padding-top: 32px; } }
+.app { background: var(--ink); color: var(--white); margin-top: 112px; }
+.app .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: end; padding-top: 112px; padding-bottom: 112px; }
+.rec { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); border: 1.5px solid var(--red); padding: 8px 14px 8px 12px; border-radius: 4px; }
+.rec .dot { animation: blink 2.2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.3; } }
+.app h2 { font-size: clamp(40px, 6vw, 76px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 28px 0 0; }
+.app p { color: #BDBDBD; font-size: 18px; margin: 0 0 32px; max-width: 420px; }
+.app small { display: block; color: var(--grey-2); font-size: 13px; margin-top: 16px; }
+
+footer { background: var(--ink); color: var(--grey-2); border-top: 1px solid var(--line-dark); font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 28px; padding-bottom: 36px; }
+footer a:hover { color: var(--white); }
+
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .rec .dot { animation: none; } }
+
+@media (max-width: 920px) {
+  .row { grid-template-columns: 1fr; gap: 20px; padding: 40px 0; }
+  .num { font-size: 64px; }
+  .facts .wrap { grid-template-columns: 1fr 1fr; }
+  .fact:nth-child(3) { padding-left: 0; border-left: none; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .app .wrap { grid-template-columns: 1fr; align-items: start; gap: 32px; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 20px; }
+  .nav { gap: 16px; }
+  .nav .hide-s { display: none; }
+  .hero { min-height: 82vh; }
+  .hero .wrap { padding-bottom: 56px; }
+  .hero::after { background: linear-gradient(0deg, rgba(20,20,20,0.95) 0%, rgba(20,20,20,0.7) 55%, rgba(20,20,20,0.35) 100%); }
+  .index { padding-top: 72px; }
+  .app { margin-top: 72px; }
+  .app .wrap { padding-top: 72px; padding-bottom: 72px; }
+}
+
+/* Osio FM */
+.hero { background: #12152F; min-height: 92vh; }
+.hero img { left: auto; right: 0; width: min(56vw, 92vh); height: 100%; object-fit: cover; object-position: 50% 50%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%); mask-image: linear-gradient(to right, transparent 0, #000 38%); }
+.hero::after { background: linear-gradient(0deg, rgba(18,21,47,0.75) 0%, rgba(18,21,47,0) 35%); }
+.hero h1 { max-width: 520px; font-size: clamp(40px, 5.6vw, 80px); }
+.hero .actions { max-width: 460px; }
+.hero p { max-width: 460px; }
+.step { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 112px; }
+.step .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; padding-top: 96px; padding-bottom: 96px; align-items: start; }
+.step h2 { font-size: clamp(40px, 6vw, 72px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 16px 0 20px; }
+.step p { margin: 0; color: var(--grey); max-width: 440px; }
+.step ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.step li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr; padding: 22px 0; border-top: 1px solid var(--line); font-size: 20px; font-weight: 700; line-height: 1.35; }
+.step li:last-child { border-bottom: 1px solid var(--line); }
+.step li::before { content: counter(s); color: var(--red); font-weight: 800; }
+.soon { border-top: 1px solid var(--ink); padding-top: 24px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; }
+.soon h3 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 14px 0 0; }
+.soon p { margin: 0; color: var(--grey); }
+.app { margin-top: 0; }
+@media (max-width: 920px) { .step .wrap, .soon { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 640px) {
+  .hero { min-height: 0; flex-direction: column; align-items: stretch; }
+  .hero img { position: relative; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 22%); mask-image: linear-gradient(to top, transparent 0, #000 22%); }
+  .hero::after { display: none; }
+  .hero .wrap { padding-top: 0; margin-top: -16px; }
+  .step { margin-top: 72px; } .step .wrap { padding-top: 64px; padding-bottom: 64px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><i class="dot"></i><span>Osio FM</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a class="hide-s" href="#material">Material</a>
+      <a class="hide-s" href="#al-aire">Al aire</a>
+      <a class="hide-s" href="#primer-paso">Primer paso</a>
+      <a class="cta" href="#app"><i class="dot"></i>Dale al Rec</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <img src="img/osio-fm.jpg" alt="Logotipo de Osio FM: un micrófono clásico cromado sobre un disco dorado con arcos rojos y una banda azul con el nombre">
+    <div class="wrap">
+      <div class="eyebrow"><i class="dot"></i>CEIP Obispo Osio · Córdoba</div>
+      <h1>Vuestra radio empieza aquí.</h1>
+      <p>Todo lo que necesitáis para pasar de una tarde de taller a vuestro primer programa.</p>
+      <div class="actions">
+        <a class="btn light" href="#material">Ver el material ↓</a>
+        <a class="btn ghost" href="#primer-paso">El primer paso</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="index wrap" id="material">
+    <div class="section-head">
+      <div class="eyebrow">Material</div>
+      <h2>De la idea al aire</h2>
+    </div>
+    <article class="row">
+      <div class="num" aria-hidden="true">00</div>
+      <div>
+        <div class="when">Lo que vimos en el taller</div>
+        <h3>La presentación</h3>
+        <p>El porqué de una radio y las herramientas para empezar, para repasarlas cuando queráis.</p>
+      </div>
+      <div class="list">
+        <a class="res" href="presentaciones/osio-fm.html" target="_blank" rel="noopener"><span><span class="k">Presentación</span><span class="t">Todo el taller de un vistazo</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="row">
+      <div class="num" aria-hidden="true">01</div>
+      <div>
+        <div class="when">Antes de grabar</div>
+        <h3>Qué vais a decir</h3>
+        <p>Con un guion corto se pierde el miedo. Elegid una plantilla o empezad por una entrevista.</p>
+      </div>
+      <div class="list">
+        <a class="res" href="https://nomadinpics.com/dale-al-rec/" target="_blank" rel="noopener"><span><span class="k">App · Gratis</span><span class="t">Dale al Rec: el guion, en minutos</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="res" href="recursos/tarjeta-entrevista.pdf" target="_blank" rel="noopener"><span><span class="k">Tarjeta · PDF</span><span class="t">La entrevista de la semana</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="row">
+      <div class="num" aria-hidden="true">02</div>
+      <div>
+        <div class="when">La identidad</div>
+        <h3>Cómo os van a reconocer</h3>
+        <p>Un logo y una sintonía propios. El secreto está en el prompt: copiadlo y cambiad lo que queráis.</p>
+      </div>
+      <div class="list">
+        <a class="res" href="https://docs.google.com/document/d/1AuMrFlFt38L7JiSvEqf6aXXFJYBW9F-m0fLfp4bW4IQ/edit?usp=sharing" target="_blank" rel="noopener"><span><span class="k">Documento</span><span class="t">El prompt del logo de Osio FM</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="res" href="https://gemini.google.com/app" target="_blank" rel="noopener"><span><span class="k">Herramienta · Logo</span><span class="t">Gemini</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="res" href="https://suno.com" target="_blank" rel="noopener"><span><span class="k">Herramienta · Sintonía</span><span class="t">Suno</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="row">
+      <div class="num" aria-hidden="true">03</div>
+      <div>
+        <div class="when">El sonido</div>
+        <h3>Con un móvil o con la mesa</h3>
+        <p>Se puede empezar con un móvil y limpiar la voz después. Y si usáis la mesa de mezclas, aquí la tenéis explicada sin tecnicismos.</p>
+      </div>
+      <div class="list">
+        <a class="res" href="https://podcast.adobe.com" target="_blank" rel="noopener"><span><span class="k">Herramienta · Voz</span><span class="t">Adobe Podcast: limpia el sonido</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="res" href="presentaciones/complementos-y-mesa-efx8.html" target="_blank" rel="noopener"><span><span class="k">Presentación</span><span class="t">La mesa Soundcraft EFX8</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="res" href="presentaciones/complementos-y-mesa-pa8.html" target="_blank" rel="noopener"><span><span class="k">Presentación</span><span class="t">La mesa Depusheng PA-8</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="res" href="juego/monta-el-estudio.html" target="_blank" rel="noopener"><span><span class="k">Juego</span><span class="t">Monta el estudio</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="row">
+      <div class="num" aria-hidden="true">04</div>
+      <div>
+        <div class="when">Antes de publicar</div>
+        <h3>Proteger su voz</h3>
+        <p>La voz identifica igual que la cara. Qué hay que pedir a las familias y qué conviene evitar.</p>
+      </div>
+      <div class="list">
+        <a class="res" href="presentaciones/proteger-su-voz.html" target="_blank" rel="noopener"><span><span class="k">Presentación</span><span class="t">Proteger su voz</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="res" href="recursos/guia-proteccion-datos.pdf" target="_blank" rel="noopener"><span><span class="k">Guía · PDF</span><span class="t">Protección de datos, paso a paso</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </section>
+
+  <section class="onair wrap" id="al-aire">
+    <div class="section-head">
+      <div class="eyebrow">Osio FM</div>
+      <h2>Al aire</h2>
+    </div>
+    <!-- Cuando esté el programa: sustituir este bloque por el reproductor
+    <article class="prog">
+      <span class="tag"><i></i>Programa 1</span>
+      <h3>Título del programa</h3>
+      <audio controls preload="metadata" src="audio/programa-1.mp3">Tu navegador no puede reproducir el audio.</audio>
+      <a href="audio/programa-1.mp3" download>Descargar MP3 →</a>
+    </article> -->
+    <div class="soon">
+      <div>
+        <span class="rec" style="color:var(--ink)"><i class="dot"></i>Muy pronto</span>
+        <h3>El programa del claustro</h3>
+      </div>
+      <p>Aquí podréis escuchar el programa que grabamos en el taller en cuanto esté montado.</p>
+    </div>
+  </section>
+
+  <section class="step" id="primer-paso">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">El primer paso</div>
+        <h2>12 de febrero.</h2>
+        <p>Es viernes, la víspera del Día Mundial de la Radio. Una buena excusa para estrenar Osio FM con algo pequeño.</p>
+      </div>
+      <ol>
+        <li>¿Quién lo lleva?</li>
+        <li>¿Con qué grupo?</li>
+        <li>¿Qué sección será la primera?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="app" id="app">
+    <div class="wrap">
+      <div>
+        <span class="rec"><i class="dot"></i>Dale al rec</span>
+        <h2>Tu guion, en minutos.</h2>
+      </div>
+      <div>
+        <p>Plantillas de guion en español para el programa de radio de tu centro. Gratis, sin registro y sin inteligencia artificial.</p>
+        <a class="btn red" href="https://nomadinpics.com/dale-al-rec/" target="_blank" rel="noopener">Abrir Dale al Rec →</a>
+        <small>Funciona en el navegador del ordenador, la tableta o el móvil.</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Taller de Radio Escolar · CEIP Obispo Osio, Córdoba</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var top = document.getElementById('top');
+  function onScroll() { top.classList.toggle('solid', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Presentación del taller · Osio FM</title>
+<link rel="icon" type="image/png" href="../img/favicon-32.png">
+<style>
+@font-face{font-family:'Montserrat';font-weight:400;font-display:swap;src:url('../fuentes/montserrat-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:500;font-display:swap;src:url('../fuentes/montserrat-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:600;font-display:swap;src:url('../fuentes/montserrat-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:700;font-display:swap;src:url('../fuentes/montserrat-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:800;font-display:swap;src:url('../fuentes/montserrat-latin-800-normal.woff2') format('woff2')}
+:root{
+  --ink:#141414;
+  --paper:#F3F3F1;
+  --red:#E1352C;
+  --grey:#5F5F5F;
+  --ongrey:#BDBDBD;
+  --ph:#262626;
+}
+body{font-family:'Montserrat',Arial,sans-serif;color:var(--ink)}
+section{padding:128px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:'Montserrat',Arial,sans-serif;color:var(--ink)}
+h1{font-size:128px;font-weight:800;line-height:1;letter-spacing:-3px}
+h2{font-size:88px;font-weight:800;line-height:1.05;letter-spacing:-2px}
+p{font-size:40px;line-height:1.35}
+.red{color:var(--red)}
+.muted{font-size:28px;font-weight:500;color:var(--grey);letter-spacing:1px}
+
+section.dark{background:var(--ink);color:var(--paper)}
+section.dark h1,section.dark h2{color:var(--paper)}
+section.dark .muted{color:var(--ongrey)}
+
+/* Luz de grabación: el elemento que se repite */
+.dot{width:32px;height:32px;background:var(--red)}
+
+/* Hueco de fotografía con su prompt */
+.ph{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;padding:128px 128px 128px 1120px;background:var(--ph);display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+.ph .tag{font-size:26px;font-weight:700;color:var(--red);letter-spacing:1px}
+.ph .prompt{font-size:24px;line-height:1.45;color:var(--ongrey)}
+
+/* Texto sobre foto */
+.over{position:absolute;left:128px;width:900px;display:flex;flex-direction:column;gap:28px}
+.over h1{color:var(--paper)}
+.over .muted{color:var(--ongrey)}
+
+/* Frases de impacto sobre negro */
+.statement{font-size:104px;font-weight:800;line-height:1.08;letter-spacing:-2px;width:1450px}
+
+/* El 14 */
+.fourteen{display:flex;gap:96px;align-items:center;flex:1}
+.fourteen .num{font-size:400px;font-weight:800;line-height:0.85;letter-spacing:-12px;color:var(--red)}
+.fourteen .txt{display:flex;flex-direction:column;gap:32px;width:960px}
+
+/* Sí / No */
+.yesno{display:grid;grid-template-columns:1fr 1fr;gap:120px;flex:1}
+.yn{display:flex;flex-direction:column;gap:0}
+.yn .head{font-size:120px;font-weight:800;line-height:1;letter-spacing:-3px;padding-bottom:28px}
+.yn .item{font-size:44px;font-weight:600;line-height:1.25;padding:22px 0;border-top:2px solid #CFCFCB}
+.yn.no .head{color:var(--red)}
+
+/* Quiz */
+.quiz{display:flex;flex-direction:column;gap:56px;flex:1;justify-content:center}
+.quiz .q{font-size:64px;font-weight:700;line-height:1.2;letter-spacing:-1px;width:1500px}
+.quiz .ans{display:flex;flex-direction:column;gap:12px}
+.quiz .a{font-size:80px;font-weight:800;line-height:1;color:var(--red)}
+.quiz .why{font-size:40px;color:var(--grey)}
+.fragment{opacity:0}
+.fragment.visible{opacity:1;transition:opacity .4s ease}
+
+/* Fuentes */
+.refs{display:flex;flex-direction:column;gap:28px;width:1500px}
+.refs p{font-size:32px;line-height:1.4}
+.refs a{color:var(--ink);text-decoration:underline}
+
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.slow{animation:fadein 1.2s ease both}
+
+/* Lista numerada (autorización, condiciones) */
+.nlist{display:flex;flex-direction:column;gap:22px}
+.ni{display:flex;gap:28px;align-items:baseline}
+.ni .k{font-size:48px;font-weight:800;color:var(--red);width:40px;flex-shrink:0;line-height:1}
+.ni .t{font-size:38px;font-weight:600;line-height:1.25}
+section.dark .ni .t{color:var(--paper)}
+
+/* Foto a media pantalla */
+.half-ph{position:absolute;left:1040px;top:0;width:880px;height:1080px;box-sizing:border-box;padding:96px 80px;background:var(--ph);display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+.half-ph .tag{font-size:26px;font-weight:700;color:var(--red);letter-spacing:1px}
+.half-ph .prompt{font-size:24px;line-height:1.45;color:var(--ongrey)}
+
+/* Condiciones en rejilla */
+.cond{display:grid;grid-template-columns:1fr 1fr;gap:36px 80px;width:1560px}
+
+/* Dos columnas de pasos (Android / Apple) */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:120px;margin-top:64px}
+.col{display:flex;flex-direction:column;gap:40px}
+.col .ni .t{font-size:48px}
+.col .ni .k{font-size:56px}
+.col h3{font-size:72px;font-weight:800;letter-spacing:-1px;padding-bottom:16px;border-bottom:3px solid var(--ink)}
+
+/* Antes / después */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:96px;width:1500px}
+.ab .k{font-size:120px;font-weight:800;line-height:1;letter-spacing:-3px}
+.ab .t{font-size:36px;color:var(--ongrey);margin-top:16px}
+
+/* Capturas */
+.shot{object-fit:contain;border-radius:16px;box-shadow:0 12px 40px rgba(20,20,20,.18)}
+.cap{font-size:32px;font-weight:700;margin-top:20px}
+
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+h1,h2,h3,p{margin:0}
+#deck{position:absolute;left:50%;top:calc(50% - 30px);width:1920px;height:1080px;transform-origin:0 0}
+#deck>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .35s ease}
+#deck>section.on{visibility:visible;opacity:1}
+#nav{position:fixed;right:12px;bottom:4px;z-index:5;display:flex;align-items:center;gap:6px;background:rgba(20,20,20,.78);color:#fff;border-radius:999px;padding:4px;font:600 14px Montserrat,sans-serif}
+#nav button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font:inherit;font-size:20px;cursor:pointer}
+#nav button:hover{background:var(--red)}
+#nav button:focus-visible{outline:2px solid #fff}
+@media (prefers-reduced-motion:reduce){#deck>section{transition:none}}
+</style>
+</head>
+<body>
+<main id="deck">
+<section id="d1" class="dark" style="justify-content:center">
+<div class="dot" style="border-radius:50%"></div>
+<h1>Algo de contexto</h1>
+<p class="muted">Por qué una radio, y por qué en un cole como el nuestro</p>
+
+</section>
+<section id="d2" class="dark">
+<div style="position:absolute;left:128px;top:0;width:760px;height:1080px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p class="muted" style="color:var(--red);font-weight:700;letter-spacing:4px">UNA REALIDAD DE FRONTERA</p>
+<p style="font-size:300px;font-weight:800;line-height:0.9;letter-spacing:-12px;color:var(--paper)">13.º</p>
+<p style="font-size:48px;font-weight:700;line-height:1.2;color:var(--paper)">barrio con menor renta de&nbsp;España</p>
+<p class="muted" style="letter-spacing:0;font-size:24px">Sector Sur de Córdoba · INE, Indicadores Urbanos 2023</p>
+</div>
+<div style="position:absolute;left:1008px;top:220px;width:3px;height:640px;background:var(--red)"></div>
+<div style="position:absolute;left:1128px;top:0;width:664px;height:1080px;display:flex;flex-direction:column;justify-content:center;gap:44px">
+<p class="muted" style="color:var(--red);font-weight:700;letter-spacing:4px">EL BARRO</p>
+<p  style="font-size:56px;font-weight:800;line-height:1.1;color:var(--paper)">Absentismo.</p>
+<p  style="font-size:56px;font-weight:800;line-height:1.1;color:var(--paper)">Conductas disruptivas.</p>
+<p  style="font-size:56px;font-weight:800;line-height:1.1;color:var(--paper)">Familias lejos del cole.</p>
+<p  style="font-size:56px;font-weight:800;line-height:1.1;color:var(--paper)">Niños y niñas que no se veían capaces.</p>
+</div>
+
+</section>
+<section id="d3" style="justify-content:center">
+<div class="dot" style="border-radius:50%"></div>
+<h1 style="width:820px">¿Cómo empezó todo?</h1>
+<p style="font-size:40px;width:820px">Un buen elemento detonador siempre ayuda…</p>
+<img src="osio-fm/ondas-de-barrio.webp" alt="Logotipo de Ondas de Barrio: un radiocasete con ojos delante de una ciudad al atardecer y el nombre en letras de grafiti" style="position:absolute;left:1008px;top:250px;width:784px;height:569px;object-fit:contain">
+
+</section>
+<section id="d4" style="justify-content:center">
+<div class="dot" style="border-radius:50%"></div>
+<h1 style="font-size:104px;width:1500px">No es un milagro.<br>Es un niño al que le dimos un&nbsp;micro y un&nbsp;motivo.</h1>
+
+</section>
+<section id="d5">
+<h2>Nuestros porqués</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:80px;row-gap:88px;margin-top:64px">
+<div style="display:flex;flex-direction:column;gap:16px;border-top:3px solid var(--ink);padding-top:28px"><p style="font-size:96px;font-weight:800;line-height:1;color:var(--red)">1</p><p style="font-size:52px;font-weight:700;line-height:1.15">Conexión con otros mundos</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;border-top:3px solid var(--ink);padding-top:28px"><p style="font-size:96px;font-weight:800;line-height:1;color:var(--red)">2</p><p style="font-size:52px;font-weight:700;line-height:1.15">Empoderamiento</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;border-top:3px solid var(--ink);padding-top:28px"><p style="font-size:96px;font-weight:800;line-height:1;color:var(--red)">3</p><p style="font-size:52px;font-weight:700;line-height:1.15">Absentismo</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;border-top:3px solid var(--ink);padding-top:28px"><p style="font-size:96px;font-weight:800;line-height:1;color:var(--red)">4</p><p style="font-size:52px;font-weight:700;line-height:1.15">Conductas disruptivas</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;border-top:3px solid var(--ink);padding-top:28px"><p style="font-size:96px;font-weight:800;line-height:1;color:var(--red)">5</p><p style="font-size:52px;font-weight:700;line-height:1.15">«Búsqueda de vida»</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;border-top:3px solid var(--ink);padding-top:28px"><p style="font-size:96px;font-weight:800;line-height:1;color:var(--red)">6</p><p style="font-size:52px;font-weight:700;line-height:1.15">Emocionar creando momentos únicos</p></div>
+</div>
+
+</section>
+<section id="d6" style="justify-content:center">
+<div class="dot" style="border-radius:50%"></div>
+<h1 style="width:1500px;font-size:120px">¿A qué alumno o alumna le daríais el primer micro?</h1>
+<p style="font-size:56px;width:820px">¿Por qué?</p>
+
+
+</section>
+<section id="d7" class="dark" style="justify-content:center">
+<div class="dot" style="border-radius:50%"></div>
+<h1>Herramientas digitales<br>para empezar</h1>
+<p class="muted">Con lo que ya tenéis en el bolsillo</p>
+
+</section>
+<section id="d8" style="justify-content:center">
+<p class="muted" style="color:var(--red);font-weight:700;letter-spacing:4px">DE REGALO</p>
+<h1 style="font-size:120px">Dale al Rec</h1>
+<p class="statement" style="font-size:72px;width:1000px">Un guion en un minuto.</p>
+<img src="osio-fm/qr-dale-al-rec.webp" alt="Código QR para abrir la aplicación Dale al Rec" style="position:absolute;left:1312px;top:300px;width:480px;height:480px;object-fit:contain">
+
+</section>
+<section id="d9" class="dark" style="background:#000">
+<img src="osio-fm/icono.webp" alt="Pantalla de inicio de un iPhone con el icono de Dale al Rec señalado con flechas amarillas" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+<p class="statement" style="position:absolute;left:1320px;top:420px;width:520px;font-size:64px">Si la quieres en tu pantalla...</p>
+
+</section>
+<section id="d10" class="dark" style="background:#000">
+<img src="osio-fm/instalar.webp" alt="Cómo añadir Dale al Rec a la pantalla de inicio: en Android desde el menú de tres puntos de Chrome y en Apple desde Compartir de Safari" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+
+</section>
+<section id="d11" class="dark" style="justify-content:center">
+<p class="statement">Y ahora sí, tres con IA.</p>
+<div class="nlist" style="margin-top:24px">
+<div class="ni"><p class="k">1</p><p class="t" style="font-size:48px">Un logo</p></div>
+<div class="ni"><p class="k">2</p><p class="t" style="font-size:48px">Una sintonía</p></div>
+<div class="ni"><p class="k">3</p><p class="t" style="font-size:48px">Un sonido de estudio</p></div>
+</div>
+
+</section>
+<section id="d12" class="dark" style="background:#010101;justify-content:center;align-items:center;text-align:center">
+<div style="height:357px;display:flex;align-items:center;justify-content:center"><img src="osio-fm/gemini.webp" alt="Logotipo de Gemini" style="width:640px;height:239px;object-fit:contain;transform:translate(-137px, 0)"></div>
+<h1 style="font-size:120px;margin-top:24px;transform:translate(0, -32px)">Vuestro logo</h1>
+<p style="font-size:40px;color:var(--ongrey);margin-top:24px;transform:translate(0, -32px)">Sin saber dibujar. Un prompt y cinco minutos.</p>
+
+</section>
+<section id="d13">
+<h2>Gemini › Crear imagen</h2>
+<a href="https://gemini.google.com/app" target="_blank" rel="noopener" style="align-self:center;display:block"><img class="shot" src="osio-fm/gemini-crear.webp" alt="Captura de Gemini con el menú de herramientas abierto: Crear imagen, Crear vídeo, Crear música y Canvas" style="width:1068px;height:700px;display:block"></a>
+
+</section>
+<section id="d14" style="justify-content:center">
+<div class="dot" style="border-radius:50%"></div>
+<h1 style="font-size:120px;width:1500px">El secreto está en el <a href="https://docs.google.com/document/d/1AuMrFlFt38L7JiSvEqf6aXXFJYBW9F-m0fLfp4bW4IQ/edit?usp=sharing" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:8px;text-underline-offset:16px">prompt</a>.</h1>
+
+</section>
+<section id="d15" class="dark" style="justify-content:center;background:#131836">
+<h1 style="font-size:104px;width:720px">Resultado</h1>
+<img src="../img/osio-fm.jpg" alt="Logotipo de Osio FM: micrófono vintage cromado con piloto REC sobre un disco dorado con arcos rojos y la banda azul con el nombre" style="position:absolute;left:840px;top:0;width:1080px;height:1080px;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 40%);mask-image:linear-gradient(to right,transparent 0,#000 40%)">
+
+</section>
+<section id="d16" class="dark" style="background:#010101;justify-content:center;align-items:center;text-align:center">
+<div style="height:357px;display:flex;align-items:center;justify-content:center"><img src="osio-fm/suno.webp" alt="Logotipo de Suno" style="object-fit:contain;width:520px;height:134px;flex:0 0 auto;transform:translate(-25px, 0)"></div>
+<h1 style="font-size:120px;margin-top:24px">Vuestra sintonía</h1>
+<p style="font-size:40px;color:var(--ongrey);margin-top:24px">Gemini escribe la letra. Suno le pone música.</p>
+
+</section>
+<section id="d17" class="dark" style="background:#000">
+<img src="osio-fm/suno-pasos.webp" alt="Crea tu propia sintonía: captura de Suno con cinco pasos numerados en verde: Crear, modo Avanzado, menú de la canción, Descargar y botón Crear" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+
+</section>
+<section id="d18" class="dark" style="justify-content:center">
+<h1 style="font-size:96px;width:1500px;transform:translate(0, 132px)">Limpia y mejora tus audios</h1>
+<p style="font-size:40px;color:var(--ongrey);transform:translate(0, 132px)">Graba con el móvil. Súbelo a <a href="https://podcast.adobe.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:8px">Adobe Podcast</a>. Listo.</p>
+
+<img src="osio-fm/adobe-podcast.webp" alt="Logotipo de Adobe Podcast: icono morado con un micrófono y el nombre" style="position:absolute;object-fit:contain;top:96px;left:128px;width:768px;height:197px;box-sizing:border-box">
+
+</section>
+</main>
+<nav id="nav" aria-label="Diapositivas"><button id="prev" aria-label="Anterior">←</button><span id="n" aria-live="polite"></span><button id="next" aria-label="Siguiente">→</button></nav>
+<script>
+(function () {
+  var d = document.getElementById('deck'), s = [].slice.call(d.children), i = 0, x = null;
+  function fit() { var k = Math.min(innerWidth / 1920, (innerHeight - 60) / 1080); d.style.transform = 'scale(' + k + ') translate(-50%,-50%)'; }
+  function go(n) { i = Math.max(0, Math.min(s.length - 1, n)); s.forEach(function (e, j) { e.classList.toggle('on', j === i); }); document.getElementById('n').textContent = (i + 1) + ' / ' + s.length; history.replaceState(null, '', '#' + (i + 1)); }
+  addEventListener('resize', fit); fit(); go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+  addEventListener('keydown', function (e) { if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) > -1 && e.target.tagName !== 'BUTTON' || e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); } else if (e.key === 'Home') go(0); else if (e.key === 'End') go(s.length - 1); });
+  document.getElementById('next').onclick = function () { go(i + 1); };
+  document.getElementById('prev').onclick = function () { go(i - 1); };
+  addEventListener('touchstart', function (e) { x = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { if (x === null) return; var m = e.changedTouches[0].clientX - x; x = null; if (Math.abs(m) > 50) go(i + (m < 0 ? 1 : -1)); });
+})();
+</script>
+</body>
+</html>
